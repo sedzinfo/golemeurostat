@@ -1,4 +1,4 @@
-# Check the catalogue against Eurostat
+# Check the catalog against Eurostat
 
 Downloads each indicator of
 [`indicators()`](https://sedzinfo.github.io/golemeurostat/reference/indicators.md)

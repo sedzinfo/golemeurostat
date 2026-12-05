@@ -18,7 +18,7 @@ mod_about_ui <- function(id) {
   link <- function(href, text) tags$a(href = href, target = "_blank", rel = "noopener", text, .noWS = "outside")
   div(
     id = ns("page"),
-    # centred in the tab: auto side margins, and width 100% since the tab is a flex
+    # centered in the tab: auto side margins, and width 100% since the tab is a flex
     # column, where auto margins would otherwise shrink the page to its text
     style = "width: 100%; max-width: 860px; margin: 0 auto; padding: 1.5rem 1rem;",
     h2("About"),

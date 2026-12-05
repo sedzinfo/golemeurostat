@@ -83,7 +83,7 @@ label_frames <- function(p, labels, annotation) {
 #
 ##########################################################################################
 #' @title The slider of the years of an animated chart
-#' @description Labelled "Year: 2024", as in golemworldbank, rather than with
+#' @description Labeled "Year: 2024", as in golemworldbank, rather than with
 #' the name of the column of the frames. A chart of one year has no slider.
 #' Dragging the slider jumps straight to each year: plotly gives its steps the
 #' options of Play (frames of up to a second, played one after the other), so

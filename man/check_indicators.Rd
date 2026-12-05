@@ -2,7 +2,7 @@
 % Please edit documentation in R/fct_data.R
 \name{check_indicators}
 \alias{check_indicators}
-\title{Check the catalogue against Eurostat}
+\title{Check the catalog against Eurostat}
 \usage{
 check_indicators(ids = indicators()$id[!indicators()$generated])
 }

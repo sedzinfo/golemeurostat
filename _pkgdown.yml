@@ -3,12 +3,12 @@ url: https://sedzinfo.github.io/golemeurostat/
 template:
   bootstrap: 5
   bootswatch: flatly
-  math-rendering: katex   # renders the \eqn and \deqn maths of the help pages
+  math-rendering: katex   # renders the \eqn and \deqn math of the help pages
   includes:
     # cookie banner and Google Analytics, shared by every site under sedzinfo.github.io (consent.js in that repository)
     after_body: '<script src="/consent.js" defer></script>'
   # end of the meta description of the pages pkgdown leaves without one (reference, article and
-  # news indexes, authors, licence, 404): "<page title> – <package>: <tagline>", written by
+  # news indexes, authors, license, 404): "<page title> – <package>: <tagline>", written by
   # pkgdown/templates/in-header.html; the other pages keep their own description
   params:
     tagline: "Eurostat Indicators Explorer"
@@ -51,7 +51,7 @@ reference:
       - run_app
 
   - title: "Data"
-    desc: "The catalogue of indicators and countries, downloading an indicator from Eurostat for the countries or the regions, or the population of a country by age and sex, checking the catalogue against Eurostat, and the values of all the indicators that the Change (%) tab compares; the values of an indicator of the countries or the regions, or the population of a country by age and sex, as saved in the package, without internet, which the examples of the charts use"
+    desc: "The catalog of indicators and countries, downloading an indicator from Eurostat for the countries or the regions, or the population of a country by age and sex, checking the catalog against Eurostat, and the values of all the indicators that the Change (%) tab compares; the values of an indicator of the countries or the regions, or the population of a country by age and sex, as saved in the package, without internet, which the examples of the charts use"
     contents:
       - all_values
       - check_indicators

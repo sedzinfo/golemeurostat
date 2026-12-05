@@ -2,7 +2,7 @@
 #
 ##########################################################################################
 #' @title What the package keeps in memory
-#' @description The catalogue of indicators, the names of the regions and the
+#' @description The catalog of indicators, the names of the regions and the
 #' disk cache, once read or opened.
 #' @noRd
 memory <- new.env(parent = emptyenv())
@@ -17,7 +17,7 @@ eu_average <- "EU27_2020"
 #
 ##########################################################################################
 #' @title The indicators of the app
-#' @description The catalogue, one row per indicator: its `id`, whether it is
+#' @description The catalog, one row per indicator: its `id`, whether it is
 #' for countries or regions (`level`), its `topic`, `name` and `unit`, the
 #' Eurostat `dataset` it comes from, the values that fix the other dimensions
 #' of that dataset (`filters`, such as `sex=T;age=Y15-74`) and a short
@@ -58,13 +58,13 @@ indicators <- function() {
 ##########################################################################################
 #
 ##########################################################################################
-#' @title What a row of the catalogue shows
+#' @title What a row of the catalog shows
 #' @description The level, the dataset and its filters in one text, the same
 #' whatever the order of the filters and with or without `freq=A`, to find a
 #' generated row that repeats a hand-written one. A table can give a row for
 #' the countries and one for the regions with the same filters; the level
 #' tells them apart.
-#' @param table Rows of the catalogue.
+#' @param table Rows of the catalog.
 #' @noRd
 series_key <- function(table) {
   vapply(seq_len(nrow(table)), function(i) {
@@ -75,7 +75,7 @@ series_key <- function(table) {
 ##########################################################################################
 #
 ##########################################################################################
-#' @title One indicator of the catalogue
+#' @title One indicator of the catalog
 #' @param id The `id` of the indicator in [indicators()].
 #' @return The row of the indicator, an error for an unknown id.
 #' @noRd
@@ -90,7 +90,7 @@ indicator_info <- function(id) {
 #
 ##########################################################################################
 #' @title The filters of an indicator, as Eurostat takes them
-#' @param text The `filters` of the catalogue, such as "sex=T;age=Y15-74".
+#' @param text The `filters` of the catalog, such as "sex=T;age=Y15-74".
 #' @return A named list, such as `list(sex = "T", age = "Y15-74")`.
 #' @noRd
 parse_filters <- function(text) {
@@ -701,7 +701,7 @@ nuts_names <- function(level) {
 ##########################################################################################
 #
 ##########################################################################################
-#' @title Check the catalogue against Eurostat
+#' @title Check the catalog against Eurostat
 #' @description Downloads each indicator of [indicators()] from Eurostat, past
 #' the disk cache, and reports how many countries or regions and which years it
 #' has, or what is wrong with its row: Eurostat refuses the query, often for a

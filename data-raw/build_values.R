@@ -16,7 +16,7 @@
 # The values of inst/extdata/errors.csv, plainly wrong in the data of Eurostat, are left out,
 # as the app leaves them out of its downloads.
 #
-# build_indicators.R runs it at its end, after writing the catalogue; it can also be run
+# build_indicators.R runs it at its end, after writing the catalog; it can also be run
 # alone, from the package folder:
 #   source("data-raw/build_values.R")
 # The generated indicators come from the tables build_indicators.R keeps in data-raw/cache;

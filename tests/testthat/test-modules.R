@@ -66,7 +66,7 @@ test_that("the new tabs of golemworldbank draw their charts and tables", {
 })
 
 test_that("the indicators that the tabs show at first are in the catalogue", {
-  # some are generated indicators: one that a rebuild of the catalogue left out would leave its tab
+  # some are generated indicators: one that a rebuild of the catalog left out would leave its tab
   # with nothing picked
   picked <- character(0)
   local_mocked_bindings(fill_indicators = function(session, input_id, selected, level = "country") {

@@ -7,9 +7,9 @@
 
 ## Data
 
-The catalogue of indicators and countries, downloading an indicator from
+The catalog of indicators and countries, downloading an indicator from
 Eurostat for the countries or the regions, or the population of a
-country by age and sex, checking the catalogue against Eurostat, and the
+country by age and sex, checking the catalog against Eurostat, and the
 values of all the indicators that the Change (%) tab compares; the
 values of an indicator of the countries or the regions, or the
 population of a country by age and sex, as saved in the package, without
@@ -18,7 +18,7 @@ internet, which the examples of the charts use
 - [`all_values()`](https://sedzinfo.github.io/golemeurostat/reference/all_values.md)
   : The values of all the indicators
 - [`check_indicators()`](https://sedzinfo.github.io/golemeurostat/reference/check_indicators.md)
-  : Check the catalogue against Eurostat
+  : Check the catalog against Eurostat
 - [`countries()`](https://sedzinfo.github.io/golemeurostat/reference/countries.md)
   : The countries of the app
 - [`get_indicator()`](https://sedzinfo.github.io/golemeurostat/reference/get_indicator.md)

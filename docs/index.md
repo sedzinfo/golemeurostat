@@ -127,7 +127,7 @@ links, as in golemworldbank. Without it, the app sends nothing.
 
 The data and the charts can also be used from R:
 
-[`indicators`](https://sedzinfo.github.io/golemeurostat/reference/indicators.md)`(``)`` ``# the catalogue of indicators`` ``unemployment`` ``<-`` `[`get_indicator`](https://sedzinfo.github.io/golemeurostat/reference/get_indicator.md)`(``"unemployment"``)`` `[`plot_country_comp`](https://sedzinfo.github.io/golemeurostat/reference/plot_country_comp.md)`(``unemployment``, `[`c`](https://rdrr.io/r/base/c.html)`(``"EL"``, ``"BG"``, ``"PT"``)``, ``"unemployment"``)`` `[`plot_regions`](https://sedzinfo.github.io/golemeurostat/reference/plot_regions.md)`(`[`get_regional`](https://sedzinfo.github.io/golemeurostat/reference/get_regional.md)`(``"r_gdp_pps"``)``, ``"r_gdp_pps"``)`
+[`indicators`](https://sedzinfo.github.io/golemeurostat/reference/indicators.md)`(``)`` ``# the catalog of indicators`` ``unemployment`` ``<-`` `[`get_indicator`](https://sedzinfo.github.io/golemeurostat/reference/get_indicator.md)`(``"unemployment"``)`` `[`plot_country_comp`](https://sedzinfo.github.io/golemeurostat/reference/plot_country_comp.md)`(``unemployment``, `[`c`](https://rdrr.io/r/base/c.html)`(``"EL"``, ``"BG"``, ``"PT"``)``, ``"unemployment"``)`` `[`plot_regions`](https://sedzinfo.github.io/golemeurostat/reference/plot_regions.md)`(`[`get_regional`](https://sedzinfo.github.io/golemeurostat/reference/get_regional.md)`(``"r_gdp_pps"``)``, ``"r_gdp_pps"``)`
 
 Eurostat codes the countries with two letters, as ISO does, except
 Greece, which is `EL`.

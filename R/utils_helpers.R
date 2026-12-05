@@ -50,7 +50,7 @@ animation_buttons <- function(first_frame) {
 #
 ##########################################################################################
 #' @title The indicators to choose from
-#' @description Grouped by topic, in the order of the catalogue: the topics of
+#' @description Grouped by topic, in the order of the catalog: the topics of
 #' the hand-written indicators first, then those of Eurostat's main tables.
 #' @param level "country" or "region".
 #' @return A data frame with `label`, `value` (the id), `optgroup` (the topic)

@@ -1,5 +1,5 @@
 ##########################################################################################
-# THE GENERATED CATALOGUE OF INDICATORS
+# THE GENERATED CATALOG OF INDICATORS
 ##########################################################################################
 # Writes inst/extdata/indicators_generated.csv: the indicators of the app beyond the
 # hand-written ones of inst/extdata/indicators.csv, taken from the main tables of Eurostat,
@@ -157,7 +157,7 @@ label_of <- function(dim, code) {
 #' @return The row of corrections.csv (`table`, `filter`, `unit`, `name`, `definition` and
 #'   `reason`), or `NULL` when it has none for this series.
 #' @examples
-#' # one series of sdg_10_10 is labelled Percentage, but its values are amounts in PPS
+#' # one series of sdg_10_10 is labeled Percentage, but its values are amounts in PPS
 #' correction_of("sdg_10_10", c(freq = "A", indic_ppp = "EXP_PPS_EU27_2020_HAB"))$unit
 #' correction_of("sdg_10_10", c(freq = "A", indic_ppp = "OTHER"))  # NULL
 correction_of <- function(table, codes) {

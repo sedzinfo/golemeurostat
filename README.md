@@ -95,7 +95,7 @@ From the package folder, `pkgload::load_all()` and then `run_app()` start it wit
 
 The data and the charts can also be used from R:
 ```r
-indicators()                       # the catalogue of indicators
+indicators()                       # the catalog of indicators
 unemployment <- get_indicator("unemployment")
 plot_country_comp(unemployment, c("EL", "BG", "PT"), "unemployment")
 plot_regions(get_regional("r_gdp_pps"), "r_gdp_pps")

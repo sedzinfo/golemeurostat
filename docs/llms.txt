@@ -127,7 +127,7 @@ links, as in golemworldbank. Without it, the app sends nothing.
 
 The data and the charts can also be used from R:
 
-[`indicators`](https://sedzinfo.github.io/golemeurostat/reference/indicators.md)`(``)`` ``# the catalogue of indicators`` ``unemployment`` ``<-`` `[`get_indicator`](https://sedzinfo.github.io/golemeurostat/reference/get_indicator.md)`(``"unemployment"``)`` `[`plot_country_comp`](https://sedzinfo.github.io/golemeurostat/reference/plot_country_comp.md)`(``unemployment``, `[`c`](https://rdrr.io/r/base/c.html)`(``"EL"``, ``"BG"``, ``"PT"``)``, ``"unemployment"``)`` `[`plot_regions`](https://sedzinfo.github.io/golemeurostat/reference/plot_regions.md)`(`[`get_regional`](https://sedzinfo.github.io/golemeurostat/reference/get_regional.md)`(``"r_gdp_pps"``)``, ``"r_gdp_pps"``)`
+[`indicators`](https://sedzinfo.github.io/golemeurostat/reference/indicators.md)`(``)`` ``# the catalog of indicators`` ``unemployment`` ``<-`` `[`get_indicator`](https://sedzinfo.github.io/golemeurostat/reference/get_indicator.md)`(``"unemployment"``)`` `[`plot_country_comp`](https://sedzinfo.github.io/golemeurostat/reference/plot_country_comp.md)`(``unemployment``, `[`c`](https://rdrr.io/r/base/c.html)`(``"EL"``, ``"BG"``, ``"PT"``)``, ``"unemployment"``)`` `[`plot_regions`](https://sedzinfo.github.io/golemeurostat/reference/plot_regions.md)`(`[`get_regional`](https://sedzinfo.github.io/golemeurostat/reference/get_regional.md)`(``"r_gdp_pps"``)``, ``"r_gdp_pps"``)`
 
 Eurostat codes the countries with two letters, as ISO does, except
 Greece, which is `EL`.
@@ -317,9 +317,9 @@ Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/golemeuro
 
 ## Data
 
-The catalogue of indicators and countries, downloading an indicator from
+The catalog of indicators and countries, downloading an indicator from
 Eurostat for the countries or the regions, or the population of a
-country by age and sex, checking the catalogue against Eurostat, and the
+country by age and sex, checking the catalog against Eurostat, and the
 values of all the indicators that the Change (%) tab compares; the
 values of an indicator of the countries or the regions, or the
 population of a country by age and sex, as saved in the package, without
@@ -328,7 +328,7 @@ internet, which the examples of the charts use
 - [`all_values()`](https://sedzinfo.github.io/golemeurostat/reference/all_values.md)
   : The values of all the indicators
 - [`check_indicators()`](https://sedzinfo.github.io/golemeurostat/reference/check_indicators.md)
-  : Check the catalogue against Eurostat
+  : Check the catalog against Eurostat
 - [`countries()`](https://sedzinfo.github.io/golemeurostat/reference/countries.md)
   : The countries of the app
 - [`get_indicator()`](https://sedzinfo.github.io/golemeurostat/reference/get_indicator.md)

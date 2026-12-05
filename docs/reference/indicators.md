@@ -1,6 +1,6 @@
 # The indicators of the app
 
-The catalogue, one row per indicator: its `id`, whether it is for
+The catalog, one row per indicator: its `id`, whether it is for
 countries or regions (`level`), its `topic`, `name` and `unit`, the
 Eurostat `dataset` it comes from, the values that fix the other
 dimensions of that dataset (`filters`, such as `sex=T;age=Y15-74`) and a
