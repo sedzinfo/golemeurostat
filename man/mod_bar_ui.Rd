@@ -19,7 +19,7 @@ picked country in red.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemeurostat:::mod_bar_ui("bar"))
+shiny::fluidPage(golemeurostat:::mod_bar_ui(id = "bar"))
 }
 }
 \keyword{internal}

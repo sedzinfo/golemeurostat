@@ -24,5 +24,5 @@ percentages, without a percent change, has its change in percentage points
 in bold green and red instead.
 }
 \examples{
-render_change_table(indicator_change("EL", 2015, 2024)$increased)
+render_change_table(tab = indicator_change(country = "EL", year1 = 2015, year2 = 2024)$increased)
 }

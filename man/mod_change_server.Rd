@@ -23,7 +23,7 @@ of the tables.
 }
 \examples{
 \dontrun{
-mod_change_server("change")
+mod_change_server(id = "change")
 }
 }
 \keyword{internal}

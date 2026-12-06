@@ -19,7 +19,7 @@ disk cache, and draws the map.
 }
 \examples{
 \dontrun{
-mod_regions_server("regions")
+mod_regions_server(id = "regions")
 }
 }
 \keyword{internal}

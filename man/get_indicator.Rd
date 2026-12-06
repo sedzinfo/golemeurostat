@@ -25,6 +25,6 @@ data of Eurostat, such as a share of 933.2\% for 93.32\%.
 }
 \examples{
 \dontrun{
-get_indicator("unemployment")
+get_indicator(id = "unemployment")
 }
 }

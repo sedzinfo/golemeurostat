@@ -20,7 +20,7 @@ cache, offers only the countries that have values of at least one of them
 }
 \examples{
 \dontrun{
-mod_indicator_comp_server("indicator_comp")
+mod_indicator_comp_server(id = "indicator_comp")
 }
 }
 \keyword{internal}

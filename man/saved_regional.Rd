@@ -20,5 +20,5 @@ The values of one regional indicator, in the shape of
 was built, for the examples of the charts and to work offline.
 }
 \examples{
-head(saved_regional("r_gdp_pps"))
+head(saved_regional(id = "r_gdp_pps"))
 }

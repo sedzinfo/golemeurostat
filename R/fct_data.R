@@ -302,7 +302,7 @@ tidy_countries <- function(raw, id = NULL) {
 #' @export
 #' @examples
 #' \dontrun{
-#' get_indicator("unemployment")
+#' get_indicator(id = "unemployment")
 #' }
 get_indicator <- function(id) {
   info <- indicator_info(id)
@@ -345,7 +345,7 @@ saved_file <- function(name) {
 #'   `year` and `value`, or `NULL` when the package has no values.
 #' @export
 #' @examples
-#' head(saved_indicator("unemployment"))
+#' head(saved_indicator(id = "unemployment"))
 saved_indicator <- function(id) {
   indicator_info(id)
   values <- all_values()
@@ -372,7 +372,7 @@ saved_indicator <- function(id) {
 #' and those of `known_errors()`, and adds the names of the regions and of
 #' their countries.
 #' @param raw Data frame from [eurostat::get_eurostat()].
-#' @param names Names of the regions by their code, from `nuts_names(2)`.
+#' @param names Names of the regions by their code, from `nuts_names(level = 2)`.
 #' @param id The `id` of the indicator, for `known_errors()`.
 #' @return A data frame with `geo`, `region`, `country`, `year` and `value`.
 #' @noRd
@@ -404,7 +404,7 @@ tidy_regions <- function(raw, names, id = NULL) {
 #' @export
 #' @examples
 #' \dontrun{
-#' get_regional("r_gdp_pps")
+#' get_regional(id = "r_gdp_pps")
 #' }
 get_regional <- function(id) {
   info <- indicator_info(id)
@@ -427,7 +427,7 @@ get_regional <- function(id) {
 #'   and `value`, or `NULL` when the package has no values of the regions.
 #' @export
 #' @examples
-#' head(saved_regional("r_gdp_pps"))
+#' head(saved_regional(id = "r_gdp_pps"))
 saved_regional <- function(id) {
   indicator_info(id)
   regional <- saved_file("regions")
@@ -532,7 +532,7 @@ jumping_years <- function(data, least = 10) {
 #' @export
 #' @examples
 #' \dontrun{
-#' get_pyramid("EL")
+#' get_pyramid(country = "EL")
 #' }
 get_pyramid <- function(country) {
   cached(paste0("pyramid_", tolower(country)), function() {
@@ -554,7 +554,7 @@ get_pyramid <- function(country) {
 #'   package has no population pyramids.
 #' @export
 #' @examples
-#' head(saved_pyramid("EL"))
+#' head(saved_pyramid(country = "EL"))
 saved_pyramid <- function(country) {
   pyramids <- saved_file("pyramids")
   if (is.null(pyramids)) {
@@ -721,7 +721,7 @@ nuts_names <- function(level) {
 #' @examples
 #' \dontrun{
 #' check_indicators()
-#' check_indicators(c("unemployment", "r_gdp_pps"))
+#' check_indicators(ids = c("unemployment", "r_gdp_pps"))
 #' }
 check_indicators <- function(ids = indicators()$id[!indicators()$generated]) {
   do.call(rbind, lapply(ids, function(id) {

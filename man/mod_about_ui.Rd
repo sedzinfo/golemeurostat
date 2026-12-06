@@ -19,7 +19,7 @@ package. It has no inputs, so it has no module server.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemeurostat:::mod_about_ui("about"))
+shiny::fluidPage(golemeurostat:::mod_about_ui(id = "about"))
 }
 }
 \keyword{internal}

@@ -19,7 +19,7 @@ animated by year.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemeurostat:::mod_scatter_ui("scatter"))
+shiny::fluidPage(golemeurostat:::mod_scatter_ui(id = "scatter"))
 }
 }
 \keyword{internal}

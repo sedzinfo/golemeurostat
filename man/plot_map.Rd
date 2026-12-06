@@ -21,5 +21,5 @@ indicator, as in golemworldbank: from red for the lowest through white to
 dark blue for the highest, on one scale for all the years.
 }
 \examples{
-plot_map(saved_indicator("unemployment"), "unemployment")
+plot_map(data = saved_indicator(id = "unemployment"), indicator = "unemployment")
 }

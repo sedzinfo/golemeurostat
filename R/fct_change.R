@@ -77,7 +77,7 @@ change_years <- function(values = all_values()) {
 #'   Stops with an error when the country has no values in either year.
 #' @export
 #' @examples
-#' res <- indicator_change("EL", 2015, 2024)
+#' res <- indicator_change(country = "EL", year1 = 2015, year2 = 2024)
 #' head(res$increased)
 #' head(res$decreased)
 #' head(res$percentages_increased)
@@ -163,7 +163,7 @@ is_percentage <- function(unit, name = "") {
 #' @return A DT table.
 #' @export
 #' @examples
-#' render_change_table(indicator_change("EL", 2015, 2024)$increased)
+#' render_change_table(tab = indicator_change(country = "EL", year1 = 2015, year2 = 2024)$increased)
 render_change_table <- function(tab) {
   # display-only formatting: the cells keep their numbers, so sorting is numeric
   compact <- DT::JS(

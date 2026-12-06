@@ -57,7 +57,7 @@ unless \code{include_rates = TRUE}: a percent change of a rate of change means
 little (a rate going from 0.1 to 1.7 reads as +1,600\%).
 }
 \examples{
-res <- indicator_change("EL", 2015, 2024)
+res <- indicator_change(country = "EL", year1 = 2015, year2 = 2024)
 head(res$increased)
 head(res$decreased)
 head(res$percentages_increased)

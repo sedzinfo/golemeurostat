@@ -21,7 +21,7 @@ and those that are percentages, by percentage points, in four tabs.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemeurostat:::mod_change_ui("change"))
+shiny::fluidPage(golemeurostat:::mod_change_ui(id = "change"))
 }
 }
 \keyword{internal}

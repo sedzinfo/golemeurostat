@@ -18,7 +18,7 @@ countries colored by it, animated by year, as in golemworldbank.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemeurostat:::mod_map_ui("map"))
+shiny::fluidPage(golemeurostat:::mod_map_ui(id = "map"))
 }
 }
 \keyword{internal}

@@ -19,7 +19,7 @@ and draws the map.
 }
 \examples{
 \dontrun{
-mod_map_server("map")
+mod_map_server(id = "map")
 }
 }
 \keyword{internal}

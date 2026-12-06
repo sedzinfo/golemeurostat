@@ -10,7 +10,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemeurostat:::mod_about_ui("about"))
+#' shiny::fluidPage(golemeurostat:::mod_about_ui(id = "about"))
 #' }
 mod_about_ui <- function(id) {
   ns <- NS(id)

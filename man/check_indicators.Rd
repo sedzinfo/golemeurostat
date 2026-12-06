@@ -30,6 +30,6 @@ them, so by default only the hand-written rows are checked here.
 \examples{
 \dontrun{
 check_indicators()
-check_indicators(c("unemployment", "r_gdp_pps"))
+check_indicators(ids = c("unemployment", "r_gdp_pps"))
 }
 }

@@ -19,7 +19,7 @@ the EU-27 average.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemeurostat:::mod_country_comp_ui("country_comp"))
+shiny::fluidPage(golemeurostat:::mod_country_comp_ui(id = "country_comp"))
 }
 }
 \keyword{internal}

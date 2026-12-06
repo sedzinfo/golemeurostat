@@ -21,6 +21,6 @@ the disk cache when it was downloaded less than a day ago.
 }
 \examples{
 \dontrun{
-get_pyramid("EL")
+get_pyramid(country = "EL")
 }
 }

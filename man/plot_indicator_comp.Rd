@@ -26,8 +26,8 @@ without values for the country is left out.
 }
 \examples{
 data <- list(
-  unemployment = saved_indicator("unemployment"),
-  youth_unemployment = saved_indicator("youth_unemployment")
+  unemployment = saved_indicator(id = "unemployment"),
+  youth_unemployment = saved_indicator(id = "youth_unemployment")
 )
-plot_indicator_comp(data, "EL", names(data))
+plot_indicator_comp(data = data, country = "EL", indicators = names(data))
 }

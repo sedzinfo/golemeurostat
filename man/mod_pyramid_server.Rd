@@ -19,7 +19,7 @@ sex, or takes it from the disk cache, and draws its pyramid.
 }
 \examples{
 \dontrun{
-mod_pyramid_server("pyramid")
+mod_pyramid_server(id = "pyramid")
 }
 }
 \keyword{internal}

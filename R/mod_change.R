@@ -12,7 +12,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemeurostat:::mod_change_ui("change"))
+#' shiny::fluidPage(golemeurostat:::mod_change_ui(id = "change"))
 #' }
 mod_change_ui <- function(id) {
   ns <- NS(id)
@@ -70,7 +70,7 @@ mod_change_ui <- function(id) {
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' mod_change_server("change")
+#' mod_change_server(id = "change")
 #' }
 mod_change_server <- function(id) {
   moduleServer(id, function(input, output, session) {

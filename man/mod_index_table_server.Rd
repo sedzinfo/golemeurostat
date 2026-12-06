@@ -18,7 +18,7 @@ Renders the table of the indicators.
 }
 \examples{
 \dontrun{
-mod_index_table_server("index_table")
+mod_index_table_server(id = "index_table")
 }
 }
 \keyword{internal}

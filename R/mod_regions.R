@@ -10,7 +10,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemeurostat:::mod_regions_ui("regions"))
+#' shiny::fluidPage(golemeurostat:::mod_regions_ui(id = "regions"))
 #' }
 mod_regions_ui <- function(id) {
   ns <- NS(id)
@@ -31,7 +31,7 @@ mod_regions_ui <- function(id) {
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' mod_regions_server("regions")
+#' mod_regions_server(id = "regions")
 #' }
 mod_regions_server <- function(id) {
   moduleServer(id, function(input, output, session) {

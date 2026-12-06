@@ -20,7 +20,7 @@ and draws those picked.
 }
 \examples{
 \dontrun{
-mod_country_comp_server("country_comp")
+mod_country_comp_server(id = "country_comp")
 }
 }
 \keyword{internal}

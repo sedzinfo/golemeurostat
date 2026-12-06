@@ -10,7 +10,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemeurostat:::mod_scatter_ui("scatter"))
+#' shiny::fluidPage(golemeurostat:::mod_scatter_ui(id = "scatter"))
 #' }
 mod_scatter_ui <- function(id) {
   ns <- NS(id)
@@ -36,7 +36,7 @@ mod_scatter_ui <- function(id) {
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' mod_scatter_server("scatter")
+#' mod_scatter_server(id = "scatter")
 #' }
 mod_scatter_server <- function(id) {
   moduleServer(id, function(input, output, session) {

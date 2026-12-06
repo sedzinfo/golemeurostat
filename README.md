@@ -96,9 +96,9 @@ From the package folder, `pkgload::load_all()` and then `run_app()` start it wit
 The data and the charts can also be used from R:
 ```r
 indicators()                       # the catalog of indicators
-unemployment <- get_indicator("unemployment")
-plot_country_comp(unemployment, c("EL", "BG", "PT"), "unemployment")
-plot_regions(get_regional("r_gdp_pps"), "r_gdp_pps")
+unemployment <- get_indicator(id = "unemployment")
+plot_country_comp(data = unemployment, countries = c("EL", "BG", "PT"), indicator = "unemployment")
+plot_regions(data = get_regional(id = "r_gdp_pps"), indicator = "r_gdp_pps")
 ```
 Eurostat codes the countries with two letters, as ISO does, except Greece, which is `EL`.
 
@@ -138,7 +138,7 @@ An indicator added to `indicators.csv` comes first in the lists, under its own t
 | `filters` | The value of each of the other dimensions of the dataset, such as `sex=T;age=Y15-74;unit=PC_ACT`, so that one value is left per country and year |
 | `definition` | A sentence for the Indicators tab |
 
-The code of a dataset and of its dimensions are in the [Eurostat data browser](https://ec.europa.eu/eurostat/databrowser/). `check_indicators("your_id")` tries a new row: it reports the countries or regions and the years it has, or what is wrong with it, such as a dimension that Eurostat does not know or one left open, which gives more than one value per country and year. Run `check_indicators()` now and then to check them all, as Eurostat sometimes renames or retires a dataset.
+The code of a dataset and of its dimensions are in the [Eurostat data browser](https://ec.europa.eu/eurostat/databrowser/). `check_indicators(ids = "your_id")` tries a new row: it reports the countries or regions and the years it has, or what is wrong with it, such as a dimension that Eurostat does not know or one left open, which gives more than one value per country and year. Run `check_indicators()` now and then to check them all, as Eurostat sometimes renames or retires a dataset.
 
 ### From Eurostat's main tables
 `indicators_generated.csv` holds the series of the [main tables](https://ec.europa.eu/eurostat/web/main/data/database) of Eurostat, its own selection of headline indicators with few breakdowns (codes such as `tps00001`, `tec00115` or `sdg_08_10`). To rebuild it, as Eurostat adds, renames and retires tables, run from the package folder:
@@ -151,7 +151,7 @@ A generated row that downloads the same as a hand-written one is left out, so to
 
 ## Data
 
-Each indicator is downloaded from the Eurostat API, which needs no key, the first time a tab shows it, and kept on disk for a day, in `tools::R_user_dir("golemeurostat", "cache")`; set `options(golemeurostat.cache_dir = )` to keep it elsewhere. A few values that are plainly wrong in Eurostat's data, such as a share of the population of 933.2% in a year between two of about 94%, are listed in `inst/extdata/errors.csv`, with the reason, and left out for as long as Eurostat gives them; a value more than 1,000 times the median of its year and of its country, in the wrong units, is left out too. The outlines of the countries and regions of the maps, the NUTS 2024 classification, come from [GISCO](https://ec.europa.eu/eurostat/web/gisco): those of the regions are downloaded once, and those of the countries are in the package, with Moldova and Georgia, which the classification leaves out, from GISCO's outlines of the countries. The Change (%) tab, which compares all the indicators of a country at once, uses instead the values written into the package by `data-raw/build_values.R`, and says their date. The same saved values work without internet: `saved_indicator()`, `saved_regional()` and `saved_pyramid()` give them in the shape of `get_indicator()`, `get_regional()` and `get_pyramid()`, and the examples of the charts use them, such as `plot_bar(saved_indicator("unemployment"), "unemployment", country = "EL", top_n = 10)`.
+Each indicator is downloaded from the Eurostat API, which needs no key, the first time a tab shows it, and kept on disk for a day, in `tools::R_user_dir("golemeurostat", "cache")`; set `options(golemeurostat.cache_dir = )` to keep it elsewhere. A few values that are plainly wrong in Eurostat's data, such as a share of the population of 933.2% in a year between two of about 94%, are listed in `inst/extdata/errors.csv`, with the reason, and left out for as long as Eurostat gives them; a value more than 1,000 times the median of its year and of its country, in the wrong units, is left out too. The outlines of the countries and regions of the maps, the NUTS 2024 classification, come from [GISCO](https://ec.europa.eu/eurostat/web/gisco): those of the regions are downloaded once, and those of the countries are in the package, with Moldova and Georgia, which the classification leaves out, from GISCO's outlines of the countries. The Change (%) tab, which compares all the indicators of a country at once, uses instead the values written into the package by `data-raw/build_values.R`, and says their date. The same saved values work without internet: `saved_indicator()`, `saved_regional()` and `saved_pyramid()` give them in the shape of `get_indicator()`, `get_regional()` and `get_pyramid()`, and the examples of the charts use them, such as `plot_bar(data = saved_indicator(id = "unemployment"), indicator = "unemployment", country = "EL", top_n = 10)`.
 
 Source of the data: Eurostat. Administrative boundaries: © EuroGeographics.
 

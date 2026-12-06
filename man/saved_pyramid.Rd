@@ -21,5 +21,5 @@ Eurostat's population on 1 January by five-year age group and sex
 charts and to work offline.
 }
 \examples{
-head(saved_pyramid("EL"))
+head(saved_pyramid(country = "EL"))
 }

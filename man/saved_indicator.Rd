@@ -21,5 +21,5 @@ was built (the \code{built} attribute of \code{\link[=all_values]{all_values()}}
 charts and to work offline.
 }
 \examples{
-head(saved_indicator("unemployment"))
+head(saved_indicator(id = "unemployment"))
 }

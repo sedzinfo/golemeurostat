@@ -10,7 +10,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemeurostat:::mod_country_comp_ui("country_comp"))
+#' shiny::fluidPage(golemeurostat:::mod_country_comp_ui(id = "country_comp"))
 #' }
 mod_country_comp_ui <- function(id) {
   ns <- NS(id)
@@ -33,7 +33,7 @@ mod_country_comp_ui <- function(id) {
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' mod_country_comp_server("country_comp")
+#' mod_country_comp_server(id = "country_comp")
 #' }
 mod_country_comp_server <- function(id) {
   moduleServer(id, function(input, output, session) {

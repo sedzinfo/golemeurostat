@@ -20,7 +20,7 @@ offers as the country in red only those that have values of it (see
 }
 \examples{
 \dontrun{
-mod_bar_server("bar")
+mod_bar_server(id = "bar")
 }
 }
 \keyword{internal}

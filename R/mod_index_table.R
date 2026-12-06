@@ -9,7 +9,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemeurostat:::mod_index_table_ui("index_table"))
+#' shiny::fluidPage(golemeurostat:::mod_index_table_ui(id = "index_table"))
 #' }
 mod_index_table_ui <- function(id) {
   ns <- NS(id)
@@ -26,7 +26,7 @@ mod_index_table_ui <- function(id) {
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' mod_index_table_server("index_table")
+#' mod_index_table_server(id = "index_table")
 #' }
 mod_index_table_server <- function(id) {
   moduleServer(id, function(input, output, session) {

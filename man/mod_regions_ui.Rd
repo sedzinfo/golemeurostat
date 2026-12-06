@@ -19,7 +19,7 @@ countries.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemeurostat:::mod_regions_ui("regions"))
+shiny::fluidPage(golemeurostat:::mod_regions_ui(id = "regions"))
 }
 }
 \keyword{internal}

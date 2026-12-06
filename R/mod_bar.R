@@ -10,7 +10,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemeurostat:::mod_bar_ui("bar"))
+#' shiny::fluidPage(golemeurostat:::mod_bar_ui(id = "bar"))
 #' }
 mod_bar_ui <- function(id) {
   ns <- NS(id)
@@ -37,7 +37,7 @@ mod_bar_ui <- function(id) {
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' mod_bar_server("bar")
+#' mod_bar_server(id = "bar")
 #' }
 mod_bar_server <- function(id) {
   moduleServer(id, function(input, output, session) {

@@ -9,7 +9,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemeurostat:::mod_pyramid_ui("pyramid"))
+#' shiny::fluidPage(golemeurostat:::mod_pyramid_ui(id = "pyramid"))
 #' }
 mod_pyramid_ui <- function(id) {
   ns <- NS(id)
@@ -30,7 +30,7 @@ mod_pyramid_ui <- function(id) {
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' mod_pyramid_server("pyramid")
+#' mod_pyramid_server(id = "pyramid")
 #' }
 mod_pyramid_server <- function(id) {
   moduleServer(id, function(input, output, session) {

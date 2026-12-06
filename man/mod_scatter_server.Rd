@@ -21,7 +21,7 @@ cannot be downloaded.
 }
 \examples{
 \dontrun{
-mod_scatter_server("scatter")
+mod_scatter_server(id = "scatter")
 }
 }
 \keyword{internal}

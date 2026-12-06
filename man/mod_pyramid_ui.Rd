@@ -18,7 +18,7 @@ pyramid, animated by year, as in golemworldbank.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemeurostat:::mod_pyramid_ui("pyramid"))
+shiny::fluidPage(golemeurostat:::mod_pyramid_ui(id = "pyramid"))
 }
 }
 \keyword{internal}

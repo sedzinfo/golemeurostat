@@ -13,7 +13,7 @@ plot_scatter(x_data, y_data, x_indicator, y_indicator, population = NULL)
 \code{\link[=indicators]{indicators()}}.}
 
 \item{population}{Data frame of the population of the countries, from
-\code{get_indicator("population")}, for the size of the bubbles; \code{NULL}, or a
+\code{get_indicator(id = "population")}, for the size of the bubbles; \code{NULL}, or a
 country without it, for bubbles of the smallest size.}
 }
 \value{
@@ -29,7 +29,8 @@ each year.
 }
 \examples{
 plot_scatter(
-  saved_indicator("gdp_pps"), saved_indicator("life_expectancy"), "gdp_pps", "life_expectancy",
-  population = saved_indicator("population")
+  x_data = saved_indicator(id = "gdp_pps"), y_data = saved_indicator(id = "life_expectancy"),
+  x_indicator = "gdp_pps", y_indicator = "life_expectancy",
+  population = saved_indicator(id = "population")
 )
 }

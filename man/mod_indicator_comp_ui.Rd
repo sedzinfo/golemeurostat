@@ -18,7 +18,7 @@ the page, and a line per indicator over the years, as in golemworldbank.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemeurostat:::mod_indicator_comp_ui("indicator_comp"))
+shiny::fluidPage(golemeurostat:::mod_indicator_comp_ui(id = "indicator_comp"))
 }
 }
 \keyword{internal}

@@ -26,5 +26,5 @@ for Greece from 1961 to 1969 do, are left out, and named at the top of the
 chart.
 }
 \examples{
-plot_pyramid(saved_pyramid("EL"), "EL")
+plot_pyramid(data = saved_pyramid(country = "EL"), country = "EL")
 }

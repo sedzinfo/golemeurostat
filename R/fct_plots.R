@@ -122,7 +122,8 @@ year_slider <- function(p) {
 #' @return A plotly object.
 #' @export
 #' @examples
-#' plot_country_comp(saved_indicator("unemployment"), c("EL", "BG"), "unemployment")
+#' plot_country_comp(data = saved_indicator(id = "unemployment"), countries = c("EL", "BG"),
+#'                   indicator = "unemployment")
 plot_country_comp <- function(data, countries, indicator) {
   info <- indicator_info(indicator)
   hover <- function(d) paste0(d$country, "<br>", d$year, ": ", format_value(d$value), " ", info$unit)
@@ -176,10 +177,10 @@ plot_country_comp <- function(data, countries, indicator) {
 #' @export
 #' @examples
 #' data <- list(
-#'   unemployment = saved_indicator("unemployment"),
-#'   youth_unemployment = saved_indicator("youth_unemployment")
+#'   unemployment = saved_indicator(id = "unemployment"),
+#'   youth_unemployment = saved_indicator(id = "youth_unemployment")
 #' )
-#' plot_indicator_comp(data, "EL", names(data))
+#' plot_indicator_comp(data = data, country = "EL", indicators = names(data))
 plot_indicator_comp <- function(data, country, indicators) {
   lines <- list()
   units <- character(0)
@@ -239,7 +240,7 @@ plot_indicator_comp <- function(data, country, indicators) {
 #' @return A plotly object.
 #' @export
 #' @examples
-#' plot_pyramid(saved_pyramid("EL"), "EL")
+#' plot_pyramid(data = saved_pyramid(country = "EL"), country = "EL")
 plot_pyramid <- function(data, country) {
   # the years whose figures jump back and forth, as Greece's of the 1960s, are left out, and named
   left_out <- jumping_years(data)
@@ -314,7 +315,8 @@ plot_pyramid <- function(data, country) {
 #' @return A plotly object.
 #' @export
 #' @examples
-#' plot_bar(saved_indicator("unemployment"), "unemployment", country = "EL", top_n = 10)
+#' plot_bar(data = saved_indicator(id = "unemployment"), indicator = "unemployment",
+#'          country = "EL", top_n = 10)
 plot_bar <- function(data, indicator, country = NULL, top_n = Inf) {
   info <- indicator_info(indicator)
   heading <- chart_title(info$name, 100)
@@ -499,7 +501,7 @@ choropleth <- function(data, info, level, label) {
 #' @return A plotly object.
 #' @export
 #' @examples
-#' plot_map(saved_indicator("unemployment"), "unemployment")
+#' plot_map(data = saved_indicator(id = "unemployment"), indicator = "unemployment")
 plot_map <- function(data, indicator) {
   data <- data[data$geo != eu_average, ]
   choropleth(data, indicator_info(indicator), 0, data$country)
@@ -516,7 +518,7 @@ plot_map <- function(data, indicator) {
 #' @return A plotly object.
 #' @export
 #' @examples
-#' plot_regions(saved_regional("r_gdp_pps"), "r_gdp_pps")
+#' plot_regions(data = saved_regional(id = "r_gdp_pps"), indicator = "r_gdp_pps")
 plot_regions <- function(data, indicator) {
   choropleth(data, indicator_info(indicator), 2, paste0(data$region, " (", data$country, ")"))
 }
@@ -561,15 +563,16 @@ population_of <- function(rows, population) {
 #' @param x_indicator,y_indicator The `id`s of the two indicators in
 #'   [indicators()].
 #' @param population Data frame of the population of the countries, from
-#'   `get_indicator("population")`, for the size of the bubbles; `NULL`, or a
+#'   `get_indicator(id = "population")`, for the size of the bubbles; `NULL`, or a
 #'   country without it, for bubbles of the smallest size.
 #' @return A plotly object, or `NULL` when the two indicators have no year in
 #'   common.
 #' @export
 #' @examples
 #' plot_scatter(
-#'   saved_indicator("gdp_pps"), saved_indicator("life_expectancy"), "gdp_pps", "life_expectancy",
-#'   population = saved_indicator("population")
+#'   x_data = saved_indicator(id = "gdp_pps"), y_data = saved_indicator(id = "life_expectancy"),
+#'   x_indicator = "gdp_pps", y_indicator = "life_expectancy",
+#'   population = saved_indicator(id = "population")
 #' )
 plot_scatter <- function(x_data, y_data, x_indicator, y_indicator, population = NULL) {
   x_info <- indicator_info(x_indicator)

@@ -9,7 +9,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemeurostat:::mod_map_ui("map"))
+#' shiny::fluidPage(golemeurostat:::mod_map_ui(id = "map"))
 #' }
 mod_map_ui <- function(id) {
   ns <- NS(id)
@@ -30,7 +30,7 @@ mod_map_ui <- function(id) {
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' mod_map_server("map")
+#' mod_map_server(id = "map")
 #' }
 mod_map_server <- function(id) {
   moduleServer(id, function(input, output, session) {

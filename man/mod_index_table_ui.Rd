@@ -18,7 +18,7 @@ and links to their datasets at Eurostat.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemeurostat:::mod_index_table_ui("index_table"))
+shiny::fluidPage(golemeurostat:::mod_index_table_ui(id = "index_table"))
 }
 }
 \keyword{internal}
