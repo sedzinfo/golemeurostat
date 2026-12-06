@@ -24,6 +24,6 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(golemeurostat:::mod_country_comp_ui("country_comp"))
+shiny::fluidPage(golemeurostat:::mod_country_comp_ui(id = "country_comp"))
 } # }
 ```

@@ -31,6 +31,6 @@ None. Called for its side effect of registering the module server.
 
 ``` r
 if (FALSE) { # \dontrun{
-mod_change_server("change")
+mod_change_server(id = "change")
 } # }
 ```

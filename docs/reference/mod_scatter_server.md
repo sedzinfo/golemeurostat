@@ -26,6 +26,6 @@ None. Called for its side effect of registering the module server.
 
 ``` r
 if (FALSE) { # \dontrun{
-mod_scatter_server("scatter")
+mod_scatter_server(id = "scatter")
 } # }
 ```

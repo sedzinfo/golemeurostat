@@ -25,6 +25,6 @@ None. Called for its side effect of registering the module server.
 
 ``` r
 if (FALSE) { # \dontrun{
-mod_bar_server("bar")
+mod_bar_server(id = "bar")
 } # }
 ```

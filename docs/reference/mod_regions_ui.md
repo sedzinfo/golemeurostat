@@ -23,6 +23,6 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(golemeurostat:::mod_regions_ui("regions"))
+shiny::fluidPage(golemeurostat:::mod_regions_ui(id = "regions"))
 } # }
 ```

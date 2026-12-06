@@ -24,6 +24,6 @@ None. Called for its side effect of registering the module server.
 
 ``` r
 if (FALSE) { # \dontrun{
-mod_regions_server("regions")
+mod_regions_server(id = "regions")
 } # }
 ```

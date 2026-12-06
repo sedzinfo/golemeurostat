@@ -26,6 +26,6 @@ when Eurostat cannot be reached.
 
 ``` r
 if (FALSE) { # \dontrun{
-get_pyramid("EL")
+get_pyramid(country = "EL")
 } # }
 ```

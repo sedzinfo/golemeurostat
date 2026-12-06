@@ -27,7 +27,7 @@ A data frame with `geo` (the NUTS code), `region`, `country`, `year` and
 ## Examples
 
 ``` r
-head(saved_regional("r_gdp_pps"))
+head(saved_regional(id = "r_gdp_pps"))
 #>    geo region country year value
 #> 1 AL01   Veri Albania 2008    20
 #> 2 AL01   Veri Albania 2009    22

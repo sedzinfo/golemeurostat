@@ -33,6 +33,6 @@ and `value`, or `NULL` with a message when Eurostat cannot be reached.
 
 ``` r
 if (FALSE) { # \dontrun{
-get_indicator("unemployment")
+get_indicator(id = "unemployment")
 } # }
 ```

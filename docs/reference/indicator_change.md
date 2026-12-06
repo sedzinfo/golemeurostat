@@ -72,7 +72,7 @@ either year.
 ## Examples
 
 ``` r
-res <- indicator_change("EL", 2015, 2024)
+res <- indicator_change(country = "EL", year1 = 2015, year2 = 2024)
 head(res$increased)
 #>                                                                                                                          Indicator                               Unit    2015    2024  Change Change %
 #> 1                                                                                      First permits by reason: Employment reasons                             Person  1111.0 22290.0 21179.0  1906.30

@@ -25,6 +25,6 @@ None. Called for its side effect of registering the module server.
 
 ``` r
 if (FALSE) { # \dontrun{
-mod_country_comp_server("country_comp")
+mod_country_comp_server(id = "country_comp")
 } # }
 ```

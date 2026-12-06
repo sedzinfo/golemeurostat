@@ -27,7 +27,7 @@ package has no population pyramids.
 ## Examples
 
 ``` r
-head(saved_pyramid("EL"))
+head(saved_pyramid(country = "EL"))
 #>      sex   age year    value
 #> 1 Female   0-4 1961 8.437061
 #> 2 Female   5-9 1961 8.563425

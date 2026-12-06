@@ -23,6 +23,6 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(golemeurostat:::mod_pyramid_ui("pyramid"))
+shiny::fluidPage(golemeurostat:::mod_pyramid_ui(id = "pyramid"))
 } # }
 ```

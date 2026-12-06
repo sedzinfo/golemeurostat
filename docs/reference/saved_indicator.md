@@ -31,7 +31,7 @@ and `value`, or `NULL` when the package has no values.
 ## Examples
 
 ``` r
-head(saved_indicator("unemployment"))
+head(saved_indicator(id = "unemployment"))
 #>   geo country group year value
 #> 1  AT Austria    EU 2009   5.7
 #> 2  AT Austria    EU 2010   5.2

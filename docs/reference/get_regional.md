@@ -31,6 +31,6 @@ regions cannot be reached.
 
 ``` r
 if (FALSE) { # \dontrun{
-get_regional("r_gdp_pps")
+get_regional(id = "r_gdp_pps")
 } # }
 ```

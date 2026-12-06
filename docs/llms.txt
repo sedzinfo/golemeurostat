@@ -127,7 +127,7 @@ links, as in golemworldbank. Without it, the app sends nothing.
 
 The data and the charts can also be used from R:
 
-[`indicators`](https://sedzinfo.github.io/golemeurostat/reference/indicators.md)`(``)`` ``# the catalog of indicators`` ``unemployment`` ``<-`` `[`get_indicator`](https://sedzinfo.github.io/golemeurostat/reference/get_indicator.md)`(``"unemployment"``)`` `[`plot_country_comp`](https://sedzinfo.github.io/golemeurostat/reference/plot_country_comp.md)`(``unemployment``, `[`c`](https://rdrr.io/r/base/c.html)`(``"EL"``, ``"BG"``, ``"PT"``)``, ``"unemployment"``)`` `[`plot_regions`](https://sedzinfo.github.io/golemeurostat/reference/plot_regions.md)`(`[`get_regional`](https://sedzinfo.github.io/golemeurostat/reference/get_regional.md)`(``"r_gdp_pps"``)``, ``"r_gdp_pps"``)`
+[`indicators`](https://sedzinfo.github.io/golemeurostat/reference/indicators.md)`(``)`` ``# the catalog of indicators`` ``unemployment`` ``<-`` `[`get_indicator`](https://sedzinfo.github.io/golemeurostat/reference/get_indicator.md)`(``id ``=`` ``"unemployment"``)`` `[`plot_country_comp`](https://sedzinfo.github.io/golemeurostat/reference/plot_country_comp.md)`(``data ``=`` ``unemployment``, countries ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"EL"``, ``"BG"``, ``"PT"``)``, indicator ``=`` ``"unemployment"``)`` `[`plot_regions`](https://sedzinfo.github.io/golemeurostat/reference/plot_regions.md)`(``data ``=`` `[`get_regional`](https://sedzinfo.github.io/golemeurostat/reference/get_regional.md)`(``id ``=`` ``"r_gdp_pps"``)``, indicator ``=`` ``"r_gdp_pps"``)`
 
 Eurostat codes the countries with two letters, as ISO does, except
 Greece, which is `EL`.
@@ -207,10 +207,10 @@ its own topic, and needs no R code:
 
 The code of a dataset and of its dimensions are in the [Eurostat data
 browser](https://ec.europa.eu/eurostat/databrowser/).
-`check_indicators("your_id")` tries a new row: it reports the countries
-or regions and the years it has, or what is wrong with it, such as a
-dimension that Eurostat does not know or one left open, which gives more
-than one value per country and year. Run
+`check_indicators(ids = "your_id")` tries a new row: it reports the
+countries or regions and the years it has, or what is wrong with it,
+such as a dimension that Eurostat does not know or one left open, which
+gives more than one value per country and year. Run
 [`check_indicators()`](https://sedzinfo.github.io/golemeurostat/reference/check_indicators.md)
 now and then to check them all, as Eurostat sometimes renames or retires
 a dataset.
@@ -286,7 +286,7 @@ give them in the shape of
 and
 [`get_pyramid()`](https://sedzinfo.github.io/golemeurostat/reference/get_pyramid.md),
 and the examples of the charts use them, such as
-`plot_bar(saved_indicator("unemployment"), "unemployment", country = "EL", top_n = 10)`.
+`plot_bar(data = saved_indicator(id = "unemployment"), indicator = "unemployment", country = "EL", top_n = 10)`.
 
 Source of the data: Eurostat. Administrative boundaries: ©
 EuroGeographics.

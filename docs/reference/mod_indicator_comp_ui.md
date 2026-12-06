@@ -23,6 +23,6 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(golemeurostat:::mod_indicator_comp_ui("indicator_comp"))
+shiny::fluidPage(golemeurostat:::mod_indicator_comp_ui(id = "indicator_comp"))
 } # }
 ```

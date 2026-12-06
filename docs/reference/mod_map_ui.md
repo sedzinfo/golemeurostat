@@ -23,6 +23,6 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(golemeurostat:::mod_map_ui("map"))
+shiny::fluidPage(golemeurostat:::mod_map_ui(id = "map"))
 } # }
 ```
