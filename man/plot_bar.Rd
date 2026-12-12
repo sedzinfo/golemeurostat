@@ -29,6 +29,8 @@ does not drop out of the race for a year. As in golemworldbank, only the
 in the bottom right corner.
 }
 \examples{
-plot_bar(data = saved_indicator(id = "unemployment"), indicator = "unemployment",
-         country = "EL", top_n = 10)
+plot_bar(
+  data = saved_indicator(id = "unemployment"), indicator = "unemployment",
+  country = "EL", top_n = 10
+)
 }

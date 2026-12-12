@@ -122,8 +122,10 @@ year_slider <- function(p) {
 #' @return A plotly object.
 #' @export
 #' @examples
-#' plot_country_comp(data = saved_indicator(id = "unemployment"), countries = c("EL", "BG"),
-#'                   indicator = "unemployment")
+#' plot_country_comp(
+#'   data = saved_indicator(id = "unemployment"), countries = c("EL", "BG"),
+#'   indicator = "unemployment"
+#' )
 plot_country_comp <- function(data, countries, indicator) {
   info <- indicator_info(indicator)
   hover <- function(d) paste0(d$country, "<br>", d$year, ": ", format_value(d$value), " ", info$unit)
@@ -315,8 +317,10 @@ plot_pyramid <- function(data, country) {
 #' @return A plotly object.
 #' @export
 #' @examples
-#' plot_bar(data = saved_indicator(id = "unemployment"), indicator = "unemployment",
-#'          country = "EL", top_n = 10)
+#' plot_bar(
+#'   data = saved_indicator(id = "unemployment"), indicator = "unemployment",
+#'   country = "EL", top_n = 10
+#' )
 plot_bar <- function(data, indicator, country = NULL, top_n = Inf) {
   info <- indicator_info(indicator)
   heading <- chart_title(info$name, 100)
@@ -658,10 +662,12 @@ plot_scatter <- function(x_data, y_data, x_indicator, y_indicator, population = 
     warning = function(w) if (grepl("line.width", conditionMessage(w), fixed = TRUE)) invokeRestart("muffleWarning")
   )
   # and to the size of the codes: in the font of the chart instead, as before (smaller on phones)
-  unsized <- function(traces) lapply(traces, function(t) {
-    t$textfont$size <- NULL
-    t
-  })
+  unsized <- function(traces) {
+    lapply(traces, function(t) {
+      t$textfont$size <- NULL
+      t
+    })
+  }
   p$x$data <- unsized(p$x$data)
   for (k in seq_along(p$x$frames)) {
     p$x$frames[[k]]$data <- unsized(p$x$frames[[k]]$data)

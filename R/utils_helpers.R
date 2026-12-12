@@ -138,42 +138,50 @@ offer_countries <- function(session, input_id, geo, selected, multiple = FALSE, 
   offered <- choices
   shown <- reactiveVal(selected)
   # a pick first, then the select box that follows from it, then the chart, which draws once
-  observeEvent(input[[input_id]], {
-    value <- as.character(input[[input_id]])
-    # the select box showing what it was sent
-    if (setequal(value, shown())) {
-      return()
-    }
-    wanted <<- if (multiple) {
-      kept <- wanted[wanted %in% value | !wanted %in% offered]
-      c(kept, setdiff(value, kept))
-    } else {
-      value
-    }
-    shown(value)
-  }, ignoreNULL = FALSE, ignoreInit = TRUE, priority = 2)
-  observe({
-    req(!isTRUE(session$clientData[[hidden]]))
-    # an error here would end the session
-    have <- tryCatch(geo(), error = function(e) NULL)
-    have <- choices[choices %in% have]
-    req(length(have) > 0)
-    show <- if (multiple) {
-      wanted[wanted %in% have]
-    } else if (isTRUE(wanted %in% have)) {
-      wanted
-    } else if (selected %in% have) {
-      selected
-    } else {
-      unname(have[1])
-    }
-    changed <- !setequal(show, isolate(shown()))
-    if (changed || !identical(have, offered)) {
-      updateSelectizeInput(session, input_id, choices = have, selected = show)
-    }
-    offered <<- have
-    if (changed) shown(show)
-  }, priority = 1)
+  observeEvent(input[[input_id]],
+    {
+      value <- as.character(input[[input_id]])
+      # the select box showing what it was sent
+      if (setequal(value, shown())) {
+        return()
+      }
+      wanted <<- if (multiple) {
+        kept <- wanted[wanted %in% value | !wanted %in% offered]
+        c(kept, setdiff(value, kept))
+      } else {
+        value
+      }
+      shown(value)
+    },
+    ignoreNULL = FALSE,
+    ignoreInit = TRUE,
+    priority = 2
+  )
+  observe(
+    {
+      req(!isTRUE(session$clientData[[hidden]]))
+      # an error here would end the session
+      have <- tryCatch(geo(), error = function(e) NULL)
+      have <- choices[choices %in% have]
+      req(length(have) > 0)
+      show <- if (multiple) {
+        wanted[wanted %in% have]
+      } else if (isTRUE(wanted %in% have)) {
+        wanted
+      } else if (selected %in% have) {
+        selected
+      } else {
+        unname(have[1])
+      }
+      changed <- !setequal(show, isolate(shown()))
+      if (changed || !identical(have, offered)) {
+        updateSelectizeInput(session, input_id, choices = have, selected = show)
+      }
+      offered <<- have
+      if (changed) shown(show)
+    },
+    priority = 1
+  )
   shown
 }
 ##########################################################################################

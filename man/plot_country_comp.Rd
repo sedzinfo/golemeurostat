@@ -22,6 +22,8 @@ One line per country, and the EU-27 average as a dashed gray
 line, for comparison. Titled "Indicator: " and its name, as in golemworldbank.
 }
 \examples{
-plot_country_comp(data = saved_indicator(id = "unemployment"), countries = c("EL", "BG"),
-                  indicator = "unemployment")
+plot_country_comp(
+  data = saved_indicator(id = "unemployment"), countries = c("EL", "BG"),
+  indicator = "unemployment"
+)
 }

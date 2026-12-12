@@ -35,8 +35,8 @@
 #' @param path The file, such as `file.path(cache, "toc.txt")`.
 #' @return `TRUE` or `FALSE`.
 #' @examples
-#' fresh(file.path(cache, "toc.txt"))  # TRUE within a week of a run
-#' fresh("no/such/file")               # FALSE
+#' fresh(file.path(cache, "toc.txt")) # TRUE within a week of a run
+#' fresh("no/such/file") # FALSE
 fresh <- function(path) {
   file.exists(path) && difftime(Sys.time(), file.mtime(path), units = "days") < max_age_days
 }
@@ -53,9 +53,9 @@ fresh <- function(path) {
 #' @return The value, from the cache or from `get()`.
 #' @examples
 #' example_file <- file.path(tempdir(), "example.rds")
-#' cached_rds(example_file, function() data.frame(year = 2024, value = 1.5))  # gets and saves it
-#' cached_rds(example_file, function() stop("not called"))                  # reads the cache
-#' cached_rds(file.path(tempdir(), "failed.rds"), function() NULL)          # NULL, nothing saved
+#' cached_rds(example_file, function() data.frame(year = 2024, value = 1.5)) # gets and saves it
+#' cached_rds(example_file, function() stop("not called")) # reads the cache
+#' cached_rds(file.path(tempdir(), "failed.rds"), function() NULL) # NULL, nothing saved
 cached_rds <- function(path, get) {
   if (fresh(path)) {
     return(readRDS(path))
@@ -111,8 +111,8 @@ download_table <- function(code) {
 #'   freq = "A", unit = rep(c("PC", "NR"), each = 4), geo = c("EL", "IT"),
 #'   time = rep(c("2023", "2024"), each = 2), values = 1:8
 #' )
-#' series_of(toy, c("EL", "IT", "FR"), least = 2)  # both units, two series
-#' series_of(toy, c("EL", "IT", "FR"), least = 3)  # NULL: no unit has three countries
+#' series_of(toy, c("EL", "IT", "FR"), least = 2) # both units, two series
+#' series_of(toy, c("EL", "IT", "FR"), least = 3) # NULL: no unit has three countries
 series_of <- function(raw, areas, least) {
   dims <- setdiff(names(raw), c("freq", "geo", "time", "values"))
   raw <- raw[raw$geo %in% areas, ]
@@ -159,7 +159,7 @@ label_of <- function(dim, code) {
 #' @examples
 #' # one series of sdg_10_10 is labeled Percentage, but its values are amounts in PPS
 #' correction_of("sdg_10_10", c(freq = "A", indic_ppp = "EXP_PPS_EU27_2020_HAB"))$unit
-#' correction_of("sdg_10_10", c(freq = "A", indic_ppp = "OTHER"))  # NULL
+#' correction_of("sdg_10_10", c(freq = "A", indic_ppp = "OTHER")) # NULL
 correction_of <- function(table, codes) {
   for (k in which(corrections$table == table)) {
     wanted <- if (nzchar(corrections$filter[k])) parse_filters(corrections$filter[k]) else list()

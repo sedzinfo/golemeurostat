@@ -36,8 +36,8 @@
 #' @param path The file, such as `file.path(cache, "series", "pyramids.rds")`.
 #' @return `TRUE` or `FALSE`.
 #' @examples
-#' fresh(file.path(cache, "series", "pyramids.rds"))  # TRUE within a week of a run
-#' fresh("no/such/file")                              # FALSE
+#' fresh(file.path(cache, "series", "pyramids.rds")) # TRUE within a week of a run
+#' fresh("no/such/file") # FALSE
 fresh <- function(path) {
   file.exists(path) && difftime(Sys.time(), file.mtime(path), units = "days") < max_age_days
 }
@@ -54,9 +54,9 @@ fresh <- function(path) {
 #' @return The value, from the cache or from `get()`.
 #' @examples
 #' example_file <- file.path(tempdir(), "example.rds")
-#' cached_rds(example_file, function() data.frame(year = 2024, value = 1.5))  # gets and saves it
-#' cached_rds(example_file, function() stop("not called"))                  # reads the cache
-#' cached_rds(file.path(tempdir(), "failed.rds"), function() NULL)          # NULL, nothing saved
+#' cached_rds(example_file, function() data.frame(year = 2024, value = 1.5)) # gets and saves it
+#' cached_rds(example_file, function() stop("not called")) # reads the cache
+#' cached_rds(file.path(tempdir(), "failed.rds"), function() NULL) # NULL, nothing saved
 cached_rds <- function(path, get) {
   if (fresh(path)) {
     return(readRDS(path))
@@ -78,7 +78,7 @@ cached_rds <- function(path, get) {
 #' @return A data frame, one row per value, with the year in `time`; `NULL`, with a message,
 #'   when the download fails.
 #' @examples
-#' info <- indicator_info("unemployment")  # hand-written: une_rt_a, sex=T;age=Y15-74;unit=PC_ACT
+#' info <- indicator_info("unemployment") # hand-written: une_rt_a, sex=T;age=Y15-74;unit=PC_ACT
 #' info[c("id", "dataset", "filters", "generated")]
 #' \dontrun{
 #' # downloads it the first time; then it reads data-raw/cache/series/unemployment.rds
