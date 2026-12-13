@@ -18,3 +18,5 @@
 ^data-raw$
 ^generate_package.*\.R$
 ^CITATION\.cff$
+
+^TODO\.md$
