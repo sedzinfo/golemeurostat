@@ -17,6 +17,7 @@ BugReports: https://github.com/sedzinfo/golemeurostat/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Imports:
+    bslib,
     cachem,
     config,
     DT,

@@ -12,10 +12,9 @@ A \code{tagList} for the head of the page.
 \description{
 As in golemworldbank: loads the cookie banner shared with the
 sites of sedzinfo.github.io, which loads Google Analytics only after the
-visitor accepts, and two files shared by the apps (\code{shared_url}): the style of
-the banner on Bootstrap 3, which lacks most of the Bootstrap 5 classes of the
-banner (\code{analytics.css}), and the script that reports the tabs as pages
-(\code{analytics.js}).
+visitor accepts, and the script shared by the apps that reports the tabs as
+pages (\code{analytics.js}). The banner is styled with the classes of Bootstrap 5,
+the Bootstrap of the page.
 }
 \examples{
 golemeurostat:::analytics_resources()

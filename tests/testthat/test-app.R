@@ -41,7 +41,16 @@ test_that("the cookie banner and Google Analytics are in the page only with anal
   on <- htmltools::renderTags(app_ui(NULL, analytics = TRUE))
   expect_match(on$head, "https://sedzinfo.github.io/consent.js", fixed = TRUE)
   expect_match(on$head, "https://sedzinfo.github.io/shiny/analytics.js", fixed = TRUE)
+  # analytics.css styles the cookie banner on Bootstrap 3 only: Bootstrap 5 has the classes it uses
+  expect_no_match(on$head, "analytics.css", fixed = TRUE)
   expect_match(on$html, "#cookie-settings", fixed = TRUE)
+})
+
+test_that("the page is on Bootstrap 5, as the other apps", {
+  deps <- htmltools::resolveDependencies(htmltools::renderTags(app_ui(NULL))$dependencies)
+  bootstrap <- Filter(function(d) d$name == "bootstrap", deps)
+  expect_length(bootstrap, 1)
+  expect_match(bootstrap[[1]]$version, "^5\\.")
 })
 
 test_that("the app has the tabs of golemworldbank, with two maps", {

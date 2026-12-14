@@ -2,9 +2,9 @@
 #
 ##########################################################################################
 #' @title The application user interface
-#' @description A navbar page with one tab per module, in the layout of
-#' golemworldbank, which the two apps share (`shared_layout()`): a compact
-#' navbar, and charts that fill the window under their controls.
+#' @description A navbar page with one tab per module, on Bootstrap 5 as the
+#' other apps, in the layout of golemworldbank, which the two apps share
+#' (`shared_layout()`): charts that fill the window under their controls.
 #' @param request Internal parameter for `{shiny}`. DO NOT REMOVE.
 #' @param analytics `TRUE` to add Google Analytics, with its cookie banner
 #'   (see `analytics_resources()`) and a footer with the links of the banner
@@ -25,6 +25,9 @@ app_ui <- function(request, analytics = FALSE) {
       title = "Data: Eurostat",
       collapsible = TRUE,
       fluid = TRUE,
+      # Bootstrap 5, as the other apps: the cookie banner of consent.js is styled with its classes,
+      # and dark_mode.js switches on its dark color mode
+      theme = bslib::bs_theme(version = 5),
       windowTitle = "Eurostat",
       footer = if (analytics) analytics_footer(),
       # the tabs of golemworldbank, in its order, with two maps, of the countries and of the regions
@@ -70,8 +73,8 @@ shared_css <- function() {
 ##########################################################################################
 #' The layout shared with golemworldbank
 #'
-#' \code{layout.css}: a compact navbar, and tabs that fill the window, with charts that stretch
-#' to its bottom; on phones, a page that scrolls, with entries big enough for a finger.
+#' \code{layout.css}: tabs that fill the window, with charts that stretch to its bottom; on
+#' phones, a page that scrolls, with entries big enough for a finger.
 #' \code{layout.js}: the charts laid out for a phone. Both from sedzinfo.github.io
 #' (\code{shared_url}), for the head of the page, after \code{shared_css()}.
 #'

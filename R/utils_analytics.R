@@ -10,10 +10,9 @@ consent_script <- "https://sedzinfo.github.io/consent.js"
 #' @title Google Analytics for the public deployment
 #' @description As in golemworldbank: loads the cookie banner shared with the
 #' sites of sedzinfo.github.io, which loads Google Analytics only after the
-#' visitor accepts, and two files shared by the apps (`shared_url`): the style of
-#' the banner on Bootstrap 3, which lacks most of the Bootstrap 5 classes of the
-#' banner (`analytics.css`), and the script that reports the tabs as pages
-#' (`analytics.js`).
+#' visitor accepts, and the script shared by the apps that reports the tabs as
+#' pages (`analytics.js`). The banner is styled with the classes of Bootstrap 5,
+#' the Bootstrap of the page.
 #' @return A `tagList` for the head of the page.
 #' @keywords internal
 #' @examples
@@ -21,7 +20,6 @@ consent_script <- "https://sedzinfo.github.io/consent.js"
 analytics_resources <- function() {
   tagList(
     tags$script(src = consent_script, defer = NA),
-    tags$link(rel = "stylesheet", href = paste0(shared_url, "analytics.css")),
     tags$script(src = paste0(shared_url, "analytics.js"))
   )
 }
@@ -31,7 +29,8 @@ analytics_resources <- function() {
 #' @title Footer with the links of the cookie banner
 #' @description "Cookie settings" opens the banner again, so that visitors can
 #' change their choice at any time, as the privacy note promises; "Privacy"
-#' opens that note.
+#' opens that note. The links are centered in small text by the layout shared
+#' with golemworldbank (`shared_layout()`).
 #' @return A `div` for the bottom of the page.
 #' @keywords internal
 #' @examples
