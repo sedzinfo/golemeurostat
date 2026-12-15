@@ -3,6 +3,10 @@
 ##########################################################################################
 #' @title Address of the cookie banner shared by the sites of sedzinfo.github.io
 #' @noRd
+#' @examples
+#' \dontrun{
+#' consent_script
+#' }
 consent_script <- "https://sedzinfo.github.io/consent.js"
 ##########################################################################################
 #

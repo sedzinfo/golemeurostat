@@ -8,6 +8,11 @@
 #' @param ... character vectors, specifying subdirectory and file(s) within your
 #'   package. The default, none, returns the root of the app.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' app_sys("extdata")
+#' app_sys("extdata", "indicators.csv")
+#' }
 app_sys <- function(...) {
   system.file(..., package = "golemeurostat")
 }
@@ -21,6 +26,11 @@ app_sys <- function(...) {
 #' @param use_parent Logical, scan the parent directory for config file.
 #' @param file Location of the config file
 #' @noRd
+#' @examples
+#' \dontrun{
+#' # a value of inst/golem-config.yml
+#' get_golem_config(value = "app_prod")
+#' }
 get_golem_config <- function(
   value,
   config = Sys.getenv("GOLEM_CONFIG_ACTIVE", Sys.getenv("R_CONFIG_ACTIVE", "default")),

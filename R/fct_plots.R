@@ -12,6 +12,12 @@
 #' @param width The most characters on a line.
 #' @return A list: `title`, for the layout, and `top`, the top margin.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' title <- chart_title(text = "A long title of an indicator of the main tables of Eurostat, on two lines", top = 100)
+#' title$top
+#' title$title$text
+#' }
 chart_title <- function(text, top, width = 70) {
   lines <- strwrap(text, width)
   # plotly writes a title 1.4 times the size of the font of the chart, and 1.3 times that
@@ -32,6 +38,10 @@ chart_title <- function(text, top, width = 70) {
 #' name alone for the indicators of Eurostat's main tables that have no unit.
 #' @param info The row of the indicator in [indicators()].
 #' @noRd
+#' @examples
+#' \dontrun{
+#' with_unit(info = indicator_info(id = "unemployment"))
+#' }
 with_unit <- function(info) {
   if (nzchar(info$unit)) paste0(info$name, " (", info$unit, ")") else info$name
 }
@@ -46,6 +56,13 @@ with_unit <- function(info) {
 #' @param width The most characters on a line.
 #' @return A list for the `title` of a plotly axis.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' info <- indicator_info(id = "unemployment")
+#' axis_title(info = info, width = 80)
+#' # a long title is wrapped
+#' axis_title(info = info, width = 20)
+#' }
 axis_title <- function(info, width) {
   text <- with_unit(info)
   if (nchar(text) <= width) {
@@ -66,6 +83,16 @@ axis_title <- function(info, width) {
 #' @return The plotly object.
 #' @importFrom plotly %>%
 #' @noRd
+#' @examples
+#' \dontrun{
+#' p <- plotly::plot_ly(
+#'   data = data.frame(x = 1:2, y = 1:2, year = c(2023, 2024)),
+#'   x = ~x, y = ~y, frame = ~year, type = "scatter", mode = "markers"
+#' )
+#' p <- plotly::plotly_build(p = p)
+#' labels <- c("2023" = "first", "2024" = "second")
+#' label_frames(p = p, labels = labels, annotation = list(x = 0.5, y = 0.5, showarrow = FALSE))
+#' }
 label_frames <- function(p, labels, annotation) {
   annotate <- function(name) list(c(list(text = unname(labels[name])), annotation))
   p$x$layout$annotations <- annotate(p$x$frames[[1]]$name)
@@ -92,6 +119,14 @@ label_frames <- function(p, labels, annotation) {
 #' @param p A plotly object with frames.
 #' @return The plotly object, built.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' p <- plotly::plot_ly(
+#'   data = data.frame(x = 1:2, y = 1:2, year = c(2023, 2024)),
+#'   x = ~x, y = ~y, frame = ~year, type = "scatter", mode = "markers"
+#' )
+#' year_slider(p = p)
+#' }
 year_slider <- function(p) {
   p <- plotly::plotly_build(p)
   if (length(p$x$layout$sliders) == 0) {
@@ -391,6 +426,10 @@ plot_bar <- function(data, indicator, country = NULL, top_n = Inf) {
 #'   annotation, in the chart and in each frame.
 #' @return The plotly object.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' fit_year(p = plotly::plot_ly(x = 1:2, y = 1:2, type = "scatter", mode = "markers"))
+#' }
 fit_year <- function(p) {
   htmlwidgets::onRender(p, "function(el) {
     function fit() {
@@ -416,6 +455,11 @@ fit_year <- function(p) {
 #' dark blue for the highest, in 1000 steps.
 #' @importFrom grDevices colorRampPalette
 #' @noRd
+#' @examples
+#' \dontrun{
+#' length(map_colors)
+#' map_colors[c(1, 500, 1000)]
+#' }
 map_colors <- colorRampPalette(c("#B2182B", "#FFFFFF", "#08306b"))(1000)
 ##########################################################################################
 #
@@ -431,6 +475,16 @@ map_colors <- colorRampPalette(c("#B2182B", "#FFFFFF", "#08306b"))(1000)
 #' @param label Name of each row, for the hover labels.
 #' @return A plotly object.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' data <- saved_regional(id = "r_gdp_pps")
+#' choropleth(
+#'   data = data,
+#'   info = indicator_info(id = "r_gdp_pps"),
+#'   level = 2,
+#'   label = paste0(data$region, " (", data$country, ")")
+#' )
+#' }
 choropleth <- function(data, info, level, label) {
   heading <- chart_title(paste("Indicator:", info$name), 100)
   data$label <- label
@@ -537,6 +591,14 @@ plot_regions <- function(data, indicator) {
 #' @param population Data frame from [get_indicator()], or `NULL`.
 #' @return The population of each row.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' rows <- data.frame(geo = c("EL", "EL", "BG"), year = c(2000, 2005, 2005))
+#' population <- data.frame(geo = "EL", year = c(2000, 2010), value = c(10, 11))
+#' # between two years in a straight line, NA for a country without values
+#' population_of(rows = rows, population = population)
+#' population_of(rows = rows, population = NULL)
+#' }
 population_of <- function(rows, population) {
   out <- rep(NA_real_, nrow(rows))
   if (is.null(population)) {

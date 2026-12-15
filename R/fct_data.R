@@ -5,6 +5,12 @@
 #' @description The catalog of indicators, the names of the regions and the
 #' disk cache, once read or opened.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' # empty until something is read
+#' indicators()
+#' ls(memory)
+#' }
 memory <- new.env(parent = emptyenv())
 ##########################################################################################
 #
@@ -12,6 +18,10 @@ memory <- new.env(parent = emptyenv())
 #' @title Eurostat code of the EU-27 average
 #' @description The charts show it next to the countries, for comparison.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' eu_average
+#' }
 eu_average <- "EU27_2020"
 ##########################################################################################
 #
@@ -66,6 +76,15 @@ indicators <- function() {
 #' tells them apart.
 #' @param table Rows of the catalog.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' table <- data.frame(
+#'   level = "country", dataset = "une_rt_a",
+#'   filters = c("freq=A;sex=T;age=Y15-74", "age=Y15-74;sex=T")
+#' )
+#' # the same key: the order of the filters and freq=A do not matter
+#' series_key(table = table)
+#' }
 series_key <- function(table) {
   vapply(seq_len(nrow(table)), function(i) {
     pairs <- setdiff(strsplit(table$filters[i], ";", fixed = TRUE)[[1]], "freq=A")
@@ -79,6 +98,12 @@ series_key <- function(table) {
 #' @param id The `id` of the indicator in [indicators()].
 #' @return The row of the indicator, an error for an unknown id.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' indicator_info(id = "unemployment")
+#' # an error for an unknown id
+#' try(indicator_info(id = "no_such_indicator"))
+#' }
 indicator_info <- function(id) {
   table <- indicators()
   if (!id %in% table$id) {
@@ -93,6 +118,10 @@ indicator_info <- function(id) {
 #' @param text The `filters` of the catalog, such as "sex=T;age=Y15-74".
 #' @return A named list, such as `list(sex = "T", age = "Y15-74")`.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' parse_filters(text = "sex=T;age=Y15-74")
+#' }
 parse_filters <- function(text) {
   pairs <- strsplit(strsplit(text, ";", fixed = TRUE)[[1]], "=", fixed = TRUE)
   stats::setNames(lapply(pairs, `[`, 2), vapply(pairs, `[`, "", 1))
@@ -128,6 +157,12 @@ countries <- function() {
 #' @description Set with `options(golemeurostat.cache_dir = )`, by default the
 #' cache folder of R for this package.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' cache_dir()
+#' options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
+#' cache_dir()
+#' }
 cache_dir <- function() {
   getOption("golemeurostat.cache_dir", tools::R_user_dir("golemeurostat", which = "cache"))
 }
@@ -139,6 +174,12 @@ cache_dir <- function() {
 #' Eurostat at most once a day for each indicator, and shares the downloads
 #' with every session and app run.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
+#' data_cache()$set(key = "example", value = 1:3)
+#' data_cache()$get(key = "example")
+#' }
 data_cache <- function() {
   dir <- file.path(cache_dir(), "data")
   if (!identical(memory$cache_dir, dir)) {
@@ -156,6 +197,16 @@ data_cache <- function() {
 #' @param download Function that downloads it, returning `NULL` when it
 #'   cannot, which is not kept.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
+#' # the first call downloads, the second one takes the value from the cache
+#' cached(key = "example_cached", download = function() {
+#'   message("downloading")
+#'   1:3
+#' })
+#' cached(key = "example_cached", download = function() stop("not reached"))
+#' }
 cached <- function(key, download) {
   kept <- data_cache()$get(key)
   if (!cachem::is.key_missing(kept)) {
@@ -178,6 +229,11 @@ cached <- function(key, download) {
 #' @return The data frame of [eurostat::get_eurostat()]; an error when
 #'   Eurostat cannot be reached, refuses the query or has no values for it.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' # one request to Eurostat
+#' fetch_eurostat(dataset = "une_rt_a", filters = list(geo = "EL", sex = "T", age = "Y15-74", unit = "PC_ACT"))
+#' }
 fetch_eurostat <- function(dataset, filters) {
   suppressMessages(eurostat::get_eurostat(dataset, filters = filters, time_format = "num", cache = FALSE))
 }
@@ -190,6 +246,11 @@ fetch_eurostat <- function(dataset, filters) {
 #' @return The data frame of [eurostat::get_eurostat()], or `NULL` with a
 #'   message when Eurostat cannot be reached or refuses the query.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' # one request to Eurostat; NULL with a message when it fails
+#' download_eurostat(dataset = "une_rt_a", filters = list(geo = "EL", sex = "T", age = "Y15-74", unit = "PC_ACT"))
+#' }
 download_eurostat <- function(dataset, filters) {
   tryCatch(
     fetch_eurostat(dataset, filters),
@@ -210,6 +271,10 @@ download_eurostat <- function(dataset, filters) {
 #' misplaced. Read once and kept in memory.
 #' @return A data frame with `id`, `geo`, `year`, `value` and `reason`.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' known_errors()
+#' }
 known_errors <- function() {
   if (is.null(memory$errors)) {
     path <- app_sys("extdata", "errors.csv")
@@ -234,6 +299,15 @@ known_errors <- function() {
 #' @param id The `id` of the indicator, or `NULL` to keep every value.
 #' @return `data` without the values that are wrong.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' errors <- known_errors()
+#' data <- data.frame(geo = errors$geo[1], year = errors$year[1], value = errors$value[1])
+#' # the value of known_errors() is left out
+#' drop_known_errors(data = data, id = errors$id[1])
+#' # without an id, every value is kept
+#' drop_known_errors(data = data, id = NULL)
+#' }
 drop_known_errors <- function(data, id) {
   errors <- known_errors()
   errors <- errors[errors$id %in% id, ]
@@ -260,6 +334,16 @@ drop_known_errors <- function(data, id) {
 #' @param id The `id` of the indicator, for `known_errors()`.
 #' @return A data frame with `geo`, `country`, `group`, `year` and `value`.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' raw <- data.frame(
+#'   geo = c("EL", "EA20", "US", "EL"),
+#'   time = c(2023, 2023, 2023, 2024),
+#'   values = c(11.1, 6.6, 3.6, NA)
+#' )
+#' # only the countries of the app, without missing values
+#' tidy_countries(raw = raw)
+#' }
 tidy_countries <- function(raw, id = NULL) {
   known <- countries()
   raw <- raw[!is.na(raw$values) & raw$geo %in% known$code, ]
@@ -321,6 +405,11 @@ get_indicator <- function(id) {
 #' @return The data frame of the file, or `NULL` when the package does not have
 #'   it.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' saved_file(name = "values")
+#' saved_file(name = "no_such_file")
+#' }
 saved_file <- function(name) {
   if (is.null(memory[[name]])) {
     path <- app_sys("extdata", paste0(name, ".rds"))
@@ -376,6 +465,16 @@ saved_indicator <- function(id) {
 #' @param id The `id` of the indicator, for `known_errors()`.
 #' @return A data frame with `geo`, `region`, `country`, `year` and `value`.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' raw <- data.frame(
+#'   geo = c("EL30", "EL30", "ELZZ"),
+#'   time = c(2023, 2024, 2024),
+#'   values = c(101, 105, 1)
+#' )
+#' # only the regions of the outlines, with their names
+#' tidy_regions(raw = raw, names = c(EL30 = "Attiki", EL52 = "Kentriki Makedonia"))
+#' }
 tidy_regions <- function(raw, names, id = NULL) {
   raw <- raw[!is.na(raw$values) & raw$geo %in% names(names), ]
   known <- countries()
@@ -453,6 +552,10 @@ saved_regional <- function(id) {
 #' @description The five-year groups of Eurostat's population by age group and
 #' sex (`demo_pjangroup`), from under 5 to 85 and over.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' pyramid_ages
+#' }
 pyramid_ages <- c("Y_LT5", paste0("Y", seq(5, 80, 5), "-", seq(9, 84, 5)), "Y_GE85")
 ##########################################################################################
 #
@@ -465,6 +568,12 @@ pyramid_ages <- c("Y_LT5", paste0("Y", seq(5, 80, 5), "-", seq(9, 84, 5)), "Y_GE
 #' @return A data frame with `sex` ("Male" or "Female"), `age` (a factor, "0-4"
 #'   to "85+"), `year` and `value`.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' raw <- expand.grid(sex = c("M", "F"), age = pyramid_ages, time = 2023)
+#' raw$values <- 100
+#' head(tidy_pyramid(raw = raw))
+#' }
 tidy_pyramid <- function(raw) {
   label <- function(age) sub("^Y", "", sub("^Y_GE85$", "85+", sub("^Y_LT5$", "0-4", age)))
   raw <- raw[!is.na(raw$values) & raw$age %in% pyramid_ages & raw$sex %in% c("M", "F"), ]
@@ -500,6 +609,11 @@ tidy_pyramid <- function(raw) {
 #' @param least The smallest jump, in points.
 #' @return The years that jump, in order.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' pyramid <- saved_pyramid(country = "EL")
+#' jumping_years(data = pyramid)
+#' }
 jumping_years <- function(data, least = 10) {
   shares <- tapply(data$value, list(data$year, paste(data$sex, data$age)), sum)
   years <- as.integer(rownames(shares))
@@ -571,6 +685,11 @@ saved_pyramid <- function(country) {
 #' of the European Commission, as GeoJSON.
 #' @param level 0 or 2.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' nuts_file_name(level = 0)
+#' nuts_file_name(level = 2)
+#' }
 nuts_file_name <- function(level) {
   sprintf("NUTS_RG_20M_2024_4326_LEVL_%d.geojson", level)
 }
@@ -581,6 +700,11 @@ nuts_file_name <- function(level) {
 #' @description Next to the other downloads; the app serves it to the browser
 #' under `nuts/`.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
+#' nuts_dir()
+#' }
 nuts_dir <- function() {
   dir <- file.path(cache_dir(), "nuts")
   dir.create(dir, recursive = TRUE, showWarnings = FALSE)
@@ -594,6 +718,12 @@ nuts_dir <- function() {
 #' @return The path of the file, or `NULL` with a message when GISCO cannot be
 #'   reached.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
+#' # one download of GISCO, the first time only
+#' nuts_file(level = 0)
+#' }
 nuts_file <- function(level) {
   path <- file.path(nuts_dir(), nuts_file_name(level))
   if (!file.exists(path)) {
@@ -617,6 +747,11 @@ nuts_file <- function(level) {
 #' scale (see `add_outlines()`). `data-raw/build_values.R` writes it into
 #' `inst/app/www`, which the app serves under `www/`.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' country_outlines
+#' app_sys("app/www", country_outlines)
+#' }
 country_outlines <- "countries_RG_20M_2024_4326.geojson"
 ##########################################################################################
 #
@@ -632,6 +767,15 @@ country_outlines <- "countries_RG_20M_2024_4326.geojson"
 #'   `countries/distribution/XX-region-20m-4326-2024.geojson`), read the same way.
 #' @return `nuts` with the features of `extra` added.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' nuts <- list(features = list())
+#' extra <- list(list(features = list(list(
+#'   properties = list(CNTR_ID = "MD", NAME_ENGL = "Moldova")
+#' ))))
+#' out <- add_outlines(nuts = nuts, extra = extra)
+#' out$features[[1]]$properties$NUTS_ID
+#' }
 add_outlines <- function(nuts, extra) {
   for (country in extra) {
     for (feature in country$features) {
@@ -655,6 +799,12 @@ add_outlines <- function(nuts, extra) {
 #' @return A URL, or the outlines of the countries as [jsonlite::read_json()]
 #'   reads them.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' # outside the app: the outlines of the countries themselves, and the address of GISCO for the regions
+#' class(nuts_url(level = 0))
+#' nuts_url(level = 2)
+#' }
 nuts_url <- function(level) {
   in_app <- "nuts" %in% names(shiny::resourcePaths())
   if (level == 0) {
@@ -683,6 +833,12 @@ nuts_url <- function(level) {
 #' @return The names, in the Latin alphabet, by their NUTS code, or `NULL`
 #'   when the outlines cannot be downloaded.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
+#' # one download of GISCO, the first time only
+#' head(nuts_names(level = 0))
+#' }
 nuts_names <- function(level) {
   key <- paste0("names_", level)
   if (is.null(memory[[key]])) {

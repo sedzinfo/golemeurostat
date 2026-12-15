@@ -4,6 +4,10 @@
 #' @title The font of the charts
 #' @description Large and bold, as in golemworldbank.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' font_style$size
+#' }
 font_style <- list(size = 20, color = "gray25", weight = "bold")
 ##########################################################################################
 #
@@ -14,6 +18,10 @@ font_style <- list(size = 20, color = "gray25", weight = "bold")
 #' @param n Numbers.
 #' @return Text, such as "10.4M" for 10,366,586.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' format_value(n = c(10366586, 1234, 0.0752, 4.2e9))
+#' }
 format_value <- function(n) {
   a <- abs(n)
   div <- ifelse(a >= 1e12, 1e12, ifelse(a >= 1e9, 1e9, ifelse(a >= 1e6, 1e6, ifelse(a >= 1e3, 1e3, 1))))
@@ -29,6 +37,10 @@ format_value <- function(n) {
 #' @param first_frame Name of the first frame, the first year.
 #' @return A list for `updatemenus` of a plotly layout.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' animation_buttons(first_frame = "2000")
+#' }
 animation_buttons <- function(first_frame) {
   # duration 0 makes plotly drop the queued frames instead of finishing them
   halt <- list(mode = "immediate", frame = list(duration = 0, redraw = TRUE), transition = list(duration = 0))
@@ -56,6 +68,11 @@ animation_buttons <- function(first_frame) {
 #' @return A data frame with `label`, `value` (the id), `optgroup` (the topic)
 #'   and `dataset`, as a select box filled by the server takes it.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' head(indicator_choices(level = "country"))
+#' head(indicator_choices(level = "region"))
+#' }
 indicator_choices <- function(level = "country") {
   table <- indicators()
   table <- table[table$level == level, ]
@@ -70,6 +87,10 @@ indicator_choices <- function(level = "country") {
 #' @description Searches the names and the dataset codes, such as "une_rt_a",
 #' and shows every indicator when nothing is typed.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' indicator_options()
+#' }
 indicator_options <- function() {
   list(searchField = c("label", "dataset"), maxOptions = nrow(indicators()), placeholder = "Type to search")
 }
@@ -84,6 +105,14 @@ indicator_options <- function() {
 #' @param selected The id of the indicator picked at first.
 #' @param level "country" or "region".
 #' @noRd
+#' @examples
+#' \dontrun{
+#' ui <- shiny::fluidPage(shiny::selectizeInput(inputId = "indicator", label = "Indicator", choices = NULL))
+#' server <- function(input, output, session) {
+#'   fill_indicators(session = session, input_id = "indicator", selected = "unemployment")
+#' }
+#' shiny::shinyApp(ui = ui, server = server)
+#' }
 fill_indicators <- function(session, input_id, selected, level = "country") {
   updateSelectizeInput(session, input_id, choices = indicator_choices(level), selected = selected, server = TRUE)
 }
@@ -96,6 +125,11 @@ fill_indicators <- function(session, input_id, selected, level = "country") {
 #' @param average Offer the EU-27 too, for the tabs of one country.
 #' @return A named vector of Eurostat codes.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' head(country_choices())
+#' head(country_choices(average = TRUE), n = 3)
+#' }
 country_choices <- function(average = FALSE) {
   known <- countries()
   known <- known[known$group != "EU-27", ]
@@ -129,6 +163,23 @@ country_choices <- function(average = FALSE) {
 #' @param output_id The id of the chart of the tab.
 #' @return A reactive of the countries to draw: those picked that have values.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' ui <- shiny::fluidPage(
+#'   shiny::selectizeInput(inputId = "countries", label = "Countries", choices = NULL, multiple = TRUE)
+#' )
+#' server <- function(input, output, session) {
+#'   # the countries that have values: here made up
+#'   shown <- offer_countries(
+#'     session = session,
+#'     input_id = "countries",
+#'     geo = shiny::reactive(c("EL", "BG", "FR")),
+#'     selected = c("EL", "BG"),
+#'     multiple = TRUE
+#'   )
+#' }
+#' shiny::shinyApp(ui = ui, server = server)
+#' }
 offer_countries <- function(session, input_id, geo, selected, multiple = FALSE, average = FALSE, output_id = "plot") {
   input <- session$input
   choices <- country_choices(average)
@@ -197,6 +248,14 @@ offer_countries <- function(session, input_id, geo, selected, multiple = FALSE, 
 #' @param p A plotly object with frames.
 #' @return The plotly object, built.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' p <- plotly::plot_ly(
+#'   data = data.frame(x = 1:2, y = 1:2, year = c(2023, 2024)),
+#'   x = ~x, y = ~y, frame = ~year, type = "scatter", mode = "markers"
+#' )
+#' keep_legend_clicks(p = p)
+#' }
 keep_legend_clicks <- function(p) {
   p <- plotly::plotly_build(p)
   without_visible <- function(trace) {

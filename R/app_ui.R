@@ -54,6 +54,11 @@ app_ui <- function(request, analytics = FALSE) {
 #' them from there: a fix reaches every app without deploying it again.
 #'
 #' @noRd
+#' @examples
+#' \dontrun{
+#' shared_url
+#' paste0(shared_url, "apps.css")
+#' }
 shared_url <- "https://sedzinfo.github.io/shiny/"
 ##########################################################################################
 #
@@ -65,6 +70,11 @@ shared_url <- "https://sedzinfo.github.io/shiny/"
 #' inputs, so the page loads those, then this, then the app's own, which can override it.
 #'
 #' @noRd
+#' @examples
+#' \dontrun{
+#' # a link tag for the head of the page
+#' shared_css()
+#' }
 shared_css <- function() {
   tags$link(rel = "stylesheet", href = paste0(shared_url, "apps.css"))
 }
@@ -79,6 +89,11 @@ shared_css <- function() {
 #' (\code{shared_url}), for the head of the page, after \code{shared_css()}.
 #'
 #' @noRd
+#' @examples
+#' \dontrun{
+#' shared_layout()
+#' shiny::fluidPage(shiny::tags$head(shared_css(), shared_layout()))
+#' }
 shared_layout <- function() {
   tagList(
     tags$link(rel = "stylesheet", href = paste0(shared_url, "layout.css")),
@@ -96,6 +111,11 @@ shared_layout <- function() {
 #' `image`, a screenshot of it, are left out of the page while they are `NULL`:
 #' fill them in once the app is deployed.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' app_meta$title
+#' app_meta$description
+#' }
 app_meta <- list(
   url = NULL,
   title = "Eurostat",

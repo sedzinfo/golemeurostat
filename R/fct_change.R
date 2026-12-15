@@ -29,6 +29,18 @@ all_values <- function() {
 #' @param values Data frame of [all_values()].
 #' @return A list: `years`, `from` and `to`.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' values <- data.frame(
+#'   id = c("a", "b", "a", "b", "a"),
+#'   geo = "EL",
+#'   year = c(2022, 2022, 2023, 2023, 2024),
+#'   value = 1
+#' )
+#' # the latest year has too few indicators, so 2023 and 2022 are compared
+#' change_years(values = values)
+#' change_years(values = NULL)
+#' }
 change_years <- function(values = all_values()) {
   if (is.null(values)) {
     return(list(years = character(0), from = NULL, to = NULL))
@@ -143,6 +155,10 @@ indicator_change <- function(country, year1, year2, include_rates = FALSE, inclu
 #' @param unit,name Units and names of indicators, from [indicators()].
 #' @return A logical vector.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' is_percentage(unit = c("% of GDP", "Per 1,000 inhabitants", ""), name = c("a", "b", "Stocks in % of GDP"))
+#' }
 is_percentage <- function(unit, name = "") {
   grepl("%|percent", ifelse(nzchar(unit), unit, name), ignore.case = TRUE)
 }
