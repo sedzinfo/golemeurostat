@@ -2,18 +2,21 @@
 % Please edit documentation in R/fct_plots.R
 \name{render_index_table}
 \alias{render_index_table}
-\title{Table of the indicators}
+\title{Render the table of the indicators}
 \usage{
 render_index_table()
 }
 \value{
-A DT table.
+DT table
 }
 \description{
-Every indicator of \code{\link[=indicators]{indicators()}}, with its unit, whether it is
-for countries or regions, a link to its dataset in the database of Eurostat
-and its definition. As in golemworldbank, the table is one long page, which
-can be searched and sorted.
+Renders every indicator of \code{\link[=indicators]{indicators()}}, with its unit, whether it is for
+countries or regions, a link to its dataset in the database of Eurostat and its
+definition, as a DataTable.
+}
+\details{
+As in golemworldbank, the table is one long page, which can be searched and
+sorted.
 }
 \examples{
 render_index_table()

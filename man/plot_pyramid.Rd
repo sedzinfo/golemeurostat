@@ -2,27 +2,31 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_pyramid}
 \alias{plot_pyramid}
-\title{Population pyramid, animated by year}
+\title{Plot a population pyramid}
 \usage{
 plot_pyramid(data, country)
 }
 \arguments{
-\item{data}{Data frame from \code{\link[=get_pyramid]{get_pyramid()}}.}
+\item{data}{data frame from \code{\link[=get_pyramid]{get_pyramid()}}}
 
-\item{country}{Eurostat code of the country, for the title ("Country: " and
-its name, as in golemworldbank).}
+\item{country}{Eurostat code of the country, for the title ("Country: " and its name, as
+in golemworldbank)}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-As in golemworldbank: the share of each five-year age group in
-the male population, to the left, and in the female population, to the
-right, animated over the years. The male values are drawn negative, so that
-the two sexes stand back to back, but the labels on the bars and the axis
-show them positive. The axis stays the same for all the years. The years
-whose figures jump back and forth from one year to the next, as Eurostat's
-for Greece from 1961 to 1969 do, are left out, and named at the top of the
+Plots the share of each five-year age group in the male population, to the
+left, and in the female population, to the right, animated over the years.
+}
+\details{
+As in golemworldbank. The share is
+\deqn{\frac{n_{ast}}{\sum_a n_{ast}} \times 100}
+for age group \eqn{a}, sex \eqn{s} and year \eqn{t}, where \eqn{n_{ast}} is the
+population. The male values are drawn negative, so that the two sexes stand back to back,
+but the labels on the bars and the axis show them positive. The axis stays the same for
+all the years. The years whose figures jump back and forth from one year to the next, as
+Eurostat's for Greece from 1961 to 1969 do, are left out, and named at the top of the
 chart.
 }
 \examples{

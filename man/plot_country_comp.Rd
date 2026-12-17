@@ -2,24 +2,26 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_country_comp}
 \alias{plot_country_comp}
-\title{Line chart of an indicator for several countries}
+\title{Plot an indicator for several countries}
 \usage{
 plot_country_comp(data, countries, indicator)
 }
 \arguments{
-\item{data}{Data frame from \code{\link[=get_indicator]{get_indicator()}}.}
+\item{data}{data frame from \code{\link[=get_indicator]{get_indicator()}}}
 
-\item{countries}{Eurostat codes of the countries, such as \code{c("EL", "BG")}.}
+\item{countries}{Eurostat codes of the countries, such as \code{c("EL", "BG")}}
 
-\item{indicator}{The \code{id} of the indicator in \code{\link[=indicators]{indicators()}}, for the title
-and the unit.}
+\item{indicator}{the \code{id} of the indicator in \code{\link[=indicators]{indicators()}}, for the title and the unit}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-One line per country, and the EU-27 average as a dashed gray
-line, for comparison. Titled "Indicator: " and its name, as in golemworldbank.
+Plots a line chart of an indicator, one line per country, and the EU-27
+average as a dashed gray line, for comparison.
+}
+\details{
+Titled "Indicator: " and its name, as in golemworldbank.
 }
 \examples{
 plot_country_comp(

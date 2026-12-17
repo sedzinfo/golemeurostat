@@ -7,23 +7,23 @@
 get_regional(id)
 }
 \arguments{
-\item{id}{The \code{id} of a regional indicator in \code{\link[=indicators]{indicators()}}, such as
-"r_unemployment".}
+\item{id}{the \code{id} of a regional indicator in \code{\link[=indicators]{indicators()}}, such as "r_unemployment"}
 }
 \value{
-A data frame with \code{geo} (the NUTS code), \code{region}, \code{country}, \code{year}
-and \code{value}, or \code{NULL} with a message when Eurostat or the outlines of
-the regions cannot be reached.
+data frame with \code{geo} (the NUTS code), \code{region}, \code{country}, \code{year} and \code{value}, or
+\code{NULL} with a message when Eurostat or the outlines of the regions cannot be reached
 }
 \description{
-Downloads one regional indicator of \code{\link[=indicators]{indicators()}} from
-Eurostat, or takes it from the disk cache when it was downloaded less than a
-day ago, for the regions of the NUTS 2024 classification at level 2, without
-the values of \code{inst/extdata/errors.csv}, plainly wrong in the data of
-Eurostat.
+Downloads one regional indicator of \code{\link[=indicators]{indicators()}} from Eurostat, or takes it
+from the disk cache when it was downloaded less than a day ago, for the regions of the
+NUTS 2024 classification at level 2.
+}
+\details{
+The values of \code{inst/extdata/errors.csv}, plainly wrong in the data of Eurostat,
+are left out.
 }
 \examples{
-\dontrun{
-get_regional(id = "r_gdp_pps")
-}
+# the cache of the example only; NULL with a message when Eurostat or GISCO cannot be reached
+options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
+try(head(get_regional(id = "r_gdp_pps")))
 }

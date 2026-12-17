@@ -2,24 +2,28 @@
 % Please edit documentation in R/mod_pyramid.R
 \name{mod_pyramid_server}
 \alias{mod_pyramid_server}
-\title{Pyramid module - server}
+\title{Run the Pyramid tab}
 \usage{
 mod_pyramid_server(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
-\code{\link[=mod_pyramid_ui]{mod_pyramid_ui()}}.}
+\item{id}{module namespace id, the same as in \code{\link[=mod_pyramid_ui]{mod_pyramid_ui()}}}
 }
 \value{
-None. Called for its side effect of registering the module server.
+none; called for its side effect of registering the module server
 }
 \description{
-Downloads the population of the picked country by age group and
-sex, or takes it from the disk cache, and draws its pyramid.
+Downloads the population of the picked country by age group and sex, or takes
+it from the disk cache, and draws its pyramid.
 }
 \examples{
-\dontrun{
-mod_pyramid_server(id = "pyramid")
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# the module on a page of its own
+ui <- shiny::fluidPage(golemeurostat:::mod_pyramid_ui(id = "pyramid"))
+server <- function(input, output, session) {
+  golemeurostat:::mod_pyramid_server(id = "pyramid")
 }
+shiny::shinyApp(ui = ui, server = server)
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

@@ -1,41 +1,42 @@
 ##########################################################################################
-#
+# APP FILES
 ##########################################################################################
-#' @title Access files in the current app
-#' @description NOTE: If you manually change your package name in the
-#' DESCRIPTION, don't forget to change it here too, and in the config file. For
-#' a safer name change mechanism, use the `golem::set_golem_name()` function.
-#' @param ... character vectors, specifying subdirectory and file(s) within your
-#'   package. The default, none, returns the root of the app.
+#' @title Find a file of the app
+#' @description Returns the path of a file or folder inside the installed package.
+#' @details If you change the package name in DESCRIPTION, change it here too, and in the
+#'   config file; `golem::set_golem_name()` does it safely.
+#' @param ... character vectors, the subdirectory and the file within the package; none
+#'   returns the root of the app
+#' @return path, an empty string when it does not exist
 #' @noRd
 #' @examples
-#' \dontrun{
-#' app_sys("extdata")
+#' app_sys()
 #' app_sys("extdata", "indicators.csv")
-#' }
 app_sys <- function(...) {
-  system.file(..., package = "golemeurostat")
+  result <- system.file(..., package = "golemeurostat")
+  return(result)
 }
 ##########################################################################################
-#
+# APP CONFIG
 ##########################################################################################
-#' @title Read App Config
-#' @param value Value to retrieve from the config file.
-#' @param config GOLEM_CONFIG_ACTIVE value. If unset, R_CONFIG_ACTIVE. If unset,
-#'   "default".
-#' @param use_parent Logical, scan the parent directory for config file.
-#' @param file Location of the config file
+#' @title Read a value of the app config
+#' @description Reads a value of the config file of the app, `inst/golem-config.yml` by
+#'   default.
+#' @param value value to retrieve from the config file
+#' @param config `GOLEM_CONFIG_ACTIVE` value; if unset, `R_CONFIG_ACTIVE`; if unset,
+#'   "default"
+#' @param use_parent `TRUE` to scan the parent directory for the config file
+#' @param file location of the config file
+#' @return the value
 #' @noRd
 #' @examples
-#' \dontrun{
-#' # a value of inst/golem-config.yml
 #' get_golem_config(value = "app_prod")
-#' }
 get_golem_config <- function(
   value,
   config = Sys.getenv("GOLEM_CONFIG_ACTIVE", Sys.getenv("R_CONFIG_ACTIVE", "default")),
   use_parent = TRUE,
   file = app_sys("golem-config.yml")
 ) {
-  config::get(value = value, config = config, file = file, use_parent = use_parent)
+  result <- config::get(value = value, config = config, file = file, use_parent = use_parent)
+  return(result)
 }

@@ -1,4 +1,4 @@
-# Eurostat Indicators Explorer
+# golemeurostat: an explorer of Eurostat indicators
 
 **[Open the live app](https://sedzinfo.shinyapps.io/golemeurostat/)** · [Help pages](https://sedzinfo.github.io/golemeurostat/reference/)
 
@@ -6,7 +6,7 @@
 
 A Shiny app, built as a golem package, for exploring indicators of [Eurostat](https://ec.europa.eu/eurostat), the statistical office of the European Union: for the 27 countries of the EU, the 4 of EFTA and the 9 candidate countries, with the EU-27 average for comparison, and for the regions of Europe. It follows the design of [golemworldbank](https://github.com/sedzinfo/golemworldbank), and shares its stylesheets and scripts, which both apps load from [sedzinfo.github.io](https://github.com/sedzinfo/sedzinfo.github.io/tree/main/shiny): the layout of the page, on a desktop and on a phone, and the dark mode.
 
-## Tabs
+## Features
 
 The same tabs as golemworldbank, plus a second map for the regions of Europe:
 
@@ -124,7 +124,7 @@ Eurostat codes the countries with two letters, as ISO does, except Greece, which
 
 ## Adding an indicator
 
-The indicators come from two files of `inst/extdata`, with the same columns: `indicators.csv`, written by hand, and `indicators_generated.csv`, written by a script from the catalogue of Eurostat.
+The indicators come from two files of `inst/extdata`, with the same columns: `indicators.csv`, written by hand, and `indicators_generated.csv`, written by a script from the catalog of Eurostat.
 
 ### By hand
 An indicator added to `indicators.csv` comes first in the lists, under its own topic, and needs no R code:
@@ -158,6 +158,10 @@ Source of the data: Eurostat. Administrative boundaries: © EuroGeographics.
 ## Development
 
 Run the tests with `devtools::test()`, which use saved Eurostat answers and need no internet, and the full package check with `devtools::check()`.
+
+## Acknowledgments
+
+Thanks to Eurostat for making its data open and free to reuse, to [GISCO](https://ec.europa.eu/eurostat/web/gisco) for the outlines of the maps (© EuroGeographics for the administrative boundaries), to rOpenGov for the [eurostat](https://ropengov.github.io/eurostat/) package that downloads the data, and to the authors of Shiny, golem, plotly and DT. The design of the app follows [golemworldbank](https://github.com/sedzinfo/golemworldbank).
 
 ---
 

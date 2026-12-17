@@ -2,27 +2,28 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_indicator_comp}
 \alias{plot_indicator_comp}
-\title{Line chart of several indicators for one country}
+\title{Plot several indicators for one country}
 \usage{
 plot_indicator_comp(data, country, indicators)
 }
 \arguments{
-\item{data}{Data frames from \code{\link[=get_indicator]{get_indicator()}}, one per indicator, named by
-its \code{id}.}
+\item{data}{data frames from \code{\link[=get_indicator]{get_indicator()}}, one per indicator, named by its \code{id}}
 
-\item{country}{Eurostat code of the country, such as "EL", or "EU27_2020".}
+\item{country}{Eurostat code of the country, such as "EL", or "EU27_2020"}
 
-\item{indicators}{The \code{id}s of the indicators in \code{\link[=indicators]{indicators()}}.}
+\item{indicators}{the \code{id}s of the indicators in \code{\link[=indicators]{indicators()}}}
 }
 \value{
-A plotly object, or \code{NULL} when none of the indicators has values for
-the country.
+plotly object, or \code{NULL} when none of the indicators has values for the country
 }
 \description{
-As in golemworldbank: one line per indicator, in the colors of
-the Country Comparison, named with its unit in the legend, at the top of the
-plot. The axis takes the unit when all the indicators share it. An indicator
-without values for the country is left out.
+Plots a line chart of several indicators of one country, one line per
+indicator, in the colors of the Country Comparison, named with its unit in the legend,
+at the top of the plot.
+}
+\details{
+As in golemworldbank. The axis takes the unit when all the indicators share it.
+An indicator without values for the country is left out.
 }
 \examples{
 data <- list(

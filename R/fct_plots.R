@@ -1,90 +1,87 @@
 ##########################################################################################
-#
+# CHART TITLE
 ##########################################################################################
-#' @title A chart title that fits
-#' @description Wraps a long title, such as the names of the indicators of
-#' Eurostat's main tables, on several lines at the top of the chart. The first
-#' line is where plotly puts a title of one line, in the middle of the top
-#' margin; the others go under it, and the chart and its legend lower down by
-#' as much.
-#' @param text The title.
-#' @param top The top margin of the chart with a title of one line.
-#' @param width The most characters on a line.
-#' @return A list: `title`, for the layout, and `top`, the top margin.
+#' @title Fit a chart title
+#' @description Wraps a long title, such as the names of the indicators of Eurostat's main
+#'   tables, on several lines at the top of the chart.
+#' @details The first line is where plotly puts a title of one line, in the middle of the top
+#'   margin; the others go under it, and the chart and its legend lower down by as much.
+#' @param text the title
+#' @param top the top margin of the chart with a title of one line
+#' @param width the most characters on a line
+#' @return list: `title`, for the layout, and `top`, the top margin
 #' @noRd
 #' @examples
-#' \dontrun{
 #' title <- chart_title(text = "A long title of an indicator of the main tables of Eurostat, on two lines", top = 100)
 #' title$top
 #' title$title$text
-#' }
 chart_title <- function(text, top, width = 70) {
   lines <- strwrap(text, width)
   # plotly writes a title 1.4 times the size of the font of the chart, and 1.3 times that
   # from one line to the next
   extra <- ceiling(1.3 * 1.4 * font_style$size) * (length(lines) - 1)
-  list(
+  result <- list(
     # anchored at the bottom, plotly puts the first line of a title at the anchor and the others
     # under it (anchored at the top, it moves a title of several lines up, out of the chart)
     title = list(text = paste(lines, collapse = "<br>"), yref = "paper", y = 1, yanchor = "bottom", pad = list(b = top / 2 + extra)),
     top = top + extra
   )
+  return(result)
 }
 ##########################################################################################
-#
+# WITH UNIT
 ##########################################################################################
-#' @title The name of an indicator with its unit
-#' @description Such as "Unemployment rate (% of the labour force)", or the
-#' name alone for the indicators of Eurostat's main tables that have no unit.
-#' @param info The row of the indicator in [indicators()].
+#' @title Name an indicator with its unit
+#' @description Names an indicator as "Unemployment rate (% of the labour force)", or by its
+#'   name alone for the indicators of Eurostat's main tables that have no unit.
+#' @param info the row of the indicator in [indicators()]
+#' @return text
 #' @noRd
 #' @examples
-#' \dontrun{
 #' with_unit(info = indicator_info(id = "unemployment"))
-#' }
 with_unit <- function(info) {
-  if (nzchar(info$unit)) paste0(info$name, " (", info$unit, ")") else info$name
+  result <- if (nzchar(info$unit)) paste0(info$name, " (", info$unit, ")") else info$name
+  return(result)
 }
 ##########################################################################################
-#
+# AXIS TITLE
 ##########################################################################################
-#' @title The title of an axis that fits
-#' @description The name of an indicator with its unit; a long one, such as
-#' the names of Eurostat's main tables, in a smaller font on lines of at most
-#' `width` characters, which would otherwise run past the end of the axis.
-#' @param info The row of the indicator in [indicators()].
-#' @param width The most characters on a line.
-#' @return A list for the `title` of a plotly axis.
+#' @title Fit the title of an axis
+#' @description Builds the title of an axis from the name of an indicator with its unit.
+#' @details A long one, such as the names of Eurostat's main tables, is in a smaller font on
+#'   lines of at most `width` characters, which would otherwise run past the end of the axis.
+#' @param info the row of the indicator in [indicators()]
+#' @param width the most characters on a line
+#' @return list for the `title` of a plotly axis
 #' @noRd
 #' @examples
-#' \dontrun{
 #' info <- indicator_info(id = "unemployment")
 #' axis_title(info = info, width = 80)
 #' # a long title is wrapped
 #' axis_title(info = info, width = 20)
-#' }
 axis_title <- function(info, width) {
   text <- with_unit(info)
   if (nchar(text) <= width) {
     return(list(text = text))
   }
-  list(text = paste(strwrap(text, width), collapse = "<br>"), font = list(size = 14))
+  result <- list(text = paste(strwrap(text, width), collapse = "<br>"), font = list(size = 14))
+  return(result)
 }
 ##########################################################################################
-#
+# LABEL FRAMES
 ##########################################################################################
-#' @title A label of an animated chart that changes with the year
-#' @description Sets the one annotation of a chart with frames to the label of
-#' each frame, and keeps it right while the animation plays, when plotly does
-#' not redraw the annotations of the frames.
-#' @param p A plotly object with frames, built with [plotly::plotly_build()].
-#' @param labels Text of each frame, named by the name of the frame.
-#' @param annotation The annotation, without its `text`.
-#' @return The plotly object.
-#' @importFrom plotly %>%
+#' @title Label the frames of an animated chart
+#' @description Sets the one annotation of a chart with frames to the label of each frame,
+#'   and keeps it right while the animation plays.
+#' @details Plotly does not redraw the annotations of the frames, so the label is also
+#'   changed in the browser at each frame.
+#' @param p plotly object with frames, built with [plotly::plotly_build()]
+#' @param labels text of each frame, named by the name of the frame
+#' @param annotation the annotation, without its `text`
+#' @return plotly object
+#' @importFrom htmlwidgets onRender
 #' @noRd
 #' @examples
-#' \dontrun{
 #' p <- plotly::plot_ly(
 #'   data = data.frame(x = 1:2, y = 1:2, year = c(2023, 2024)),
 #'   x = ~x, y = ~y, frame = ~year, type = "scatter", mode = "markers"
@@ -92,41 +89,40 @@ axis_title <- function(info, width) {
 #' p <- plotly::plotly_build(p = p)
 #' labels <- c("2023" = "first", "2024" = "second")
 #' label_frames(p = p, labels = labels, annotation = list(x = 0.5, y = 0.5, showarrow = FALSE))
-#' }
 label_frames <- function(p, labels, annotation) {
   annotate <- function(name) list(c(list(text = unname(labels[name])), annotation))
-  p$x$layout$annotations <- annotate(p$x$frames[[1]]$name)
+  p$x$layout$annotations <- annotate(name = p$x$frames[[1]]$name)
   for (k in seq_along(p$x$frames)) {
-    p$x$frames[[k]]$layout <- list(annotations = annotate(p$x$frames[[k]]$name))
+    p$x$frames[[k]]$layout <- list(annotations = annotate(name = p$x$frames[[k]]$name))
   }
-  htmlwidgets::onRender(p, "function(el, x, labels) {
+  result <- htmlwidgets::onRender(p, "function(el, x, labels) {
     el.on('plotly_animatingframe', function(e) {
       var text = el.querySelector('.annotation-text');
       if (text && labels[e.name] !== undefined) text.textContent = labels[e.name];
     });
   }", data = as.list(labels))
+  return(result)
 }
 ##########################################################################################
-#
+# YEAR SLIDER
 ##########################################################################################
-#' @title The slider of the years of an animated chart
-#' @description Labeled "Year: 2024", as in golemworldbank, rather than with
-#' the name of the column of the frames. A chart of one year has no slider.
-#' Dragging the slider jumps straight to each year: plotly gives its steps the
-#' options of Play (frames of up to a second, played one after the other), so
-#' a drag across 30 years queued 30 frames and the chart lagged until they had
-#' all played. Play keeps its own speed.
-#' @param p A plotly object with frames.
-#' @return The plotly object, built.
+#' @title Build the slider of the years of an animated chart
+#' @description Labels the slider "Year: 2024", as in golemworldbank, rather than with the
+#'   name of the column of the frames, and makes dragging it jump straight to each year.
+#' @details A chart of one year has no slider. Plotly gives the steps of the slider the
+#'   options of Play (frames of up to a second, played one after the other), so a drag across
+#'   30 years queued 30 frames and the chart lagged until they had all played. Play keeps its
+#'   own speed.
+#' @param p plotly object with frames
+#' @return plotly object, built
+#' @importFrom plotly animation_slider plotly_build
 #' @noRd
 #' @examples
-#' \dontrun{
 #' p <- plotly::plot_ly(
 #'   data = data.frame(x = 1:2, y = 1:2, year = c(2023, 2024)),
 #'   x = ~x, y = ~y, frame = ~year, type = "scatter", mode = "markers"
 #' )
 #' year_slider(p = p)
-#' }
 year_slider <- function(p) {
   p <- plotly::plotly_build(p)
   if (length(p$x$layout$sliders) == 0) {
@@ -142,19 +138,20 @@ year_slider <- function(p) {
     )
     step
   })
-  p
+  return(p)
 }
 ##########################################################################################
-#
+# PLOT COUNTRY COMP
 ##########################################################################################
-#' @title Line chart of an indicator for several countries
-#' @description One line per country, and the EU-27 average as a dashed gray
-#' line, for comparison. Titled "Indicator: " and its name, as in golemworldbank.
-#' @param data Data frame from [get_indicator()].
-#' @param countries Eurostat codes of the countries, such as `c("EL", "BG")`.
-#' @param indicator The `id` of the indicator in [indicators()], for the title
-#'   and the unit.
-#' @return A plotly object.
+#' @title Plot an indicator for several countries
+#' @description Plots a line chart of an indicator, one line per country, and the EU-27
+#'   average as a dashed gray line, for comparison.
+#' @details Titled "Indicator: " and its name, as in golemworldbank.
+#' @param data data frame from [get_indicator()]
+#' @param countries Eurostat codes of the countries, such as `c("EL", "BG")`
+#' @param indicator the `id` of the indicator in [indicators()], for the title and the unit
+#' @return plotly object
+#' @importFrom plotly %>% add_trace config layout plot_ly
 #' @export
 #' @examples
 #' plot_country_comp(
@@ -162,8 +159,8 @@ year_slider <- function(p) {
 #'   indicator = "unemployment"
 #' )
 plot_country_comp <- function(data, countries, indicator) {
-  info <- indicator_info(indicator)
-  hover <- function(d) paste0(d$country, "<br>", d$year, ": ", format_value(d$value), " ", info$unit)
+  info <- indicator_info(id = indicator)
+  hover <- function(d) paste0(d$country, "<br>", d$year, ": ", format_value(n = d$value), " ", info$unit)
   picked <- data[data$geo %in% countries, ]
   average <- data[data$geo == eu_average, ]
   p <- plotly::plot_ly()
@@ -180,8 +177,8 @@ plot_country_comp <- function(data, countries, indicator) {
       text = hover(average), hoverinfo = "text"
     )
   }
-  heading <- chart_title(paste("Indicator:", info$name), 100)
-  p %>%
+  heading <- chart_title(text = paste("Indicator:", info$name), top = 100)
+  result <- p %>%
     plotly::layout(
       title = heading$title,
       # as in golemworldbank: the title in the top margin, the legend at the top of the plot
@@ -196,21 +193,22 @@ plot_country_comp <- function(data, countries, indicator) {
       font = font_style
     ) %>%
     plotly::config(responsive = TRUE)
+  return(result)
 }
 ##########################################################################################
-#
+# PLOT INDICATOR COMP
 ##########################################################################################
-#' @title Line chart of several indicators for one country
-#' @description As in golemworldbank: one line per indicator, in the colors of
-#' the Country Comparison, named with its unit in the legend, at the top of the
-#' plot. The axis takes the unit when all the indicators share it. An indicator
-#' without values for the country is left out.
-#' @param data Data frames from [get_indicator()], one per indicator, named by
-#'   its `id`.
-#' @param country Eurostat code of the country, such as "EL", or "EU27_2020".
-#' @param indicators The `id`s of the indicators in [indicators()].
-#' @return A plotly object, or `NULL` when none of the indicators has values for
-#'   the country.
+#' @title Plot several indicators for one country
+#' @description Plots a line chart of several indicators of one country, one line per
+#'   indicator, in the colors of the Country Comparison, named with its unit in the legend,
+#'   at the top of the plot.
+#' @details As in golemworldbank. The axis takes the unit when all the indicators share it.
+#'   An indicator without values for the country is left out.
+#' @param data data frames from [get_indicator()], one per indicator, named by its `id`
+#' @param country Eurostat code of the country, such as "EL", or "EU27_2020"
+#' @param indicators the `id`s of the indicators in [indicators()]
+#' @return plotly object, or `NULL` when none of the indicators has values for the country
+#' @importFrom plotly %>% config layout plot_ly
 #' @export
 #' @examples
 #' data <- list(
@@ -222,7 +220,7 @@ plot_indicator_comp <- function(data, country, indicators) {
   lines <- list()
   units <- character(0)
   for (id in indicators) {
-    info <- indicator_info(id)
+    info <- indicator_info(id = id)
     d <- data[[id]]
     d <- d[d$geo == country, ]
     if (nrow(d) == 0) next
@@ -230,8 +228,8 @@ plot_indicator_comp <- function(data, country, indicators) {
     lines[[id]] <- data.frame(
       year = d$year,
       value = d$value,
-      name = paste(strwrap(with_unit(info), 80), collapse = "<br>"),
-      hover = paste0(info$name, "<br>", d$year, ": ", format_value(d$value), " ", info$unit)
+      name = paste(strwrap(with_unit(info = info), 80), collapse = "<br>"),
+      hover = paste0(info$name, "<br>", d$year, ": ", format_value(n = d$value), " ", info$unit)
     )
   }
   if (length(lines) == 0) {
@@ -242,7 +240,7 @@ plot_indicator_comp <- function(data, country, indicators) {
   # the lines in the order of the indicators, colored by plotly as the countries are, and as the
   # indicators of golemworldbank
   long$name <- factor(long$name, levels = unique(vapply(lines, function(l) l$name[1], "")))
-  plotly::plot_ly(long,
+  result <- plotly::plot_ly(long,
     x = ~year, y = ~value, color = ~name,
     type = "scatter", mode = "lines+markers", text = ~hover, hoverinfo = "text"
   ) %>%
@@ -258,29 +256,33 @@ plot_indicator_comp <- function(data, country, indicators) {
       font = font_style
     ) %>%
     plotly::config(responsive = TRUE)
+  return(result)
 }
 ##########################################################################################
-#
+# PLOT PYRAMID
 ##########################################################################################
-#' @title Population pyramid, animated by year
-#' @description As in golemworldbank: the share of each five-year age group in
-#' the male population, to the left, and in the female population, to the
-#' right, animated over the years. The male values are drawn negative, so that
-#' the two sexes stand back to back, but the labels on the bars and the axis
-#' show them positive. The axis stays the same for all the years. The years
-#' whose figures jump back and forth from one year to the next, as Eurostat's
-#' for Greece from 1961 to 1969 do, are left out, and named at the top of the
+#' @title Plot a population pyramid
+#' @description Plots the share of each five-year age group in the male population, to the
+#'   left, and in the female population, to the right, animated over the years.
+#' @details As in golemworldbank. The share is
+#' \deqn{\frac{n_{ast}}{\sum_a n_{ast}} \times 100}
+#' for age group \eqn{a}, sex \eqn{s} and year \eqn{t}, where \eqn{n_{ast}} is the
+#' population. The male values are drawn negative, so that the two sexes stand back to back,
+#' but the labels on the bars and the axis show them positive. The axis stays the same for
+#' all the years. The years whose figures jump back and forth from one year to the next, as
+#' Eurostat's for Greece from 1961 to 1969 do, are left out, and named at the top of the
 #' chart.
-#' @param data Data frame from [get_pyramid()].
-#' @param country Eurostat code of the country, for the title ("Country: " and
-#'   its name, as in golemworldbank).
-#' @return A plotly object.
+#' @param data data frame from [get_pyramid()]
+#' @param country Eurostat code of the country, for the title ("Country: " and its name, as
+#'   in golemworldbank)
+#' @return plotly object
+#' @importFrom plotly %>% animation_opts config layout plot_ly
 #' @export
 #' @examples
 #' plot_pyramid(data = saved_pyramid(country = "EL"), country = "EL")
 plot_pyramid <- function(data, country) {
   # the years whose figures jump back and forth, as Greece's of the 1960s, are left out, and named
-  left_out <- jumping_years(data)
+  left_out <- jumping_years(data = data)
   data <- data[!data$year %in% left_out, ]
   note <- if (length(left_out) > 0) {
     list(list(
@@ -328,28 +330,31 @@ plot_pyramid <- function(data, country) {
       font = font_style
     ) %>%
     plotly::animation_opts(frame = 100, transition = 100, easing = "linear", redraw = TRUE, mode = "afterall") %>%
-    plotly::layout(updatemenus = animation_buttons(levels(data$year)[1])) %>%
+    plotly::layout(updatemenus = animation_buttons(first_frame = levels(data$year)[1])) %>%
     year_slider() %>%
     plotly::config(responsive = TRUE) %>%
     keep_legend_clicks()
   # returned visibly, so that the example and the console draw it
-  p
+  return(p)
 }
 ##########################################################################################
-#
+# PLOT BAR
 ##########################################################################################
-#' @title Ranked bars of an indicator, animated by year
-#' @description One bar per country, the largest at the top, re-ranked each
-#' year as the animation plays, and the picked country in red. A country's gaps
-#' between its first and last year are filled in a straight line, so that it
-#' does not drop out of the race for a year. As in golemworldbank, only the
-#' `top_n` largest are shown each year, and the year is printed large and gray
-#' in the bottom right corner.
+#' @title Plot ranked bars of an indicator
+#' @description Plots one bar per country, the largest at the top, re-ranked each year as the
+#'   animation plays, and the picked country in red.
+#' @details A country's gaps between its first and last year are filled in a straight line,
+#'   so that it does not drop out of the race for a year: for a year \eqn{t} between the
+#'   years \eqn{t_0} and \eqn{t_1} that have values \eqn{v_0} and \eqn{v_1},
+#' \deqn{v_t = v_0 + \frac{t - t_0}{t_1 - t_0} (v_1 - v_0)}
+#' As in golemworldbank, only the `top_n` largest are shown each year, and the year is
+#' printed large and gray in the bottom right corner.
 #' @inheritParams plot_country_comp
-#' @param country Eurostat code of the country to draw in red.
-#' @param top_n How many countries to show each year, the largest; all of them
-#'   by default.
-#' @return A plotly object.
+#' @param country Eurostat code of the country to draw in red
+#' @param top_n how many countries to show each year, the largest; all of them by default
+#' @return plotly object
+#' @importFrom plotly %>% animation_opts config layout plot_ly
+#' @importFrom stats approx ave setNames
 #' @export
 #' @examples
 #' plot_bar(
@@ -357,8 +362,8 @@ plot_pyramid <- function(data, country) {
 #'   country = "EL", top_n = 10
 #' )
 plot_bar <- function(data, indicator, country = NULL, top_n = Inf) {
-  info <- indicator_info(indicator)
-  heading <- chart_title(info$name, 100)
+  info <- indicator_info(id = indicator)
+  heading <- chart_title(text = info$name, top = 100)
   data <- data[data$geo != eu_average, ]
   years <- sort(unique(data$year))
   data <- do.call(rbind, lapply(split(data, data$geo), function(d) {
@@ -370,7 +375,7 @@ plot_bar <- function(data, indicator, country = NULL, top_n = Inf) {
   data <- data[order(data$year, -data$value), ]
   data$rank <- stats::ave(data$value, data$year, FUN = seq_along)
   data <- data[data$rank <= top_n, ]
-  data$label <- paste0(data$country, "  ", format_value(data$value))
+  data$label <- paste0(data$country, "  ", format_value(n = data$value))
   data$color <- ifelse(data$geo %in% country, "#d62728", "#1f77b4")
   data$year <- factor(data$year)
   # the axis starts at 0: plotly fixes the axis of an animation at the span of the values, which
@@ -390,7 +395,7 @@ plot_bar <- function(data, indicator, country = NULL, top_n = Inf) {
     text = ~label,
     textposition = "auto",
     cliponaxis = FALSE,
-    hovertext = ~ paste0("Rank ", rank, "<br>", country, ": ", format_value(value), " ", info$unit),
+    hovertext = ~ paste0("Rank ", rank, "<br>", country, ": ", format_value(n = value), " ", info$unit),
     hoverinfo = "text"
   ) %>%
     plotly::layout(
@@ -403,35 +408,36 @@ plot_bar <- function(data, indicator, country = NULL, top_n = Inf) {
       showlegend = FALSE
     ) %>%
     plotly::animation_opts(frame = 1000, transition = 0, easing = "linear", redraw = TRUE, mode = "afterall") %>%
-    plotly::layout(updatemenus = animation_buttons(levels(data$year)[1])) %>%
+    plotly::layout(updatemenus = animation_buttons(first_frame = levels(data$year)[1])) %>%
     year_slider() %>%
     plotly::config(responsive = TRUE)
   # the year, big and gray in the bottom right corner, where the bars are shortest, as large
   # as in golemworldbank
-  label_frames(p, stats::setNames(levels(data$year), levels(data$year)), list(
+  result <- label_frames(p = p, labels = stats::setNames(levels(data$year), levels(data$year)), annotation = list(
     xref = "paper", yref = "paper", x = 1, y = 0, xanchor = "right", yanchor = "bottom",
     showarrow = FALSE, font = list(size = 480, color = "rgba(128,128,128,0.35)")
   )) %>%
     fit_year()
+  return(result)
 }
 ##########################################################################################
-#
+# FIT YEAR
 ##########################################################################################
-#' @title Keep the year of the bar race inside its plot
-#' @description The year is as large as in golemworldbank, 480px, when the plot
-#' has room for it, and smaller in a smaller window, at most 80% of the height
-#' of the plot and a third of its width, where it would otherwise rise behind
-#' the title. Fitted again when the window, and so the plot, changes size.
-#' @param p The plotly object of [plot_bar()], with the year as its first
-#'   annotation, in the chart and in each frame.
-#' @return The plotly object.
+#' @title Fit the year of the bar race in its plot
+#' @description Sizes the year of the bar race, 480px as in golemworldbank when the plot has
+#'   room for it, and smaller in a smaller window.
+#' @details It is at most 80% of the height of the plot and a third of its width, where it
+#'   would otherwise rise behind the title. It is fitted again when the window, and so the
+#'   plot, changes size.
+#' @param p plotly object of [plot_bar()], with the year as its first annotation, in the
+#'   chart and in each frame
+#' @return plotly object
+#' @importFrom htmlwidgets onRender
 #' @noRd
 #' @examples
-#' \dontrun{
 #' fit_year(p = plotly::plot_ly(x = 1:2, y = 1:2, type = "scatter", mode = "markers"))
-#' }
 fit_year <- function(p) {
-  htmlwidgets::onRender(p, "function(el) {
+  result <- htmlwidgets::onRender(p, "function(el) {
     function fit() {
       var size = el._fullLayout && el._fullLayout._size, year = el.layout.annotations && el.layout.annotations[0];
       if (!size || !year) return;
@@ -446,37 +452,36 @@ fit_year <- function(p) {
     el.on('plotly_afterplot', fit);
     fit();
   }")
+  return(result)
 }
 ##########################################################################################
-#
+# MAP COLORS
 ##########################################################################################
-#' @title The colors of the maps
-#' @description golemworldbank's: red for the lowest value, white half way, and
-#' dark blue for the highest, in 1000 steps.
+#' @title Colors of the maps
+#' @description golemworldbank's: red for the lowest value, white half way, and dark blue for
+#'   the highest, in 1000 steps.
 #' @importFrom grDevices colorRampPalette
 #' @noRd
 #' @examples
-#' \dontrun{
 #' length(map_colors)
 #' map_colors[c(1, 500, 1000)]
-#' }
-map_colors <- colorRampPalette(c("#B2182B", "#FFFFFF", "#08306b"))(1000)
+map_colors <- grDevices::colorRampPalette(c("#B2182B", "#FFFFFF", "#08306b"))(1000)
 ##########################################################################################
-#
+# CHOROPLETH
 ##########################################################################################
-#' @title Map of countries or regions, animated by year
-#' @description Colors the outlines of the NUTS classification by the value of
-#' each year, on one color scale for all the years: as in golemworldbank, from
-#' red for the lowest value through white, half way, to dark blue for the
-#' highest, with dark borders, and titled "Indicator: " and its name.
-#' @param data Data frame with `geo`, `year` and `value`.
-#' @param info The row of the indicator in [indicators()].
-#' @param level 0 for countries, 2 for regions.
-#' @param label Name of each row, for the hover labels.
-#' @return A plotly object.
+#' @title Plot a map of countries or regions
+#' @description Plots a map that colors the outlines of the NUTS classification by the value
+#'   of each year, on one color scale for all the years, animated by year.
+#' @details As in golemworldbank: from red for the lowest value through white, half way, to
+#'   dark blue for the highest, with dark borders, and titled "Indicator: " and its name.
+#' @param data data frame with `geo`, `year` and `value`
+#' @param info the row of the indicator in [indicators()]
+#' @param level 0 for countries, 2 for regions
+#' @param label name of each row, for the hover labels
+#' @return plotly object
+#' @importFrom plotly %>% animation_opts config layout plot_ly
 #' @noRd
 #' @examples
-#' \dontrun{
 #' data <- saved_regional(id = "r_gdp_pps")
 #' choropleth(
 #'   data = data,
@@ -484,14 +489,13 @@ map_colors <- colorRampPalette(c("#B2182B", "#FFFFFF", "#08306b"))(1000)
 #'   level = 2,
 #'   label = paste0(data$region, " (", data$country, ")")
 #' )
-#' }
 choropleth <- function(data, info, level, label) {
-  heading <- chart_title(paste("Indicator:", info$name), 100)
+  heading <- chart_title(text = paste("Indicator:", info$name), top = 100)
   data$label <- label
   data <- data[order(data$year), ]
   data$year <- factor(data$year)
   limits <- range(data$value, na.rm = TRUE)
-  geojson <- nuts_url(level)
+  geojson <- nuts_url(level = level)
   # outlines that go into the chart itself, rather than at an address, plotly would copy into every
   # frame, and work through each copy, taking seconds: the chart is built with an address, and
   # takes the outlines once it is built
@@ -509,7 +513,7 @@ choropleth <- function(data, info, level, label) {
     # plotly's dark gray borders, as in golemworldbank, thinner between the small regions
     marker = list(line = list(width = if (level == 0) 1 else 0.5, color = "#444")),
     colorbar = list(title = ""),
-    text = ~ paste0(label, "<br>", year, ": ", format_value(value), " ", info$unit),
+    text = ~ paste0(label, "<br>", year, ": ", format_value(n = value), " ", info$unit),
     hoverinfo = "text"
   ) %>%
     plotly::layout(
@@ -530,7 +534,7 @@ choropleth <- function(data, info, level, label) {
       ))
     ) %>%
     plotly::animation_opts(frame = 500, transition = 0, easing = "linear", redraw = TRUE, mode = "afterall") %>%
-    plotly::layout(updatemenus = animation_buttons(levels(data$year)[1])) %>%
+    plotly::layout(updatemenus = animation_buttons(first_frame = levels(data$year)[1])) %>%
     year_slider() %>%
     plotly::config(responsive = TRUE)
   if (!is.null(outlines)) {
@@ -546,59 +550,62 @@ choropleth <- function(data, info, level, label) {
       })
     }
   }
-  p
+  return(p)
 }
 ##########################################################################################
-#
+# PLOT MAP
 ##########################################################################################
-#' @title Map of the countries, animated by year
-#' @description The countries of [countries()] colored by the value of the
-#' indicator, as in golemworldbank: from red for the lowest through white to
-#' dark blue for the highest, on one scale for all the years.
+#' @title Plot a map of the countries
+#' @description Plots the countries of [countries()] colored by the value of the indicator,
+#'   animated by year.
+#' @details As in golemworldbank: from red for the lowest through white to dark blue for the
+#'   highest, on one scale for all the years.
 #' @inheritParams plot_country_comp
-#' @return A plotly object.
+#' @return plotly object
 #' @export
 #' @examples
 #' plot_map(data = saved_indicator(id = "unemployment"), indicator = "unemployment")
 plot_map <- function(data, indicator) {
   data <- data[data$geo != eu_average, ]
-  choropleth(data, indicator_info(indicator), 0, data$country)
+  result <- choropleth(data = data, info = indicator_info(id = indicator), level = 0, label = data$country)
+  return(result)
 }
 ##########################################################################################
-#
+# PLOT REGIONS
 ##########################################################################################
-#' @title Map of the regions, animated by year
-#' @description The regions of the NUTS 2024 classification at level 2 colored
-#' by the value of the indicator, as in golemworldbank: from red for the lowest
-#' through white to dark blue for the highest, on one scale for all the years.
-#' @param data Data frame from [get_regional()].
-#' @param indicator The `id` of a regional indicator in [indicators()].
-#' @return A plotly object.
+#' @title Plot a map of the regions
+#' @description Plots the regions of the NUTS 2024 classification at level 2 colored by the
+#'   value of the indicator, animated by year.
+#' @details As in golemworldbank: from red for the lowest through white to dark blue for the
+#'   highest, on one scale for all the years.
+#' @param data data frame from [get_regional()]
+#' @param indicator the `id` of a regional indicator in [indicators()]
+#' @return plotly object
 #' @export
 #' @examples
 #' plot_regions(data = saved_regional(id = "r_gdp_pps"), indicator = "r_gdp_pps")
 plot_regions <- function(data, indicator) {
-  choropleth(data, indicator_info(indicator), 2, paste0(data$region, " (", data$country, ")"))
+  result <- choropleth(data = data, info = indicator_info(id = indicator), level = 2, label = paste0(data$region, " (", data$country, ")"))
+  return(result)
 }
 ##########################################################################################
-#
+# POPULATION OF
 ##########################################################################################
-#' @title The population of each country in each year of a chart
-#' @description For the size of the bubbles of [plot_scatter()]: between two
-#' years of `population`, in a straight line, and before its first or after its
-#' last year, that of the nearest; `NA` for a country that it lacks.
-#' @param rows Data frame with `geo` and `year`.
-#' @param population Data frame from [get_indicator()], or `NULL`.
-#' @return The population of each row.
+#' @title Find the population of each country in each year of a chart
+#' @description Finds the population for the size of the bubbles of [plot_scatter()].
+#' @details Between two years of `population` it is on a straight line, and before its first
+#'   or after its last year, that of the nearest; `NA` for a country that it lacks.
+#' @param rows data frame with `geo` and `year`
+#' @param population data frame from [get_indicator()], or `NULL`
+#' @return the population of each row
+#' @importFrom stats approx
 #' @noRd
 #' @examples
-#' \dontrun{
 #' rows <- data.frame(geo = c("EL", "EL", "BG"), year = c(2000, 2005, 2005))
 #' population <- data.frame(geo = "EL", year = c(2000, 2010), value = c(10, 11))
 #' # between two years in a straight line, NA for a country without values
 #' population_of(rows = rows, population = population)
 #' population_of(rows = rows, population = NULL)
-#' }
 population_of <- function(rows, population) {
   out <- rep(NA_real_, nrow(rows))
   if (is.null(population)) {
@@ -614,25 +621,28 @@ population_of <- function(rows, population) {
       stats::approx(known$year, known$value, xout = rows$year[at], rule = 2, ties = mean)$y
     }
   }
-  out
+  return(out)
 }
 ##########################################################################################
-#
+# PLOT SCATTER
 ##########################################################################################
-#' @title Scatter plot of two indicators, animated by year
-#' @description As in golemworldbank, a bubble per country, as large as its
-#' population, colored by its group (EU, EFTA, candidate), on axes that stay
-#' the same for all the years; here with the code of the country over its
-#' bubble, and the correlation of the two indicators across the countries of
-#' each year.
-#' @param x_data,y_data Data frames from [get_indicator()].
-#' @param x_indicator,y_indicator The `id`s of the two indicators in
-#'   [indicators()].
-#' @param population Data frame of the population of the countries, from
-#'   `get_indicator(id = "population")`, for the size of the bubbles; `NULL`, or a
-#'   country without it, for bubbles of the smallest size.
-#' @return A plotly object, or `NULL` when the two indicators have no year in
-#'   common.
+#' @title Plot two indicators against each other
+#' @description Plots a bubble per country by two indicators, as large as its population,
+#'   colored by its group (EU, EFTA, candidate), animated by year.
+#' @details As in golemworldbank, on axes that stay the same for all the years; here with the
+#'   code of the country over its bubble, and the correlation of the two indicators across
+#'   the countries of each year,
+#' \deqn{r = \frac{\sum_i (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_i (x_i - \bar{x})^2 \sum_i (y_i - \bar{y})^2}}}
+#' where \eqn{x_i} and \eqn{y_i} are the values of country \eqn{i}, shown for years with at
+#' least 3 countries.
+#' @param x_data,y_data data frames from [get_indicator()]
+#' @param x_indicator,y_indicator the `id`s of the two indicators in [indicators()]
+#' @param population data frame of the population of the countries, from `get_indicator(id =
+#'   "population")`, for the size of the bubbles; `NULL`, or a country without it, for
+#'   bubbles of the smallest size
+#' @return plotly object, or `NULL` when the two indicators have no year in common
+#' @importFrom plotly %>% animation_opts config layout plot_ly
+#' @importFrom stats cor
 #' @export
 #' @examples
 #' plot_scatter(
@@ -641,8 +651,8 @@ population_of <- function(rows, population) {
 #'   population = saved_indicator(id = "population")
 #' )
 plot_scatter <- function(x_data, y_data, x_indicator, y_indicator, population = NULL) {
-  x_info <- indicator_info(x_indicator)
-  y_info <- indicator_info(y_indicator)
+  x_info <- indicator_info(id = x_indicator)
+  y_info <- indicator_info(id = y_indicator)
   both <- merge(
     x_data[x_data$geo != eu_average, c("geo", "country", "group", "year", "value")],
     y_data[y_data$geo != eu_average, c("geo", "year", "value")],
@@ -652,7 +662,7 @@ plot_scatter <- function(x_data, y_data, x_indicator, y_indicator, population = 
     return(NULL)
   }
   both$real <- TRUE
-  both$population <- population_of(both, population)
+  both$population <- population_of(rows = both, population = population)
   sized <- any(!is.na(both$population))
   smallest <- if (sized) min(both$population, na.rm = TRUE) else NA_real_
   both$population[is.na(both$population)] <- smallest
@@ -675,9 +685,9 @@ plot_scatter <- function(x_data, y_data, x_indicator, y_indicator, population = 
   both$group <- factor(both$group, levels = groups)
   both$label <- ifelse(both$real, both$geo, "")
   both$hover <- paste0(
-    both$country, ", ", both$year, "<br>", x_info$name, ": ", format_value(both$value_x), " ", x_info$unit,
-    "<br>", y_info$name, ": ", format_value(both$value_y), " ", y_info$unit,
-    if (sized) paste0("<br>Population: ", format_value(both$population))
+    both$country, ", ", both$year, "<br>", x_info$name, ": ", format_value(n = both$value_x), " ", x_info$unit,
+    "<br>", y_info$name, ": ", format_value(n = both$value_y), " ", y_info$unit,
+    if (sized) paste0("<br>Population: ", format_value(n = both$population))
   )
   # the colors that plotly gives the groups, as it gives golemworldbank's regions, and bubbles a
   # little transparent, so that those under them show. As in golemworldbank, the diameter of a
@@ -711,13 +721,13 @@ plot_scatter <- function(x_data, y_data, x_indicator, y_indicator, population = 
         # the left margin grows to fit a vertical title on several lines, beside the tick labels (a
         # smaller standoff than the Country Comparison's, as the Play, Pause and Stop buttons already
         # widen the margin, and the title is not kept at its edge)
-        xaxis = list(title = c(axis_title(x_info, 100), list(standoff = 3)), range = limits_x),
-        yaxis = list(title = c(axis_title(y_info, 45), list(standoff = 10)), range = limits_y, automargin = TRUE),
+        xaxis = list(title = c(axis_title(info = x_info, width = 100), list(standoff = 3)), range = limits_x),
+        yaxis = list(title = c(axis_title(info = y_info, width = 45), list(standoff = 10)), range = limits_y, automargin = TRUE),
         font = font_style
       ) %>%
       # golemworldbank's pace, half a second a year
       plotly::animation_opts(frame = 500, easing = "linear", redraw = FALSE, mode = "afterall") %>%
-      plotly::layout(updatemenus = animation_buttons(levels(both$year)[1])) %>%
+      plotly::layout(updatemenus = animation_buttons(first_frame = levels(both$year)[1])) %>%
       year_slider() %>%
       plotly::config(responsive = TRUE),
     # plotly gives the population to the width of the lines too, which a chart of bubbles has not
@@ -739,20 +749,23 @@ plot_scatter <- function(x_data, y_data, x_indicator, y_indicator, population = 
     d <- real[real$year == year, ]
     if (nrow(d) < 3) "" else sprintf("Correlation r = %.2f, %d countries", stats::cor(d$value_x, d$value_y), nrow(d))
   }, "")
-  label_frames(p, correlation, list(
+  result <- label_frames(p = p, labels = correlation, annotation = list(
     xref = "paper", yref = "paper", x = 0, y = 1, xanchor = "left", yanchor = "bottom",
     showarrow = FALSE, font = list(size = 14)
   ))
+  return(result)
 }
 ##########################################################################################
-#
+# RENDER INDEX TABLE
 ##########################################################################################
-#' @title Table of the indicators
-#' @description Every indicator of [indicators()], with its unit, whether it is
-#' for countries or regions, a link to its dataset in the database of Eurostat
-#' and its definition. As in golemworldbank, the table is one long page, which
-#' can be searched and sorted.
-#' @return A DT table.
+#' @title Render the table of the indicators
+#' @description Renders every indicator of [indicators()], with its unit, whether it is for
+#'   countries or regions, a link to its dataset in the database of Eurostat and its
+#'   definition, as a DataTable.
+#' @details As in golemworldbank, the table is one long page, which can be searched and
+#'   sorted.
+#' @return DT table
+#' @importFrom DT datatable
 #' @export
 #' @examples
 #' render_index_table()
@@ -769,7 +782,7 @@ render_index_table <- function() {
     ),
     Definition = table$definition
   )
-  DT::datatable(shown,
+  result <- DT::datatable(shown,
     rownames = FALSE,
     escape = setdiff(names(shown), "Dataset"),
     # with autoWidth, DataTables set the widths of the columns itself, a little wider each time,
@@ -777,4 +790,5 @@ render_index_table <- function() {
     # the page after it opened, until a scrollbar appeared. Without it, the browser fits the table
     options = list(paging = FALSE, autoWidth = FALSE)
   )
+  return(result)
 }

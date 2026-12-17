@@ -2,23 +2,21 @@
 % Please edit documentation in R/mod_map.R
 \name{mod_map_ui}
 \alias{mod_map_ui}
-\title{Map module - UI}
+\title{Build the Map tab}
 \usage{
 mod_map_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id, a string}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-An indicator to pick, across the page, and a map of the
-countries colored by it, animated by year, as in golemworldbank.
+Builds an indicator to pick, across the page, and a map of the countries
+colored by it, animated by year.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemeurostat:::mod_map_ui(id = "map"))
-}
 }
 \keyword{internal}

@@ -2,23 +2,27 @@
 % Please edit documentation in R/mod_index_table.R
 \name{mod_index_table_server}
 \alias{mod_index_table_server}
-\title{Indicators module - server}
+\title{Run the Indicators tab}
 \usage{
 mod_index_table_server(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
-\code{\link[=mod_index_table_ui]{mod_index_table_ui()}}.}
+\item{id}{module namespace id, the same as in \code{\link[=mod_index_table_ui]{mod_index_table_ui()}}}
 }
 \value{
-None. Called for its side effect of registering the module server.
+none; called for its side effect of registering the module server
 }
 \description{
 Renders the table of the indicators.
 }
 \examples{
-\dontrun{
-mod_index_table_server(id = "index_table")
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# the module on a page of its own
+ui <- shiny::fluidPage(golemeurostat:::mod_index_table_ui(id = "index_table"))
+server <- function(input, output, session) {
+  golemeurostat:::mod_index_table_server(id = "index_table")
 }
+shiny::shinyApp(ui = ui, server = server)
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

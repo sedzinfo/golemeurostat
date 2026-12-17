@@ -1,36 +1,36 @@
 ##########################################################################################
-#
+# ALL VALUES
 ##########################################################################################
-#' @title The values of all the indicators
-#' @description Every value of every indicator of the countries in
-#' [indicators()], for the countries of the app and the EU-27, as of the day
-#' `data-raw/build_values.R` wrote them into the package (the `built`
-#' attribute). The Change (%) tab compares all the indicators of a country
-#' between two years, which needs them all at once; the other tabs download
-#' the indicator they show from Eurostat, and so have the latest values.
-#' @return A data frame with `id` (the indicator), `geo` (the Eurostat code of
-#'   the country), `year` and `value`, or `NULL` when the package has no
-#'   values.
+#' @title Get the values of all the indicators
+#' @description Returns every value of every indicator of the countries in [indicators()],
+#'   for the countries of the app and the EU-27, as saved in the package.
+#' @details The values are those of the day `data-raw/build_values.R` wrote them into the
+#'   package (the `built` attribute). The Change (%) tab compares all the indicators of a
+#'   country between two years, which needs them all at once; the other tabs download the
+#'   indicator they show from Eurostat, and so have the latest values.
+#' @return data frame with `id` (the indicator), `geo` (the Eurostat code of the country),
+#'   `year` and `value`, or `NULL` when the package has no values
 #' @export
 #' @examples
 #' values <- all_values()
 #' attr(values, "built")
 #' head(values)
 all_values <- function() {
-  saved_file("values")
+  result <- saved_file("values")
+  return(result)
 }
 ##########################################################################################
-#
+# CHANGE YEARS
 ##########################################################################################
-#' @title The years of the Change (%) tab
-#' @description The years of [all_values()], latest first, and the two compared at
-#' first: the latest year with values for at least half as many indicators as
-#' the year with the most, as the latest years have few, and the year before.
-#' @param values Data frame of [all_values()].
-#' @return A list: `years`, `from` and `to`.
+#' @title Choose the years of the Change (%) tab
+#' @description Lists the years of [all_values()], latest first, and the two compared at
+#'   first.
+#' @details The two are the latest year with values for at least half as many indicators as
+#'   the year with the most, as the latest years have few, and the year before.
+#' @param values data frame of [all_values()]
+#' @return list: `years`, `from` and `to`
 #' @noRd
 #' @examples
-#' \dontrun{
 #' values <- data.frame(
 #'   id = c("a", "b", "a", "b", "a"),
 #'   geo = "EL",
@@ -40,7 +40,6 @@ all_values <- function() {
 #' # the latest year has too few indicators, so 2023 and 2022 are compared
 #' change_years(values = values)
 #' change_years(values = NULL)
-#' }
 change_years <- function(values = all_values()) {
   if (is.null(values)) {
     return(list(years = character(0), from = NULL, to = NULL))
@@ -48,45 +47,47 @@ change_years <- function(values = all_values()) {
   count <- table(values$year)
   full <- as.integer(names(count)[count >= max(count) / 2])
   to <- max(full)
-  list(years = as.character(sort(unique(values$year), decreasing = TRUE)), from = as.character(to - 1), to = as.character(to))
+  result <- list(years = as.character(sort(unique(values$year), decreasing = TRUE)), from = as.character(to - 1), to = as.character(to))
+  return(result)
 }
 ##########################################################################################
-#
+# INDICATOR CHANGE
 ##########################################################################################
-#' @title Indicators that rose or fell between two years for one country
-#' @description As in golemworldbank: compares every indicator a country has a
-#' value for in both years, and splits them into two tables, those that
-#' increased from `year1` to `year2` and those that decreased, each sorted by
-#' percent change, the largest first. The percent change is
-#' `(value2 - value1) / |value1| * 100`; it is undefined when the `year1` value
-#' is 0, so those indicators are in neither table (they are in `zero_base`), nor
-#' are those that did not change.
+#' @title Compute the indicators that rose or fell between two years
+#' @description Compares every indicator a country has a value for in both years, and splits
+#'   them into tables of those that increased from `year1` to `year2` and those that
+#'   decreased.
+#' @details As in golemworldbank, the indicators are in two tables, each sorted by percent
+#'   change, the largest first. The percent change is
+#' \deqn{\frac{v_2 - v_1}{|v_1|} \times 100}
+#' where \eqn{v_1} and \eqn{v_2} are the values of `year1` and `year2`. It is undefined when
+#' \eqn{v_1 = 0}, so those indicators are in neither table (they are in `zero_base`), nor are
+#' those that did not change.
 #'
-#' The indicators that are percentages, whose unit is one (such as "% of GDP",
-#' "Percentage of total population" or "Percentage point"), or whose name says
-#' so when they have no unit (such as "Outward FDI stocks in % of GDP"), are in two tables
-#' of their own, by their change in percentage points, the largest first,
-#' without a percent change: relative to the old percentage, it misleads (a
-#' share going from 0.2% to 1% reads as +400%). A change in points needs no
-#' starting value other than 0, nor the same sign in both years, so these
-#' tables keep those indicators.
+#' The indicators that are percentages, whose unit is one (such as "% of GDP", "Percentage of
+#' total population" or "Percentage point"), or whose name says so when they have no unit
+#' (such as "Outward FDI stocks in % of GDP"), are in two tables of their own, by their
+#' change in percentage points \eqn{v_2 - v_1}, the largest first, without a percent change:
+#' relative to the old percentage, it misleads (a share going from 0.2% to 1% reads as
+#' +400%). A change in points needs no starting value other than 0, nor the same sign in both
+#' years, so these tables keep those indicators.
 #'
-#' Rates of change, whose name or unit says "change" or "growth" (such as
-#' "Real GDP growth" or "Percentage change on previous period"), are left out
-#' unless `include_rates = TRUE`: a percent change of a rate of change means
-#' little (a rate going from 0.1 to 1.7 reads as +1,600%).
-#' @param country Eurostat code of the country, such as "EL", or "EU27_2020".
-#' @param year1,year2 The two years to compare.
-#' @param include_rates Keep the rates of change.
-#' @param include_sign_change Keep the indicators, other than the percentages,
-#'   whose value changed sign between the two years, whose percent change means
-#'   little; either way they are listed in `sign_change`.
-#' @param values Data frame of [all_values()].
-#' @return A list with `increased` and `decreased` (data frames with the columns
-#'   `Indicator`, `Unit`, one named after each year with its value, `Change` and
-#'   `Change %`), `percentages_increased` and `percentages_decreased` (the same
-#'   without `Change %`), `zero_base` and `sign_change` (names of indicators).
-#'   Stops with an error when the country has no values in either year.
+#' Rates of change, whose name or unit says "change" or "growth" (such as "Real GDP growth"
+#' or "Percentage change on previous period"), are left out unless `include_rates = TRUE`: a
+#' percent change of a rate of change means little (a rate going from 0.1 to 1.7 reads as
+#' +1,600%).
+#' @param country Eurostat code of the country, such as "EL", or "EU27_2020"
+#' @param year1,year2 the two years to compare
+#' @param include_rates `TRUE` to keep the rates of change
+#' @param include_sign_change `TRUE` to keep the indicators, other than the percentages,
+#'   whose value changed sign between the two years, whose percent change means little;
+#'   either way they are listed in `sign_change`
+#' @param values data frame of [all_values()]
+#' @return list with `increased` and `decreased` (data frames with the columns `Indicator`,
+#'   `Unit`, one named after each year with its value, `Change` and `Change %`),
+#'   `percentages_increased` and `percentages_decreased` (the same without `Change %`),
+#'   `zero_base` and `sign_change` (names of indicators); stops with an error when the
+#'   country has no values in either year
 #' @export
 #' @examples
 #' res <- indicator_change(country = "EL", year1 = 2015, year2 = 2024)
@@ -113,7 +114,7 @@ indicator_change <- function(country, year1, year2, include_rates = FALSE, inclu
   }
   # the change of a percentage, in percentage points, needs no starting value other than 0, nor the
   # same sign in the two years
-  both$percent <- is_percentage(both$unit, both$name)
+  both$percent <- is_percentage(unit = both$unit, name = both$name)
   zero_base <- both$name[!both$percent & both$value_1 == 0]
   both <- both[both$percent | both$value_1 != 0, ]
   flipped <- !both$percent & sign(both$value_1) != sign(both$value_2) & both$value_2 != 0
@@ -134,52 +135,54 @@ indicator_change <- function(country, year1, year2, include_rates = FALSE, inclu
   decreased <- others[others$change < 0, ]
   rose <- percentages[percentages$change > 0, ]
   fell <- percentages[percentages$change < 0, ]
-  list(
-    increased = as_table(increased[order(-increased$pct), ]),
-    decreased = as_table(decreased[order(decreased$pct), ]),
-    percentages_increased = as_table(rose[order(-rose$change), ], pct = FALSE),
-    percentages_decreased = as_table(fell[order(fell$change), ], pct = FALSE),
+  result <- list(
+    increased = as_table(x = increased[order(-increased$pct), ]),
+    decreased = as_table(x = decreased[order(decreased$pct), ]),
+    percentages_increased = as_table(x = rose[order(-rose$change), ], pct = FALSE),
+    percentages_decreased = as_table(x = fell[order(fell$change), ], pct = FALSE),
     zero_base = zero_base,
     sign_change = sign_change
   )
+  return(result)
 }
 ##########################################################################################
-#
+# IS PERCENTAGE
 ##########################################################################################
-#' @title Whether an indicator is a percentage
-#' @description By its unit, such as "% of GDP", "Percentage of total
-#' population", "Percentage point" or "Percentual share of total current health
-#' expenditure (CHE)", but not "Per 1,000 inhabitants" or "Index, EU-27 = 100";
-#' or, without a unit, as some of Eurostat's main tables have, by its name, such
-#' as "Outward FDI stocks in % of GDP".
-#' @param unit,name Units and names of indicators, from [indicators()].
-#' @return A logical vector.
+#' @title Check whether an indicator is a percentage
+#' @description Checks the unit of an indicator, such as "% of GDP", "Percentage of total
+#'   population", "Percentage point" or "Percentual share of total current health expenditure
+#'   (CHE)", but not "Per 1,000 inhabitants" or "Index, EU-27 = 100".
+#' @details Without a unit, as some of Eurostat's main tables have, it checks the name
+#'   instead, such as "Outward FDI stocks in % of GDP".
+#' @param unit,name units and names of indicators, from [indicators()]
+#' @return logical vector
 #' @noRd
 #' @examples
-#' \dontrun{
 #' is_percentage(unit = c("% of GDP", "Per 1,000 inhabitants", ""), name = c("a", "b", "Stocks in % of GDP"))
-#' }
 is_percentage <- function(unit, name = "") {
-  grepl("%|percent", ifelse(nzchar(unit), unit, name), ignore.case = TRUE)
+  result <- grepl("%|percent", ifelse(nzchar(unit), unit, name), ignore.case = TRUE)
+  return(result)
 }
 ##########################################################################################
-#
+# RENDER CHANGE TABLE
 ##########################################################################################
-#' @title One table of [indicator_change()] as a DataTable
-#' @description As in golemworldbank: the values of the two years and the change
-#' to 3 significant digits (6.02M, 1.42B, 0.0752), while sorting still uses the
-#' full numbers, and the percent change with one decimal, in bold green for an
-#' increase and red for a decrease, on one long page with compact rows (by
-#' their padding: golemworldbank's line height of 80% would make the long names
-#' of Eurostat's indicators, on two lines, run into each other). A table of the
-#' percentages, without a percent change, has its change in percentage points
-#' in bold green and red instead.
-#' @param tab One of the data frames of [indicator_change()], such as
-#'   `increased` or `percentages_decreased`.
-#' @return A DT table.
+#' @title Render a table of the indicators that changed
+#' @description Renders one table of [indicator_change()] as a DataTable.
+#' @details As in golemworldbank: the values of the two years and the change to 3 significant
+#'   digits (6.02M, 1.42B, 0.0752), while sorting still uses the full numbers, and the
+#'   percent change with one decimal, in bold green for an increase and red for a decrease,
+#'   on one long page with compact rows (by their padding: golemworldbank's line height of
+#'   80% would make the long names of Eurostat's indicators, on two lines, run into each
+#'   other). A table of the percentages, without a percent change, has its change in
+#'   percentage points in bold green and red instead.
+#' @param tab one of the data frames of [indicator_change()], such as `increased` or
+#'   `percentages_decreased`
+#' @return DT table
+#' @importFrom DT JS datatable formatRound formatStyle styleInterval
 #' @export
 #' @examples
-#' render_change_table(tab = indicator_change(country = "EL", year1 = 2015, year2 = 2024)$increased)
+#' changes <- indicator_change(country = "EL", year1 = 2015, year2 = 2024)
+#' render_change_table(tab = changes$increased)
 render_change_table <- function(tab) {
   # display-only formatting: the cells keep their numbers, so sorting is numeric
   compact <- DT::JS(
@@ -199,5 +202,6 @@ render_change_table <- function(tab) {
   # the measure the table is sorted by: the percent change, or the change of the percentages
   measure <- if ("Change %" %in% names(tab)) "Change %" else "Change"
   if (measure == "Change %") result <- DT::formatRound(result, "Change %", digits = 1)
-  DT::formatStyle(result, measure, color = DT::styleInterval(0, c("#B3261E", "#1E7B34")), fontWeight = "bold")
+  result <- DT::formatStyle(result, measure, color = DT::styleInterval(0, c("#B3261E", "#1E7B34")), fontWeight = "bold")
+  return(result)
 }

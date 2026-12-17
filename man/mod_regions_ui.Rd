@@ -2,24 +2,21 @@
 % Please edit documentation in R/mod_regions.R
 \name{mod_regions_ui}
 \alias{mod_regions_ui}
-\title{Regions module - UI}
+\title{Build the Regions tab}
 \usage{
 mod_regions_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id, a string}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-A regional indicator to pick, across the page, and a map of the
-regions of Europe colored by it, animated by year, as the map of the
-countries.
+Builds a regional indicator to pick, across the page, and a map of the
+regions of Europe colored by it, animated by year, as the map of the countries.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemeurostat:::mod_regions_ui(id = "regions"))
-}
 }
 \keyword{internal}

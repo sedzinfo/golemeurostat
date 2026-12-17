@@ -2,30 +2,32 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_scatter}
 \alias{plot_scatter}
-\title{Scatter plot of two indicators, animated by year}
+\title{Plot two indicators against each other}
 \usage{
 plot_scatter(x_data, y_data, x_indicator, y_indicator, population = NULL)
 }
 \arguments{
-\item{x_data, y_data}{Data frames from \code{\link[=get_indicator]{get_indicator()}}.}
+\item{x_data, y_data}{data frames from \code{\link[=get_indicator]{get_indicator()}}}
 
-\item{x_indicator, y_indicator}{The \code{id}s of the two indicators in
-\code{\link[=indicators]{indicators()}}.}
+\item{x_indicator, y_indicator}{the \code{id}s of the two indicators in \code{\link[=indicators]{indicators()}}}
 
-\item{population}{Data frame of the population of the countries, from
-\code{get_indicator(id = "population")}, for the size of the bubbles; \code{NULL}, or a
-country without it, for bubbles of the smallest size.}
+\item{population}{data frame of the population of the countries, from \code{get_indicator(id = "population")}, for the size of the bubbles; \code{NULL}, or a country without it, for
+bubbles of the smallest size}
 }
 \value{
-A plotly object, or \code{NULL} when the two indicators have no year in
-common.
+plotly object, or \code{NULL} when the two indicators have no year in common
 }
 \description{
-As in golemworldbank, a bubble per country, as large as its
-population, colored by its group (EU, EFTA, candidate), on axes that stay
-the same for all the years; here with the code of the country over its
-bubble, and the correlation of the two indicators across the countries of
-each year.
+Plots a bubble per country by two indicators, as large as its population,
+colored by its group (EU, EFTA, candidate), animated by year.
+}
+\details{
+As in golemworldbank, on axes that stay the same for all the years; here with the
+code of the country over its bubble, and the correlation of the two indicators across
+the countries of each year,
+\deqn{r = \frac{\sum_i (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_i (x_i - \bar{x})^2 \sum_i (y_i - \bar{y})^2}}}
+where \eqn{x_i} and \eqn{y_i} are the values of country \eqn{i}, shown for years with at
+least 3 countries.
 }
 \examples{
 plot_scatter(

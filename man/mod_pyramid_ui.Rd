@@ -2,23 +2,21 @@
 % Please edit documentation in R/mod_pyramid.R
 \name{mod_pyramid_ui}
 \alias{mod_pyramid_ui}
-\title{Pyramid module - UI}
+\title{Build the Pyramid tab}
 \usage{
 mod_pyramid_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id, a string}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-A country to pick, across the page, and its population
-pyramid, animated by year, as in golemworldbank.
+Builds a country to pick, across the page, and its population pyramid,
+animated by year.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemeurostat:::mod_pyramid_ui(id = "pyramid"))
-}
 }
 \keyword{internal}

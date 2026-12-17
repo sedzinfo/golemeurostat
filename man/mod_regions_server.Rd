@@ -2,24 +2,28 @@
 % Please edit documentation in R/mod_regions.R
 \name{mod_regions_server}
 \alias{mod_regions_server}
-\title{Regions module - server}
+\title{Run the Regions tab}
 \usage{
 mod_regions_server(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
-\code{\link[=mod_regions_ui]{mod_regions_ui()}}.}
+\item{id}{module namespace id, the same as in \code{\link[=mod_regions_ui]{mod_regions_ui()}}}
 }
 \value{
-None. Called for its side effect of registering the module server.
+none; called for its side effect of registering the module server
 }
 \description{
-Downloads the picked regional indicator, or takes it from the
-disk cache, and draws the map.
+Downloads the picked regional indicator, or takes it from the disk cache, and
+draws the map.
 }
 \examples{
-\dontrun{
-mod_regions_server(id = "regions")
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# the module on a page of its own
+ui <- shiny::fluidPage(golemeurostat:::mod_regions_ui(id = "regions"))
+server <- function(input, output, session) {
+  golemeurostat:::mod_regions_server(id = "regions")
 }
+shiny::shinyApp(ui = ui, server = server)
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

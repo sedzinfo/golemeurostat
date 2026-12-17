@@ -2,7 +2,7 @@
 % Please edit documentation in R/fct_change.R
 \name{indicator_change}
 \alias{indicator_change}
-\title{Indicators that rose or fell between two years for one country}
+\title{Compute the indicators that rose or fell between two years}
 \usage{
 indicator_change(
   country,
@@ -14,47 +14,50 @@ indicator_change(
 )
 }
 \arguments{
-\item{country}{Eurostat code of the country, such as "EL", or "EU27_2020".}
+\item{country}{Eurostat code of the country, such as "EL", or "EU27_2020"}
 
-\item{year1, year2}{The two years to compare.}
+\item{year1, year2}{the two years to compare}
 
-\item{include_rates}{Keep the rates of change.}
+\item{include_rates}{\code{TRUE} to keep the rates of change}
 
-\item{include_sign_change}{Keep the indicators, other than the percentages,
-whose value changed sign between the two years, whose percent change means
-little; either way they are listed in \code{sign_change}.}
+\item{include_sign_change}{\code{TRUE} to keep the indicators, other than the percentages,
+whose value changed sign between the two years, whose percent change means little;
+either way they are listed in \code{sign_change}}
 
-\item{values}{Data frame of \code{\link[=all_values]{all_values()}}.}
+\item{values}{data frame of \code{\link[=all_values]{all_values()}}}
 }
 \value{
-A list with \code{increased} and \code{decreased} (data frames with the columns
-\code{Indicator}, \code{Unit}, one named after each year with its value, \code{Change} and
-\verb{Change \%}), \code{percentages_increased} and \code{percentages_decreased} (the same
-without \verb{Change \%}), \code{zero_base} and \code{sign_change} (names of indicators).
-Stops with an error when the country has no values in either year.
+list with \code{increased} and \code{decreased} (data frames with the columns \code{Indicator},
+\code{Unit}, one named after each year with its value, \code{Change} and \verb{Change \%}),
+\code{percentages_increased} and \code{percentages_decreased} (the same without \verb{Change \%}),
+\code{zero_base} and \code{sign_change} (names of indicators); stops with an error when the
+country has no values in either year
 }
 \description{
-As in golemworldbank: compares every indicator a country has a
-value for in both years, and splits them into two tables, those that
-increased from \code{year1} to \code{year2} and those that decreased, each sorted by
-percent change, the largest first. The percent change is
-\verb{(value2 - value1) / |value1| * 100}; it is undefined when the \code{year1} value
-is 0, so those indicators are in neither table (they are in \code{zero_base}), nor
-are those that did not change.
+Compares every indicator a country has a value for in both years, and splits
+them into tables of those that increased from \code{year1} to \code{year2} and those that
+decreased.
+}
+\details{
+As in golemworldbank, the indicators are in two tables, each sorted by percent
+change, the largest first. The percent change is
+\deqn{\frac{v_2 - v_1}{|v_1|} \times 100}
+where \eqn{v_1} and \eqn{v_2} are the values of \code{year1} and \code{year2}. It is undefined when
+\eqn{v_1 = 0}, so those indicators are in neither table (they are in \code{zero_base}), nor are
+those that did not change.
 
-The indicators that are percentages, whose unit is one (such as "\% of GDP",
-"Percentage of total population" or "Percentage point"), or whose name says
-so when they have no unit (such as "Outward FDI stocks in \% of GDP"), are in two tables
-of their own, by their change in percentage points, the largest first,
-without a percent change: relative to the old percentage, it misleads (a
-share going from 0.2\% to 1\% reads as +400\%). A change in points needs no
-starting value other than 0, nor the same sign in both years, so these
-tables keep those indicators.
+The indicators that are percentages, whose unit is one (such as "\% of GDP", "Percentage of
+total population" or "Percentage point"), or whose name says so when they have no unit
+(such as "Outward FDI stocks in \% of GDP"), are in two tables of their own, by their
+change in percentage points \eqn{v_2 - v_1}, the largest first, without a percent change:
+relative to the old percentage, it misleads (a share going from 0.2\% to 1\% reads as
++400\%). A change in points needs no starting value other than 0, nor the same sign in both
+years, so these tables keep those indicators.
 
-Rates of change, whose name or unit says "change" or "growth" (such as
-"Real GDP growth" or "Percentage change on previous period"), are left out
-unless \code{include_rates = TRUE}: a percent change of a rate of change means
-little (a rate going from 0.1 to 1.7 reads as +1,600\%).
+Rates of change, whose name or unit says "change" or "growth" (such as "Real GDP growth"
+or "Percentage change on previous period"), are left out unless \code{include_rates = TRUE}: a
+percent change of a rate of change means little (a rate going from 0.1 to 1.7 reads as
++1,600\%).
 }
 \examples{
 res <- indicator_change(country = "EL", year1 = 2015, year2 = 2024)

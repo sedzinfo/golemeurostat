@@ -7,20 +7,20 @@
 get_pyramid(country)
 }
 \arguments{
-\item{country}{Eurostat code of the country, such as "EL", or "EU27_2020".}
+\item{country}{Eurostat code of the country, such as "EL", or "EU27_2020"}
 }
 \value{
-A data frame with \code{sex}, \code{age}, \code{year} and \code{value}, the share of the
-age group in the population of its sex, in percent, or \code{NULL} with a
-message when Eurostat cannot be reached.
+data frame with \code{sex}, \code{age}, \code{year} and \code{value}, the share of the age group in
+the population of its sex, in percent, or \code{NULL} with a message when Eurostat cannot be
+reached
 }
 \description{
-Downloads the population on 1 January by five-year age group
-and sex of one country from Eurostat (\code{demo_pjangroup}), or takes it from
-the disk cache when it was downloaded less than a day ago.
+Downloads the population on 1 January by five-year age group and sex of one
+country from Eurostat (\code{demo_pjangroup}), or takes it from the disk cache when it was
+downloaded less than a day ago.
 }
 \examples{
-\dontrun{
-get_pyramid(country = "EL")
-}
+# the cache of the example only; NULL with a message when Eurostat cannot be reached
+options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
+try(head(get_pyramid(country = "EL")))
 }

@@ -7,24 +7,28 @@
 get_indicator(id)
 }
 \arguments{
-\item{id}{The \code{id} of the indicator in \code{\link[=indicators]{indicators()}}, such as
-"unemployment".}
+\item{id}{the \code{id} of the indicator in \code{\link[=indicators]{indicators()}}, such as "unemployment"}
 }
 \value{
-A data frame with \code{geo} (the Eurostat code), \code{country}, \code{group},
-\code{year} and \code{value}, or \code{NULL} with a message when Eurostat cannot be
-reached.
+data frame with \code{geo} (the Eurostat code), \code{country}, \code{group}, \code{year} and \code{value},
+or \code{NULL} with a message when Eurostat cannot be reached
 }
 \description{
-Downloads one indicator of \code{\link[=indicators]{indicators()}} from Eurostat, or takes
-it from the disk cache when it was downloaded less than a day ago, for the
-countries of \code{\link[=countries]{countries()}} and the EU-27 average. A value in the wrong units,
-more than 1,000 times the median of its year and of its country, is left
-out, and so is a value of \code{inst/extdata/errors.csv}, plainly wrong in the
-data of Eurostat, such as a share of 933.2\% for 93.32\%.
+Downloads one indicator of \code{\link[=indicators]{indicators()}} from Eurostat, or takes it from the
+disk cache when it was downloaded less than a day ago, for the countries of
+\code{\link[=countries]{countries()}} and the EU-27 average.
+}
+\details{
+A value in the wrong units is left out: with \eqn{v_{gt}} the value of country
+\eqn{g} in year \eqn{t}, \eqn{m_t} the median of \eqn{|v_{gt}|} over the countries of
+year \eqn{t}, and \eqn{m_g} its median over the years of country \eqn{g}, it is left out
+when
+\deqn{|v_{gt}| > 1000 \, m_t \quad \mathrm{and} \quad |v_{gt}| > 1000 \, m_g}
+A value of \code{inst/extdata/errors.csv}, plainly wrong in the data of Eurostat, such as a
+share of 933.2\% for 93.32\%, is left out too.
 }
 \examples{
-\dontrun{
-get_indicator(id = "unemployment")
-}
+# the cache of the example only; NULL with a message when Eurostat cannot be reached
+options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
+try(head(get_indicator(id = "unemployment")))
 }

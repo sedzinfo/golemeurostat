@@ -2,31 +2,33 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_bar}
 \alias{plot_bar}
-\title{Ranked bars of an indicator, animated by year}
+\title{Plot ranked bars of an indicator}
 \usage{
 plot_bar(data, indicator, country = NULL, top_n = Inf)
 }
 \arguments{
-\item{data}{Data frame from \code{\link[=get_indicator]{get_indicator()}}.}
+\item{data}{data frame from \code{\link[=get_indicator]{get_indicator()}}}
 
-\item{indicator}{The \code{id} of the indicator in \code{\link[=indicators]{indicators()}}, for the title
-and the unit.}
+\item{indicator}{the \code{id} of the indicator in \code{\link[=indicators]{indicators()}}, for the title and the unit}
 
-\item{country}{Eurostat code of the country to draw in red.}
+\item{country}{Eurostat code of the country to draw in red}
 
-\item{top_n}{How many countries to show each year, the largest; all of them
-by default.}
+\item{top_n}{how many countries to show each year, the largest; all of them by default}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-One bar per country, the largest at the top, re-ranked each
-year as the animation plays, and the picked country in red. A country's gaps
-between its first and last year are filled in a straight line, so that it
-does not drop out of the race for a year. As in golemworldbank, only the
-\code{top_n} largest are shown each year, and the year is printed large and gray
-in the bottom right corner.
+Plots one bar per country, the largest at the top, re-ranked each year as the
+animation plays, and the picked country in red.
+}
+\details{
+A country's gaps between its first and last year are filled in a straight line,
+so that it does not drop out of the race for a year: for a year \eqn{t} between the
+years \eqn{t_0} and \eqn{t_1} that have values \eqn{v_0} and \eqn{v_1},
+\deqn{v_t = v_0 + \frac{t - t_0}{t_1 - t_0} (v_1 - v_0)}
+As in golemworldbank, only the \code{top_n} largest are shown each year, and the year is
+printed large and gray in the bottom right corner.
 }
 \examples{
 plot_bar(

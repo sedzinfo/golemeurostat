@@ -7,17 +7,19 @@
 saved_regional(id)
 }
 \arguments{
-\item{id}{The \code{id} of a regional indicator in \code{\link[=indicators]{indicators()}}, such as
-"r_gdp_pps".}
+\item{id}{the \code{id} of a regional indicator in \code{\link[=indicators]{indicators()}}, such as "r_gdp_pps"}
 }
 \value{
-A data frame with \code{geo} (the NUTS code), \code{region}, \code{country}, \code{year}
-and \code{value}, or \code{NULL} when the package has no values of the regions.
+data frame with \code{geo} (the NUTS code), \code{region}, \code{country}, \code{year} and \code{value}, or
+\code{NULL} when the package has no values of the regions
 }
 \description{
-The values of one regional indicator, in the shape of
-\code{\link[=get_regional]{get_regional()}}, without internet: those of Eurostat on the day the package
-was built, for the examples of the charts and to work offline.
+Returns the values of one regional indicator, in the shape of
+\code{\link[=get_regional]{get_regional()}}, without internet.
+}
+\details{
+They are those of Eurostat on the day the package was built, for the examples of
+the charts and to work offline.
 }
 \examples{
 head(saved_regional(id = "r_gdp_pps"))

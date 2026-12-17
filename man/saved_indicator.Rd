@@ -7,18 +7,19 @@
 saved_indicator(id)
 }
 \arguments{
-\item{id}{The \code{id} of the indicator in \code{\link[=indicators]{indicators()}}, such as
-"unemployment".}
+\item{id}{the \code{id} of the indicator in \code{\link[=indicators]{indicators()}}, such as "unemployment"}
 }
 \value{
-A data frame with \code{geo} (the Eurostat code), \code{country}, \code{group},
-\code{year} and \code{value}, or \code{NULL} when the package has no values.
+data frame with \code{geo} (the Eurostat code), \code{country}, \code{group}, \code{year} and \code{value},
+or \code{NULL} when the package has no values
 }
 \description{
-The values of one indicator of \code{\link[=all_values]{all_values()}}, in the shape of
-\code{\link[=get_indicator]{get_indicator()}}, without internet: those of Eurostat on the day the package
-was built (the \code{built} attribute of \code{\link[=all_values]{all_values()}}), for the examples of the
-charts and to work offline.
+Returns the values of one indicator of \code{\link[=all_values]{all_values()}}, in the shape of
+\code{\link[=get_indicator]{get_indicator()}}, without internet.
+}
+\details{
+They are those of Eurostat on the day the package was built (the \code{built}
+attribute of \code{\link[=all_values]{all_values()}}), for the examples of the charts and to work offline.
 }
 \examples{
 head(saved_indicator(id = "unemployment"))

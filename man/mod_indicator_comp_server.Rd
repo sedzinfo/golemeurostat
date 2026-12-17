@@ -2,25 +2,29 @@
 % Please edit documentation in R/mod_indicator_comp.R
 \name{mod_indicator_comp_server}
 \alias{mod_indicator_comp_server}
-\title{Indicator Comparison module - server}
+\title{Run the Indicator Comparison tab}
 \usage{
 mod_indicator_comp_server(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
-\code{\link[=mod_indicator_comp_ui]{mod_indicator_comp_ui()}}.}
+\item{id}{module namespace id, the same as in \code{\link[=mod_indicator_comp_ui]{mod_indicator_comp_ui()}}}
 }
 \value{
-None. Called for its side effect of registering the module server.
+none; called for its side effect of registering the module server
 }
 \description{
-Downloads the picked indicators, or takes them from the disk
-cache, offers only the countries that have values of at least one of them
-(see \code{offer_countries()}), and draws them for the picked country.
+Downloads the picked indicators, or takes them from the disk cache, offers
+only the countries that have values of at least one of them (see \code{offer_countries()}),
+and draws them for the picked country.
 }
 \examples{
-\dontrun{
-mod_indicator_comp_server(id = "indicator_comp")
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# the module on a page of its own
+ui <- shiny::fluidPage(golemeurostat:::mod_indicator_comp_ui(id = "indicator_comp"))
+server <- function(input, output, session) {
+  golemeurostat:::mod_indicator_comp_server(id = "indicator_comp")
 }
+shiny::shinyApp(ui = ui, server = server)
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

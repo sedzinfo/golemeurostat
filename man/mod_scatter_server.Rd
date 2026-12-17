@@ -2,26 +2,29 @@
 % Please edit documentation in R/mod_scatter.R
 \name{mod_scatter_server}
 \alias{mod_scatter_server}
-\title{Scatterplot module - server}
+\title{Run the Scatterplot tab}
 \usage{
 mod_scatter_server(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
-\code{\link[=mod_scatter_ui]{mod_scatter_ui()}}.}
+\item{id}{module namespace id, the same as in \code{\link[=mod_scatter_ui]{mod_scatter_ui()}}}
 }
 \value{
-None. Called for its side effect of registering the module server.
+none; called for its side effect of registering the module server
 }
 \description{
-Downloads the two picked indicators and the population, or
-takes them from the disk cache, and draws the countries by the two, as
-bubbles as large as their population; all of one size when the population
-cannot be downloaded.
+Downloads the two picked indicators and the population, or takes them from
+the disk cache, and draws the countries by the two, as bubbles as large as their
+population; all of one size when the population cannot be downloaded.
 }
 \examples{
-\dontrun{
-mod_scatter_server(id = "scatter")
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# the module on a page of its own
+ui <- shiny::fluidPage(golemeurostat:::mod_scatter_ui(id = "scatter"))
+server <- function(input, output, session) {
+  golemeurostat:::mod_scatter_server(id = "scatter")
 }
+shiny::shinyApp(ui = ui, server = server)
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

@@ -7,18 +7,20 @@
 saved_pyramid(country)
 }
 \arguments{
-\item{country}{Eurostat code of the country, such as "EL", or "EU27_2020".}
+\item{country}{Eurostat code of the country, such as "EL", or "EU27_2020"}
 }
 \value{
-A data frame with \code{sex}, \code{age}, \code{year} and \code{value}, the share of the
-age group in the population of its sex, in percent, or \code{NULL} when the
-package has no population pyramids.
+data frame with \code{sex}, \code{age}, \code{year} and \code{value}, the share of the age group in
+the population of its sex, in percent, or \code{NULL} when the package has no population
+pyramids
 }
 \description{
-The population pyramid of \code{\link[=get_pyramid]{get_pyramid()}} without internet:
-Eurostat's population on 1 January by five-year age group and sex
-(\code{demo_pjangroup}) on the day the package was built, for the examples of the
-charts and to work offline.
+Returns the population pyramid of \code{\link[=get_pyramid]{get_pyramid()}} without internet.
+}
+\details{
+It is Eurostat's population on 1 January by five-year age group and sex
+(\code{demo_pjangroup}) on the day the package was built, for the examples of the charts and
+to work offline.
 }
 \examples{
 head(saved_pyramid(country = "EL"))

@@ -2,22 +2,25 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_regions}
 \alias{plot_regions}
-\title{Map of the regions, animated by year}
+\title{Plot a map of the regions}
 \usage{
 plot_regions(data, indicator)
 }
 \arguments{
-\item{data}{Data frame from \code{\link[=get_regional]{get_regional()}}.}
+\item{data}{data frame from \code{\link[=get_regional]{get_regional()}}}
 
-\item{indicator}{The \code{id} of a regional indicator in \code{\link[=indicators]{indicators()}}.}
+\item{indicator}{the \code{id} of a regional indicator in \code{\link[=indicators]{indicators()}}}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-The regions of the NUTS 2024 classification at level 2 colored
-by the value of the indicator, as in golemworldbank: from red for the lowest
-through white to dark blue for the highest, on one scale for all the years.
+Plots the regions of the NUTS 2024 classification at level 2 colored by the
+value of the indicator, animated by year.
+}
+\details{
+As in golemworldbank: from red for the lowest through white to dark blue for the
+highest, on one scale for all the years.
 }
 \examples{
 plot_regions(data = saved_regional(id = "r_gdp_pps"), indicator = "r_gdp_pps")

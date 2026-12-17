@@ -2,24 +2,21 @@
 % Please edit documentation in R/mod_bar.R
 \name{mod_bar_ui}
 \alias{mod_bar_ui}
-\title{Barplot module - UI}
+\title{Build the Barplot tab}
 \usage{
 mod_bar_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id, a string}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-An indicator, how many countries to show and a country to
-pick, and the countries ranked by the indicator, animated by year, with the
-picked country in red.
+Builds an indicator, how many countries to show and a country to pick, and
+the countries ranked by the indicator, animated by year, with the picked country in red.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemeurostat:::mod_bar_ui(id = "bar"))
-}
 }
 \keyword{internal}

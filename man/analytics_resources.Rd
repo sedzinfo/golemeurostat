@@ -2,19 +2,21 @@
 % Please edit documentation in R/utils_analytics.R
 \name{analytics_resources}
 \alias{analytics_resources}
-\title{Google Analytics for the public deployment}
+\title{Add Google Analytics for the public deployment}
 \usage{
 analytics_resources()
 }
 \value{
-A \code{tagList} for the head of the page.
+\code{tagList} for the head of the page
 }
 \description{
-As in golemworldbank: loads the cookie banner shared with the
-sites of sedzinfo.github.io, which loads Google Analytics only after the
-visitor accepts, and the script shared by the apps that reports the tabs as
-pages (\code{analytics.js}). The banner is styled with the classes of Bootstrap 5,
-the Bootstrap of the page.
+Loads the cookie banner shared with the sites of sedzinfo.github.io, which
+loads Google Analytics only after the visitor accepts, and the script shared by the apps
+that reports the tabs as pages (\code{analytics.js}).
+}
+\details{
+As in golemworldbank. The banner is styled with the classes of Bootstrap 5, the
+Bootstrap of the page.
 }
 \examples{
 golemeurostat:::analytics_resources()

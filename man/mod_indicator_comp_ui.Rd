@@ -2,23 +2,21 @@
 % Please edit documentation in R/mod_indicator_comp.R
 \name{mod_indicator_comp_ui}
 \alias{mod_indicator_comp_ui}
-\title{Indicator Comparison module - UI}
+\title{Build the Indicator Comparison tab}
 \usage{
 mod_indicator_comp_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id, a string}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-Indicators and a country to pick, one under the other across
-the page, and a line per indicator over the years, as in golemworldbank.
+Builds indicators and a country to pick, one under the other across the page,
+and a line per indicator over the years.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemeurostat:::mod_indicator_comp_ui(id = "indicator_comp"))
-}
 }
 \keyword{internal}

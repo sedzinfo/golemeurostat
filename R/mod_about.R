@@ -1,22 +1,20 @@
 ##########################################################################################
-#
+# ABOUT TAB: UI
 ##########################################################################################
-#' @title About module - UI
-#' @description A static page, as in golemworldbank: what the app shows, where
-#' the data comes from, the acknowledgments, and the license and links of the
-#' package. It has no inputs, so it has no module server.
-#' @param id Character. Module namespace id.
-#' @return A `tagList` of Shiny UI elements.
+#' @title Build the About tab
+#' @description Builds a static page, as in golemworldbank: what the app shows, where the
+#'   data comes from, the acknowledgments, and the license and links of the package.
+#' @details The page has no inputs, so it has no module server.
+#' @param id module namespace id, a string
+#' @return `tagList` of Shiny UI elements
 #' @keywords internal
 #' @examples
-#' \dontrun{
 #' shiny::fluidPage(golemeurostat:::mod_about_ui(id = "about"))
-#' }
 mod_about_ui <- function(id) {
   ns <- NS(id)
   # .noWS: no space between a link and the punctuation after it
   link <- function(href, text) tags$a(href = href, target = "_blank", rel = "noopener", text, .noWS = "outside")
-  div(
+  result <- div(
     id = ns("page"),
     # centered in the tab: auto side margins, and width 100% since the tab is a flex
     # column, where auto margins would otherwise shrink the page to its text
@@ -33,9 +31,9 @@ mod_about_ui <- function(id) {
     ),
     h3("Data"),
     p(
-      "All the data comes from ", link("https://ec.europa.eu/eurostat", "Eurostat"),
+      "All the data comes from ", link(href = "https://ec.europa.eu/eurostat", text = "Eurostat"),
       ", which allows it to be reused freely, with acknowledgment of the source (see its ",
-      link("https://ec.europa.eu/eurostat/about-us/policies/copyright", "copyright notice"), ").",
+      link(href = "https://ec.europa.eu/eurostat/about-us/policies/copyright", text = "copyright notice"), ").",
       " Each indicator is downloaded from Eurostat's API when a chart first needs it, and kept",
       " for a day; the Change (%) tab compares values taken when the app was built. Values",
       " missing from Eurostat's data are missing from the charts too, except in the Barplot,",
@@ -51,17 +49,17 @@ mod_about_ui <- function(id) {
     h3("Acknowledgments"),
     p(
       "Thanks to ", strong("Eurostat"), " for making its data open and free to reuse, and to ",
-      link("https://ec.europa.eu/eurostat/web/gisco", "GISCO"),
+      link(href = "https://ec.europa.eu/eurostat/web/gisco", text = "GISCO"),
       " for the outlines of the countries and regions of the maps (\u00a9 EuroGeographics for",
       " the administrative boundaries)."
     ),
     p(
       "The app is built with ",
-      link("https://shiny.posit.co/", "Shiny"), " and ",
-      link("https://thinkr-open.github.io/golem/", "golem"), "; the data is downloaded with the ",
-      link("https://ropengov.github.io/eurostat/", "eurostat"), " package of rOpenGov, the charts are drawn with ",
-      link("https://plotly.com/r/", "plotly"), " and the tables with ",
-      link("https://rstudio.github.io/DT/", "DT"), " (DataTables). Thanks to their authors and to the R community."
+      link(href = "https://shiny.posit.co/", text = "Shiny"), " and ",
+      link(href = "https://thinkr-open.github.io/golem/", text = "golem"), "; the data is downloaded with the ",
+      link(href = "https://ropengov.github.io/eurostat/", text = "eurostat"), " package of rOpenGov, the charts are drawn with ",
+      link(href = "https://plotly.com/r/", text = "plotly"), " and the tables with ",
+      link(href = "https://rstudio.github.io/DT/", text = "DT"), " (DataTables). Thanks to their authors and to the R community."
     ),
     p(
       "The borders and names of the countries and regions are those of Eurostat and GISCO,",
@@ -70,11 +68,12 @@ mod_about_ui <- function(id) {
     h3("License and source"),
     p(
       "golemeurostat is free software under the ",
-      link("https://www.gnu.org/licenses/gpl-3.0.html", "GNU General Public License v3"), ".",
-      " Source code: ", link("https://github.com/sedzinfo/golemeurostat", "github.com/sedzinfo/golemeurostat"),
-      "; documentation: ", link("https://sedzinfo.github.io/golemeurostat/", "sedzinfo.github.io/golemeurostat"),
-      "; issues and suggestions: ", link("https://github.com/sedzinfo/golemeurostat/issues", "the issues page"), "."
+      link(href = "https://www.gnu.org/licenses/gpl-3.0.html", text = "GNU General Public License v3"), ".",
+      " Source code: ", link(href = "https://github.com/sedzinfo/golemeurostat", text = "github.com/sedzinfo/golemeurostat"),
+      "; documentation: ", link(href = "https://sedzinfo.github.io/golemeurostat/", text = "sedzinfo.github.io/golemeurostat"),
+      "; issues and suggestions: ", link(href = "https://github.com/sedzinfo/golemeurostat/issues", text = "the issues page"), "."
     ),
     p("Author and maintainer: Dimitrios Zacharatos.")
   )
+  return(result)
 }

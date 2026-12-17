@@ -2,23 +2,25 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_map}
 \alias{plot_map}
-\title{Map of the countries, animated by year}
+\title{Plot a map of the countries}
 \usage{
 plot_map(data, indicator)
 }
 \arguments{
-\item{data}{Data frame from \code{\link[=get_indicator]{get_indicator()}}.}
+\item{data}{data frame from \code{\link[=get_indicator]{get_indicator()}}}
 
-\item{indicator}{The \code{id} of the indicator in \code{\link[=indicators]{indicators()}}, for the title
-and the unit.}
+\item{indicator}{the \code{id} of the indicator in \code{\link[=indicators]{indicators()}}, for the title and the unit}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-The countries of \code{\link[=countries]{countries()}} colored by the value of the
-indicator, as in golemworldbank: from red for the lowest through white to
-dark blue for the highest, on one scale for all the years.
+Plots the countries of \code{\link[=countries]{countries()}} colored by the value of the indicator,
+animated by year.
+}
+\details{
+As in golemworldbank: from red for the lowest through white to dark blue for the
+highest, on one scale for all the years.
 }
 \examples{
 plot_map(data = saved_indicator(id = "unemployment"), indicator = "unemployment")

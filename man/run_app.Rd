@@ -14,28 +14,31 @@ run_app(
 )
 }
 \arguments{
-\item{analytics}{\code{TRUE} to add Google Analytics, through the cookie banner
-shared with the sites of sedzinfo.github.io, which loads it only after the
-visitor accepts. Meant for the public deployment (see \code{app.R}); off by
-default, so that running the app yourself sends nothing.}
+\item{analytics}{\code{TRUE} to add Google Analytics, through the cookie banner shared with the
+sites of sedzinfo.github.io, which loads it only after the visitor accepts; meant for
+the public deployment (see \code{app.R}), off by default, so that running the app yourself
+sends nothing}
 
-\item{onStart, options, enableBookmarking, uiPattern}{Passed to
-\code{\link[shiny:shinyApp]{shiny::shinyApp()}}.}
+\item{onStart, options, enableBookmarking, uiPattern}{passed to \code{\link[shiny:shinyApp]{shiny::shinyApp()}}}
 
-\item{...}{Options of the app, see \code{\link[golem:get_golem_options]{golem::get_golem_options()}}.}
+\item{...}{options of the app, see \code{\link[golem:get_golem_options]{golem::get_golem_options()}}}
 }
 \value{
-A \code{\link[shiny:shinyApp]{shiny::shinyApp()}} object; printing it opens the app.
+\code{\link[shiny:shinyApp]{shiny::shinyApp()}} object, which opens the app when printed
 }
 \description{
-Starts the app, with the tabs of golemworldbank: country and
-indicator comparisons, a population pyramid, a bar chart race, a scatter
-plot, maps of the countries and of the regions, the change of the indicators
-between two years, the list of the indicators and an About page. Each
-indicator is downloaded from Eurostat when a tab first needs it, and kept on
-disk for a day (see \code{\link[=get_indicator]{get_indicator()}}), so the first look at an indicator
-takes a second or two.
+Starts the app, with the tabs of golemworldbank: country and indicator
+comparisons, a population pyramid, a bar chart race, a scatter plot, maps of the
+countries and of the regions, the change of the indicators between two years, the list
+of the indicators and an About page.
+}
+\details{
+Each indicator is downloaded from Eurostat when a tab first needs it, and kept on
+disk for a day (see \code{\link[=get_indicator]{get_indicator()}}), so the first look at an indicator takes a second
+or two.
 }
 \examples{
-if (interactive()) run_app()
+if (interactive()) {
+  run_app(analytics = FALSE)
+}
 }

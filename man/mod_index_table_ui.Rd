@@ -2,23 +2,21 @@
 % Please edit documentation in R/mod_index_table.R
 \name{mod_index_table_ui}
 \alias{mod_index_table_ui}
-\title{Indicators module - UI}
+\title{Build the Indicators tab}
 \usage{
 mod_index_table_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id, a string}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-The table of the indicators of the app, with their definitions
-and links to their datasets at Eurostat.
+Builds the table of the indicators of the app, with their definitions and
+links to their datasets at Eurostat.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemeurostat:::mod_index_table_ui(id = "index_table"))
-}
 }
 \keyword{internal}

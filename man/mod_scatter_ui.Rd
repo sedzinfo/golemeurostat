@@ -2,24 +2,21 @@
 % Please edit documentation in R/mod_scatter.R
 \name{mod_scatter_ui}
 \alias{mod_scatter_ui}
-\title{Scatterplot module - UI}
+\title{Build the Scatterplot tab}
 \usage{
 mod_scatter_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id, a string}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-Two indicators to pick, side by side as in golemworldbank, and
-the countries plotted by the two as bubbles as large as their population,
-animated by year.
+Builds two indicators to pick, side by side, and the countries plotted by the
+two as bubbles as large as their population, animated by year.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemeurostat:::mod_scatter_ui(id = "scatter"))
-}
 }
 \keyword{internal}

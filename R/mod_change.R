@@ -1,24 +1,21 @@
 ##########################################################################################
-#
+# CHANGE (%) TAB: UI
 ##########################################################################################
-#' @title Change (%) module - UI
-#' @description As in golemworldbank: a country, the two years to compare, the
-#' two checkboxes of [indicator_change()] (rates of change, changes of sign), a
-#' note that the comparison is automatic and needs interpretation, a one-line
-#' summary, and the indicators that increased and decreased, by percent change,
-#' and those that are percentages, by percentage points, in four tabs.
-#' @param id Character. Module namespace id.
-#' @return A `tagList` of Shiny UI elements.
+#' @title Build the Change (%) tab
+#' @description Builds a country, the two years to compare and the two checkboxes of
+#'   [indicator_change()] (rates of change, changes of sign), a note that the comparison is
+#'   automatic and needs interpretation, a one-line summary, and the indicators that
+#'   increased and decreased in four tabs.
+#' @param id module namespace id, a string
+#' @return `tagList` of Shiny UI elements
 #' @keywords internal
 #' @examples
-#' \dontrun{
 #' shiny::fluidPage(golemeurostat:::mod_change_ui(id = "change"))
-#' }
 mod_change_ui <- function(id) {
   ns <- NS(id)
   years <- change_years()
   built <- attr(all_values(), "built")
-  tagList(
+  result <- tagList(
     fluidRow(
       column(4, selectizeInput(ns("country"), label = "Country", choices = country_choices(average = TRUE), selected = "EL", width = "100%")),
       column(2, selectInput(ns("year1"), label = "From", choices = years$years, selected = years$from, width = "100%")),
@@ -53,32 +50,32 @@ mod_change_ui <- function(id) {
       tabPanel("Percentages decreased", DT::dataTableOutput(ns("percentages_decreased")))
     )
   )
+  return(result)
 }
 ##########################################################################################
-#
+# CHANGE (%) TAB: SERVER
 ##########################################################################################
-#' @title Change (%) module - server
-#' @description Runs [indicator_change()] for the picked country, years and
-#' checkboxes, and shows how many indicators increased and decreased, how many
-#' of them percentages, and its four tables with [render_change_table()]. Asks
-#' for two different years, and
-#' shows the error of [indicator_change()] (no values in either year) in place
-#' of the tables.
-#' @param id Character. Module namespace id, must match the id used in
-#'   [mod_change_ui()].
-#' @return None. Called for its side effect of registering the module server.
+#' @title Run the Change (%) tab
+#' @description Runs [indicator_change()] for the picked country, years and checkboxes, and
+#'   shows how many indicators increased and decreased, how many of them percentages, and its
+#'   four tables with [render_change_table()].
+#' @param id module namespace id, the same as in [mod_change_ui()]
+#' @return none; called for its side effect of registering the module server
 #' @keywords internal
-#' @examples
-#' \dontrun{
-#' mod_change_server(id = "change")
+#' @examplesIf interactive()
+#' # the module on a page of its own
+#' ui <- shiny::fluidPage(golemeurostat:::mod_change_ui(id = "change"))
+#' server <- function(input, output, session) {
+#'   golemeurostat:::mod_change_server(id = "change")
 #' }
+#' shiny::shinyApp(ui = ui, server = server)
 mod_change_server <- function(id) {
-  moduleServer(id, function(input, output, session) {
+  result <- moduleServer(id, function(input, output, session) {
     res <- reactive({
       req(input$country, input$year1, input$year2)
       validate(need(input$year1 != input$year2, "Choose two different years."))
       tryCatch(
-        indicator_change(input$country, input$year1, input$year2, include_rates = isTRUE(input$rates), include_sign_change = isTRUE(input$sign)),
+        indicator_change(country = input$country, year1 = input$year1, year2 = input$year2, include_rates = isTRUE(input$rates), include_sign_change = isTRUE(input$sign)),
         error = function(e) validate(need(FALSE, conditionMessage(e)))
       )
     })
@@ -91,9 +88,10 @@ mod_change_server <- function(id) {
         " and ", nrow(r$percentages_decreased), " of them percentages."
       )
     })
-    output$increased <- DT::renderDataTable(render_change_table(res()$increased))
-    output$decreased <- DT::renderDataTable(render_change_table(res()$decreased))
-    output$percentages_increased <- DT::renderDataTable(render_change_table(res()$percentages_increased))
-    output$percentages_decreased <- DT::renderDataTable(render_change_table(res()$percentages_decreased))
+    output$increased <- DT::renderDataTable(render_change_table(tab = res()$increased))
+    output$decreased <- DT::renderDataTable(render_change_table(tab = res()$decreased))
+    output$percentages_increased <- DT::renderDataTable(render_change_table(tab = res()$percentages_increased))
+    output$percentages_decreased <- DT::renderDataTable(render_change_table(tab = res()$percentages_decreased))
   })
+  return(result)
 }

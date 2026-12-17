@@ -2,17 +2,17 @@
 % Please edit documentation in R/fct_data.R
 \name{countries}
 \alias{countries}
-\title{The countries of the app}
+\title{Get the countries of the app}
 \usage{
 countries()
 }
 \value{
-A data frame with \code{code}, \code{name} and \code{group}.
+data frame with \code{code}, \code{name} and \code{group}
 }
 \description{
-The countries of the European Union, of EFTA and the candidate
-countries, by their Eurostat codes (Greece is EL), with their English names
-and their group, and the EU-27 average.
+Lists the countries of the European Union, of EFTA and the candidate
+countries, by their Eurostat codes (Greece is EL), with their English names and their
+group, and the EU-27 average.
 }
 \examples{
 countries()

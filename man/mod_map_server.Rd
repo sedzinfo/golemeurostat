@@ -2,24 +2,28 @@
 % Please edit documentation in R/mod_map.R
 \name{mod_map_server}
 \alias{mod_map_server}
-\title{Map module - server}
+\title{Run the Map tab}
 \usage{
 mod_map_server(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
-\code{\link[=mod_map_ui]{mod_map_ui()}}.}
+\item{id}{module namespace id, the same as in \code{\link[=mod_map_ui]{mod_map_ui()}}}
 }
 \value{
-None. Called for its side effect of registering the module server.
+none; called for its side effect of registering the module server
 }
 \description{
-Downloads the picked indicator, or takes it from the disk cache,
-and draws the map.
+Downloads the picked indicator, or takes it from the disk cache, and draws
+the map.
 }
 \examples{
-\dontrun{
-mod_map_server(id = "map")
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# the module on a page of its own
+ui <- shiny::fluidPage(golemeurostat:::mod_map_ui(id = "map"))
+server <- function(input, output, session) {
+  golemeurostat:::mod_map_server(id = "map")
 }
+shiny::shinyApp(ui = ui, server = server)
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

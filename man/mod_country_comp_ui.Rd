@@ -2,24 +2,21 @@
 % Please edit documentation in R/mod_country_comp.R
 \name{mod_country_comp_ui}
 \alias{mod_country_comp_ui}
-\title{Country Comparison module - UI}
+\title{Build the Country Comparison tab}
 \usage{
 mod_country_comp_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id, a string}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-Countries and an indicator to pick, one under the other across
-the page, as in golemworldbank, and a line per country over the years, with
-the EU-27 average.
+Builds countries and an indicator to pick, one under the other across the
+page, and a line per country over the years, with the EU-27 average.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemeurostat:::mod_country_comp_ui(id = "country_comp"))
-}
 }
 \keyword{internal}
