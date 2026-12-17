@@ -1,8 +1,8 @@
-# Footer with the links of the cookie banner
+# Build the footer with the links of the cookie banner
 
-"Cookie settings" opens the banner again, so that visitors can change
-their choice at any time, as the privacy note promises; "Privacy" opens
-that note.
+Builds a footer whose "Cookie settings" link opens the banner again, so
+that visitors can change their choice at any time, as the privacy note
+promises.
 
 ## Usage
 
@@ -12,7 +12,12 @@ analytics_footer()
 
 ## Value
 
-A `div` for the bottom of the page.
+`div` for the bottom of the page
+
+## Details
+
+The "Privacy" link opens that note. The links are centered in small text
+by the layout shared with golemworldbank (`shared_layout()`).
 
 ## Examples
 

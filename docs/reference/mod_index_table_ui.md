@@ -1,7 +1,7 @@
-# Indicators module - UI
+# Build the Indicators tab
 
-The table of the indicators of the app, with their definitions and links
-to their datasets at Eurostat.
+Builds the table of the indicators of the app, with their definitions
+and links to their datasets at Eurostat.
 
 ## Usage
 
@@ -13,16 +13,17 @@ mod_index_table_ui(id)
 
 - id:
 
-  Character. Module namespace id.
+  module namespace id, a string
 
 ## Value
 
-A `tagList` of Shiny UI elements.
+`tagList` of Shiny UI elements
 
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 shiny::fluidPage(golemeurostat:::mod_index_table_ui(id = "index_table"))
-} # }
+#> <div class="container-fluid">
+#>   <div class="datatables html-widget html-widget-output shiny-report-size html-fill-item" id="index_table-table" style="width:100%;height:auto;"></div>
+#> </div>
 ```

@@ -1,14 +1,11 @@
-# Change (%) module - server
+# Run the Change (%) tab
 
 Runs
-[`indicator_change()`](https://sedzinfo.github.io/golemeurostat/reference/indicator_change.md)
+[`compute_indicator_change()`](https://sedzinfo.github.io/golemeurostat/reference/compute_indicator_change.md)
 for the picked country, years and checkboxes, and shows how many
 indicators increased and decreased, how many of them percentages, and
 its four tables with
 [`render_change_table()`](https://sedzinfo.github.io/golemeurostat/reference/render_change_table.md).
-Asks for two different years, and shows the error of
-[`indicator_change()`](https://sedzinfo.github.io/golemeurostat/reference/indicator_change.md)
-(no values in either year) in place of the tables.
 
 ## Usage
 
@@ -20,17 +17,22 @@ mod_change_server(id)
 
 - id:
 
-  Character. Module namespace id, must match the id used in
-  [`mod_change_ui()`](https://sedzinfo.github.io/golemeurostat/reference/mod_change_ui.md).
+  module namespace id, the same as in
+  [`mod_change_ui()`](https://sedzinfo.github.io/golemeurostat/reference/mod_change_ui.md)
 
 ## Value
 
-None. Called for its side effect of registering the module server.
+none; called for its side effect of registering the module server
 
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-mod_change_server(id = "change")
-} # }
+if (FALSE) { # interactive()
+# the module on a page of its own
+ui <- shiny::fluidPage(golemeurostat:::mod_change_ui(id = "change"))
+server <- function(input, output, session) {
+  golemeurostat:::mod_change_server(id = "change")
+}
+shiny::shinyApp(ui = ui, server = server)
+}
 ```

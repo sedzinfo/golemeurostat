@@ -1,8 +1,7 @@
-# Country Comparison module - UI
+# Build the Country Comparison tab
 
-Countries and an indicator to pick, one under the other across the page,
-as in golemworldbank, and a line per country over the years, with the
-EU-27 average.
+Builds countries and an indicator to pick, one under the other across
+the page, and a line per country over the years, with the EU-27 average.
 
 ## Usage
 
@@ -14,16 +13,70 @@ mod_country_comp_ui(id)
 
 - id:
 
-  Character. Module namespace id.
+  module namespace id, a string
 
 ## Value
 
-A `tagList` of Shiny UI elements.
+`tagList` of Shiny UI elements
 
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 shiny::fluidPage(golemeurostat:::mod_country_comp_ui(id = "country_comp"))
-} # }
+#> <div class="container-fluid">
+#>   <div class="form-group shiny-input-container" style="width:100%;">
+#>     <label class="control-label" id="country_comp-countries-label" for="country_comp-countries">Countries</label>
+#>     <div>
+#>       <select class="shiny-input-select form-control" id="country_comp-countries" multiple="multiple"><option value="AL">Albania</option>
+#> <option value="AT">Austria</option>
+#> <option value="BE">Belgium</option>
+#> <option value="BA">Bosnia and Herzegovina</option>
+#> <option value="BG" selected>Bulgaria</option>
+#> <option value="HR">Croatia</option>
+#> <option value="CY">Cyprus</option>
+#> <option value="CZ">Czechia</option>
+#> <option value="DK">Denmark</option>
+#> <option value="EE">Estonia</option>
+#> <option value="FI">Finland</option>
+#> <option value="FR">France</option>
+#> <option value="GE">Georgia</option>
+#> <option value="DE">Germany</option>
+#> <option value="EL" selected>Greece</option>
+#> <option value="HU">Hungary</option>
+#> <option value="IS">Iceland</option>
+#> <option value="IE">Ireland</option>
+#> <option value="IT">Italy</option>
+#> <option value="LV">Latvia</option>
+#> <option value="LI">Liechtenstein</option>
+#> <option value="LT">Lithuania</option>
+#> <option value="LU">Luxembourg</option>
+#> <option value="MT">Malta</option>
+#> <option value="MD">Moldova</option>
+#> <option value="ME">Montenegro</option>
+#> <option value="NL">Netherlands</option>
+#> <option value="MK">North Macedonia</option>
+#> <option value="NO">Norway</option>
+#> <option value="PL">Poland</option>
+#> <option value="PT">Portugal</option>
+#> <option value="RO">Romania</option>
+#> <option value="RS">Serbia</option>
+#> <option value="SK">Slovakia</option>
+#> <option value="SI">Slovenia</option>
+#> <option value="ES">Spain</option>
+#> <option value="SE">Sweden</option>
+#> <option value="CH">Switzerland</option>
+#> <option value="TR">Türkiye</option>
+#> <option value="UA">Ukraine</option></select>
+#>       <script type="application/json" data-for="country_comp-countries">{"plugins":["selectize-plugin-a11y"]}</script>
+#>     </div>
+#>   </div>
+#>   <div class="form-group shiny-input-container" style="width:100%;">
+#>     <label class="control-label" id="country_comp-indicator-label" for="country_comp-indicator">Indicator</label>
+#>     <div>
+#>       <select class="shiny-input-select form-control" id="country_comp-indicator"></select>
+#>       <script type="application/json" data-for="country_comp-indicator">{"searchField":["label","dataset"],"maxOptions":1594,"placeholder":"Type to search","plugins":["selectize-plugin-a11y"]}</script>
+#>     </div>
+#>   </div>
+#>   <div class="plotly html-widget html-widget-output shiny-report-size shiny-report-theme html-fill-item" id="country_comp-plot" style="width:100%;height:100%;"></div>
+#> </div>
 ```

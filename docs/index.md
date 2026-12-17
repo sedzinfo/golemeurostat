@@ -1,4 +1,4 @@
-# Eurostat Indicators Explorer
+# golemeurostat: an explorer of Eurostat indicators
 
 **[Open the live app](https://sedzinfo.shinyapps.io/golemeurostat/)** ·
 [Help pages](https://sedzinfo.github.io/golemeurostat/reference/)
@@ -15,7 +15,7 @@ its stylesheets and scripts, which both apps load from
 [sedzinfo.github.io](https://github.com/sedzinfo/sedzinfo.github.io/tree/main/shiny):
 the layout of the page, on a desktop and on a phone, and the dark mode.
 
-## Tabs
+## Features
 
 The same tabs as golemworldbank, plus a second map for the regions of
 Europe:
@@ -79,7 +79,13 @@ installs the packages golemeurostat needs.
 
 #### From R-universe (recommended)
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(`` `` ``"golemeurostat"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)`` ``)`
+``` r
+
+install.packages(
+  "golemeurostat",
+  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
+)
+```
 
 [R-universe](https://sedzinfo.r-universe.dev/golemeurostat) builds
 golemeurostat from this repository after every change, ready to install
@@ -87,7 +93,11 @@ on Windows, macOS and Linux, and CRAN provides the packages it needs.
 
 #### From GitHub
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"sedzinfo/golemeurostat"``)`
+``` r
+
+install.packages("pak")   # once
+pak::pak("sedzinfo/golemeurostat")
+```
 
 #### From the release tarball
 
@@ -96,7 +106,11 @@ release](https://github.com/sedzinfo/golemeurostat/releases/tag/latest)
 has the source tarball and the PDF manual, rebuilt from `main` on every
 change:
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"url::https://github.com/sedzinfo/golemeurostat/releases/download/latest/golemeurostat_0.0.0.9000.tar.gz"``)`
+``` r
+
+install.packages("pak")   # once
+pak::pak("url::https://github.com/sedzinfo/golemeurostat/releases/download/latest/golemeurostat_0.0.0.9000.tar.gz")
+```
 
 #### From a clone of the repository
 
@@ -107,11 +121,19 @@ plain clone with [Git](https://git-scm.com/downloads) has everything:
 git clone https://github.com/sedzinfo/golemeurostat.git
 ```
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`local_install`](https://pak.r-lib.org/reference/local_install.html)`(``"path/to/golemeurostat"``)`
+``` r
+
+install.packages("pak")   # once
+pak::local_install("path/to/golemeurostat")
+```
 
 ## Usage
 
-[`library`](https://rdrr.io/r/base/library.html)`(`[`golemeurostat`](https://sedzinfo.github.io/golemeurostat/)`)`` `[`run_app`](https://sedzinfo.github.io/golemeurostat/reference/run_app.md)`(``)`
+``` r
+
+library(golemeurostat)
+run_app()
+```
 
 From the package folder,
 [`pkgload::load_all()`](https://pkgload.r-lib.org/reference/load_all.html)
@@ -127,7 +149,13 @@ links, as in golemworldbank. Without it, the app sends nothing.
 
 The data and the charts can also be used from R:
 
-[`indicators`](https://sedzinfo.github.io/golemeurostat/reference/indicators.md)`(``)`` ``# the catalog of indicators`` ``unemployment`` ``<-`` `[`get_indicator`](https://sedzinfo.github.io/golemeurostat/reference/get_indicator.md)`(``id ``=`` ``"unemployment"``)`` `[`plot_country_comp`](https://sedzinfo.github.io/golemeurostat/reference/plot_country_comp.md)`(``data ``=`` ``unemployment``, countries ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"EL"``, ``"BG"``, ``"PT"``)``, indicator ``=`` ``"unemployment"``)`` `[`plot_regions`](https://sedzinfo.github.io/golemeurostat/reference/plot_regions.md)`(``data ``=`` `[`get_regional`](https://sedzinfo.github.io/golemeurostat/reference/get_regional.md)`(``id ``=`` ``"r_gdp_pps"``)``, indicator ``=`` ``"r_gdp_pps"``)`
+``` r
+
+get_indicator_catalog()  # the catalog of indicators
+unemployment <- get_indicator(id = "unemployment")
+plot_country_comp(data = unemployment, countries = c("EL", "BG", "PT"), indicator = "unemployment")
+plot_regions(data = get_regional(id = "r_gdp_pps"), indicator = "r_gdp_pps")
+```
 
 Eurostat codes the countries with two letters, as ISO does, except
 Greece, which is `EL`.
@@ -188,7 +216,7 @@ Indicators tab: the indicators with their unit, dataset and definition
 
 The indicators come from two files of `inst/extdata`, with the same
 columns: `indicators.csv`, written by hand, and
-`indicators_generated.csv`, written by a script from the catalogue of
+`indicators_generated.csv`, written by a script from the catalog of
 Eurostat.
 
 ### By hand
@@ -223,7 +251,10 @@ Eurostat, its own selection of headline indicators with few breakdowns
 (codes such as `tps00001`, `tec00115` or `sdg_08_10`). To rebuild it, as
 Eurostat adds, renames and retires tables, run from the package folder:
 
-[`source`](https://rdrr.io/r/base/source.html)`(``"data-raw/build_indicators.R"``)`
+``` r
+
+source("data-raw/build_indicators.R")
+```
 
 The script reads Eurostat’s table of contents and the dimensions of
 every dataset, downloads each main table with yearly data once (about
@@ -276,17 +307,17 @@ outlines of the countries. The Change (%) tab, which compares all the
 indicators of a country at once, uses instead the values written into
 the package by `data-raw/build_values.R`, and says their date. The same
 saved values work without internet:
-[`saved_indicator()`](https://sedzinfo.github.io/golemeurostat/reference/saved_indicator.md),
-[`saved_regional()`](https://sedzinfo.github.io/golemeurostat/reference/saved_regional.md)
+[`get_saved_indicator()`](https://sedzinfo.github.io/golemeurostat/reference/get_saved_indicator.md),
+[`get_saved_regional()`](https://sedzinfo.github.io/golemeurostat/reference/get_saved_regional.md)
 and
-[`saved_pyramid()`](https://sedzinfo.github.io/golemeurostat/reference/saved_pyramid.md)
+[`get_saved_pyramid()`](https://sedzinfo.github.io/golemeurostat/reference/get_saved_pyramid.md)
 give them in the shape of
 [`get_indicator()`](https://sedzinfo.github.io/golemeurostat/reference/get_indicator.md),
 [`get_regional()`](https://sedzinfo.github.io/golemeurostat/reference/get_regional.md)
 and
 [`get_pyramid()`](https://sedzinfo.github.io/golemeurostat/reference/get_pyramid.md),
 and the examples of the charts use them, such as
-`plot_bar(data = saved_indicator(id = "unemployment"), indicator = "unemployment", country = "EL", top_n = 10)`.
+`plot_bar(data = get_saved_indicator(id = "unemployment"), indicator = "unemployment", country = "EL", top_n = 10)`.
 
 Source of the data: Eurostat. Administrative boundaries: ©
 EuroGeographics.
@@ -298,6 +329,16 @@ Run the tests with
 which use saved Eurostat answers and need no internet, and the full
 package check with
 [`devtools::check()`](https://devtools.r-lib.org/reference/check.html).
+
+## Acknowledgments
+
+Thanks to Eurostat for making its data open and free to reuse, to
+[GISCO](https://ec.europa.eu/eurostat/web/gisco) for the outlines of the
+maps (© EuroGeographics for the administrative boundaries), to rOpenGov
+for the [eurostat](https://ropengov.github.io/eurostat/) package that
+downloads the data, and to the authors of Shiny, golem, plotly and DT.
+The design of the app follows
+[golemworldbank](https://github.com/sedzinfo/golemworldbank).
 
 ------------------------------------------------------------------------
 

@@ -1,23 +1,23 @@
-# The countries of the app
+# Get the countries of the app
 
-The countries of the European Union, of EFTA and the candidate
+Lists the countries of the European Union, of EFTA and the candidate
 countries, by their Eurostat codes (Greece is EL), with their English
 names and their group, and the EU-27 average.
 
 ## Usage
 
 ``` r
-countries()
+get_countries()
 ```
 
 ## Value
 
-A data frame with `code`, `name` and `group`.
+data frame with `code`, `name` and `group`
 
 ## Examples
 
 ``` r
-countries()
+get_countries()
 #>         code                   name     group
 #> 1         BE                Belgium        EU
 #> 2         BG               Bulgaria        EU

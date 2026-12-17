@@ -1,37 +1,19 @@
-# Indicators that rose or fell between two years for one country
+# Compute the indicators that rose or fell between two years
 
-As in golemworldbank: compares every indicator a country has a value for
-in both years, and splits them into two tables, those that increased
-from `year1` to `year2` and those that decreased, each sorted by percent
-change, the largest first. The percent change is
-`(value2 - value1) / |value1| * 100`; it is undefined when the `year1`
-value is 0, so those indicators are in neither table (they are in
-`zero_base`), nor are those that did not change.
-
-The indicators that are percentages, whose unit is one (such as "% of
-GDP", "Percentage of total population" or "Percentage point"), or whose
-name says so when they have no unit (such as "Outward FDI stocks in % of
-GDP"), are in two tables of their own, by their change in percentage
-points, the largest first, without a percent change: relative to the old
-percentage, it misleads (a share going from 0.2% to 1% reads as +400%).
-A change in points needs no starting value other than 0, nor the same
-sign in both years, so these tables keep those indicators.
-
-Rates of change, whose name or unit says "change" or "growth" (such as
-"Real GDP growth" or "Percentage change on previous period"), are left
-out unless `include_rates = TRUE`: a percent change of a rate of change
-means little (a rate going from 0.1 to 1.7 reads as +1,600%).
+Compares every indicator a country has a value for in both years, and
+splits them into tables of those that increased from `year1` to `year2`
+and those that decreased.
 
 ## Usage
 
 ``` r
-indicator_change(
+compute_indicator_change(
   country,
   year1,
   year2,
   include_rates = FALSE,
   include_sign_change = FALSE,
-  values = all_values()
+  values = get_all_values()
 )
 ```
 
@@ -39,40 +21,64 @@ indicator_change(
 
 - country:
 
-  Eurostat code of the country, such as "EL", or "EU27_2020".
+  Eurostat code of the country, such as "EL", or "EU27_2020"
 
 - year1, year2:
 
-  The two years to compare.
+  the two years to compare
 
 - include_rates:
 
-  Keep the rates of change.
+  `TRUE` to keep the rates of change
 
 - include_sign_change:
 
-  Keep the indicators, other than the percentages, whose value changed
-  sign between the two years, whose percent change means little; either
-  way they are listed in `sign_change`.
+  `TRUE` to keep the indicators, other than the percentages, whose value
+  changed sign between the two years, whose percent change means little;
+  either way they are listed in `sign_change`
 
 - values:
 
-  Data frame of
-  [`all_values()`](https://sedzinfo.github.io/golemeurostat/reference/all_values.md).
+  data frame of
+  [`get_all_values()`](https://sedzinfo.github.io/golemeurostat/reference/get_all_values.md)
 
 ## Value
 
-A list with `increased` and `decreased` (data frames with the columns
+list with `increased` and `decreased` (data frames with the columns
 `Indicator`, `Unit`, one named after each year with its value, `Change`
 and `Change %`), `percentages_increased` and `percentages_decreased`
 (the same without `Change %`), `zero_base` and `sign_change` (names of
-indicators). Stops with an error when the country has no values in
-either year.
+indicators); stops with an error when the country has no values in
+either year
+
+## Details
+
+As in golemworldbank, the indicators are in two tables, each sorted by
+percent change, the largest first. The percent change is \$\$\frac{v_2 -
+v_1}{\|v_1\|} \times 100\$\$ where \\v_1\\ and \\v_2\\ are the values of
+`year1` and `year2`. It is undefined when \\v_1 = 0\\, so those
+indicators are in neither table (they are in `zero_base`), nor are those
+that did not change.
+
+The indicators that are percentages, whose unit is one (such as "% of
+GDP", "Percentage of total population" or "Percentage point"), or whose
+name says so when they have no unit (such as "Outward FDI stocks in % of
+GDP"), are in two tables of their own, by their change in percentage
+points \\v_2 - v_1\\, the largest first, without a percent change:
+relative to the old percentage, it misleads (a share going from 0.2% to
+1% reads as +400%). A change in points needs no starting value other
+than 0, nor the same sign in both years, so these tables keep those
+indicators.
+
+Rates of change, whose name or unit says "change" or "growth" (such as
+"Real GDP growth" or "Percentage change on previous period"), are left
+out unless `include_rates = TRUE`: a percent change of a rate of change
+means little (a rate going from 0.1 to 1.7 reads as +1,600%).
 
 ## Examples
 
 ``` r
-res <- indicator_change(country = "EL", year1 = 2015, year2 = 2024)
+res <- compute_indicator_change(country = "EL", year1 = 2015, year2 = 2024)
 head(res$increased)
 #>                                                                                                                          Indicator                               Unit    2015    2024  Change Change %
 #> 1                                                                                      First permits by reason: Employment reasons                             Person  1111.0 22290.0 21179.0  1906.30

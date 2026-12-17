@@ -1,19 +1,22 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://sedzinfo.github.io/golemeurostat/404.html</loc></url>
+<url><loc>https://sedzinfo.github.io/golemeurostat/LICENSE-text.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemeurostat/authors.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemeurostat/index.html</loc></url>
-<url><loc>https://sedzinfo.github.io/golemeurostat/LICENSE-text.html</loc></url>
-<url><loc>https://sedzinfo.github.io/golemeurostat/reference/all_values.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemeurostat/reference/analytics_footer.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemeurostat/reference/analytics_resources.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemeurostat/reference/check_indicators.html</loc></url>
-<url><loc>https://sedzinfo.github.io/golemeurostat/reference/countries.html</loc></url>
+<url><loc>https://sedzinfo.github.io/golemeurostat/reference/compute_indicator_change.html</loc></url>
+<url><loc>https://sedzinfo.github.io/golemeurostat/reference/get_all_values.html</loc></url>
+<url><loc>https://sedzinfo.github.io/golemeurostat/reference/get_countries.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemeurostat/reference/get_indicator.html</loc></url>
+<url><loc>https://sedzinfo.github.io/golemeurostat/reference/get_indicator_catalog.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemeurostat/reference/get_pyramid.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemeurostat/reference/get_regional.html</loc></url>
+<url><loc>https://sedzinfo.github.io/golemeurostat/reference/get_saved_indicator.html</loc></url>
+<url><loc>https://sedzinfo.github.io/golemeurostat/reference/get_saved_pyramid.html</loc></url>
+<url><loc>https://sedzinfo.github.io/golemeurostat/reference/get_saved_regional.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemeurostat/reference/index.html</loc></url>
-<url><loc>https://sedzinfo.github.io/golemeurostat/reference/indicators.html</loc></url>
-<url><loc>https://sedzinfo.github.io/golemeurostat/reference/indicator_change.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemeurostat/reference/mod_about_ui.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemeurostat/reference/mod_bar_server.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemeurostat/reference/mod_bar_ui.html</loc></url>
@@ -43,8 +46,5 @@
 <url><loc>https://sedzinfo.github.io/golemeurostat/reference/render_change_table.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemeurostat/reference/render_index_table.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemeurostat/reference/run_app.html</loc></url>
-<url><loc>https://sedzinfo.github.io/golemeurostat/reference/saved_indicator.html</loc></url>
-<url><loc>https://sedzinfo.github.io/golemeurostat/reference/saved_pyramid.html</loc></url>
-<url><loc>https://sedzinfo.github.io/golemeurostat/reference/saved_regional.html</loc></url>
 </urlset>
 

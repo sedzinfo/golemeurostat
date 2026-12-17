@@ -1,11 +1,9 @@
-# Table of the indicators
+# Render the table of the indicators
 
-Every indicator of
-[`indicators()`](https://sedzinfo.github.io/golemeurostat/reference/indicators.md),
+Renders every indicator of
+[`get_indicator_catalog()`](https://sedzinfo.github.io/golemeurostat/reference/get_indicator_catalog.md),
 with its unit, whether it is for countries or regions, a link to its
-dataset in the database of Eurostat and its definition. As in
-golemworldbank, the table is one long page, which can be searched and
-sorted.
+dataset in the database of Eurostat and its definition, as a DataTable.
 
 ## Usage
 
@@ -15,7 +13,12 @@ render_index_table()
 
 ## Value
 
-A DT table.
+DT table
+
+## Details
+
+As in golemworldbank, the table is one long page, which can be searched
+and sorted.
 
 ## Examples
 

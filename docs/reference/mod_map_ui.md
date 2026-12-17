@@ -1,7 +1,7 @@
-# Map module - UI
+# Build the Map tab
 
-An indicator to pick, across the page, and a map of the countries
-colored by it, animated by year, as in golemworldbank.
+Builds an indicator to pick, across the page, and a map of the countries
+colored by it, animated by year.
 
 ## Usage
 
@@ -13,16 +13,24 @@ mod_map_ui(id)
 
 - id:
 
-  Character. Module namespace id.
+  module namespace id, a string
 
 ## Value
 
-A `tagList` of Shiny UI elements.
+`tagList` of Shiny UI elements
 
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 shiny::fluidPage(golemeurostat:::mod_map_ui(id = "map"))
-} # }
+#> <div class="container-fluid">
+#>   <div class="form-group shiny-input-container" style="width:100%;">
+#>     <label class="control-label" id="map-indicator-label" for="map-indicator">Indicator</label>
+#>     <div>
+#>       <select class="shiny-input-select form-control" id="map-indicator"></select>
+#>       <script type="application/json" data-for="map-indicator">{"searchField":["label","dataset"],"maxOptions":1594,"placeholder":"Type to search","plugins":["selectize-plugin-a11y"]}</script>
+#>     </div>
+#>   </div>
+#>   <div class="plotly html-widget html-widget-output shiny-report-size shiny-report-theme html-fill-item" id="map-plot" style="width:100%;height:100%;"></div>
+#> </div>
 ```

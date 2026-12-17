@@ -1,10 +1,22 @@
-# The indicators of the app
+# Get the indicators of the app
 
-The catalog, one row per indicator: its `id`, whether it is for
+Reads the catalog, one row per indicator: its `id`, whether it is for
 countries or regions (`level`), its `topic`, `name` and `unit`, the
 Eurostat `dataset` it comes from, the values that fix the other
 dimensions of that dataset (`filters`, such as `sex=T;age=Y15-74`) and a
 short `definition`.
+
+## Usage
+
+``` r
+get_indicator_catalog()
+```
+
+## Value
+
+data frame with one row per indicator
+
+## Details
 
 The rows come from two files of `inst/extdata`: `indicators.csv`,
 written by hand, whose rows come first, and `indicators_generated.csv`,
@@ -14,20 +26,11 @@ generated row with the same `id`, or the same `level`, `dataset` and
 `filters`, as a hand-written one is left out. A row added to
 `indicators.csv` adds an indicator to the app.
 
-## Usage
-
-``` r
-indicators()
-```
-
-## Value
-
-A data frame with one row per indicator.
-
 ## Examples
 
 ``` r
-indicators()[, c("id", "level", "name", "unit")]
+catalog <- get_indicator_catalog()
+catalog[, c("id", "level", "name", "unit")]
 #>                                   id   level
 #> 1                            gdp_pps country
 #> 2                            gdp_eur country

@@ -15,28 +15,28 @@ values of an indicator of the countries or the regions, or the
 population of a country by age and sex, as saved in the package, without
 internet, which the examples of the charts use
 
-- [`all_values()`](https://sedzinfo.github.io/golemeurostat/reference/all_values.md)
-  : The values of all the indicators
+- [`get_all_values()`](https://sedzinfo.github.io/golemeurostat/reference/get_all_values.md)
+  : Get the values of all the indicators
 - [`check_indicators()`](https://sedzinfo.github.io/golemeurostat/reference/check_indicators.md)
   : Check the catalog against Eurostat
-- [`countries()`](https://sedzinfo.github.io/golemeurostat/reference/countries.md)
-  : The countries of the app
+- [`get_countries()`](https://sedzinfo.github.io/golemeurostat/reference/get_countries.md)
+  : Get the countries of the app
 - [`get_indicator()`](https://sedzinfo.github.io/golemeurostat/reference/get_indicator.md)
   : Get an indicator for the countries
 - [`get_pyramid()`](https://sedzinfo.github.io/golemeurostat/reference/get_pyramid.md)
   : Get the population of a country by age group and sex
 - [`get_regional()`](https://sedzinfo.github.io/golemeurostat/reference/get_regional.md)
   : Get an indicator for the regions
-- [`indicator_change()`](https://sedzinfo.github.io/golemeurostat/reference/indicator_change.md)
-  : Indicators that rose or fell between two years for one country
-- [`indicators()`](https://sedzinfo.github.io/golemeurostat/reference/indicators.md)
-  : The indicators of the app
-- [`saved_indicator()`](https://sedzinfo.github.io/golemeurostat/reference/saved_indicator.md)
+- [`compute_indicator_change()`](https://sedzinfo.github.io/golemeurostat/reference/compute_indicator_change.md)
+  : Compute the indicators that rose or fell between two years
+- [`get_indicator_catalog()`](https://sedzinfo.github.io/golemeurostat/reference/get_indicator_catalog.md)
+  : Get the indicators of the app
+- [`get_saved_indicator()`](https://sedzinfo.github.io/golemeurostat/reference/get_saved_indicator.md)
   : Get an indicator for the countries, as saved in the package
-- [`saved_pyramid()`](https://sedzinfo.github.io/golemeurostat/reference/saved_pyramid.md)
+- [`get_saved_pyramid()`](https://sedzinfo.github.io/golemeurostat/reference/get_saved_pyramid.md)
   : Get the population of a country by age group and sex, as saved in
   the package
-- [`saved_regional()`](https://sedzinfo.github.io/golemeurostat/reference/saved_regional.md)
+- [`get_saved_regional()`](https://sedzinfo.github.io/golemeurostat/reference/get_saved_regional.md)
   : Get an indicator for the regions, as saved in the package
 
 ## Plot
@@ -46,78 +46,73 @@ population pyramid, ranked bars, maps of the countries and of the
 regions, scatter plot
 
 - [`plot_bar()`](https://sedzinfo.github.io/golemeurostat/reference/plot_bar.md)
-  : Ranked bars of an indicator, animated by year
+  : Plot ranked bars of an indicator
 - [`plot_country_comp()`](https://sedzinfo.github.io/golemeurostat/reference/plot_country_comp.md)
-  : Line chart of an indicator for several countries
+  : Plot an indicator for several countries
 - [`plot_indicator_comp()`](https://sedzinfo.github.io/golemeurostat/reference/plot_indicator_comp.md)
-  : Line chart of several indicators for one country
+  : Plot several indicators for one country
 - [`plot_map()`](https://sedzinfo.github.io/golemeurostat/reference/plot_map.md)
-  : Map of the countries, animated by year
+  : Plot a map of the countries
 - [`plot_pyramid()`](https://sedzinfo.github.io/golemeurostat/reference/plot_pyramid.md)
-  : Population pyramid, animated by year
+  : Plot a population pyramid
 - [`plot_regions()`](https://sedzinfo.github.io/golemeurostat/reference/plot_regions.md)
-  : Map of the regions, animated by year
+  : Plot a map of the regions
 - [`plot_scatter()`](https://sedzinfo.github.io/golemeurostat/reference/plot_scatter.md)
-  : Scatter plot of two indicators, animated by year
+  : Plot two indicators against each other
 
 ## Render
 
 The tables of the Change (%) and Indicators tabs
 
 - [`render_change_table()`](https://sedzinfo.github.io/golemeurostat/reference/render_change_table.md)
-  :
-
-  One table of
-  [`indicator_change()`](https://sedzinfo.github.io/golemeurostat/reference/indicator_change.md)
-  as a DataTable
-
+  : Render a table of the indicators that changed
 - [`render_index_table()`](https://sedzinfo.github.io/golemeurostat/reference/render_index_table.md)
-  : Table of the indicators
+  : Render the table of the indicators
 
 ## UI
 
 Internal functions not meant to run independently
 
 - [`mod_about_ui()`](https://sedzinfo.github.io/golemeurostat/reference/mod_about_ui.md)
-  : About module - UI
+  : Build the About tab
 - [`mod_bar_ui()`](https://sedzinfo.github.io/golemeurostat/reference/mod_bar_ui.md)
-  : Barplot module - UI
+  : Build the Barplot tab
 - [`mod_change_ui()`](https://sedzinfo.github.io/golemeurostat/reference/mod_change_ui.md)
-  : Change (%) module - UI
+  : Build the Change (%) tab
 - [`mod_country_comp_ui()`](https://sedzinfo.github.io/golemeurostat/reference/mod_country_comp_ui.md)
-  : Country Comparison module - UI
+  : Build the Country Comparison tab
 - [`mod_index_table_ui()`](https://sedzinfo.github.io/golemeurostat/reference/mod_index_table_ui.md)
-  : Indicators module - UI
+  : Build the Indicators tab
 - [`mod_indicator_comp_ui()`](https://sedzinfo.github.io/golemeurostat/reference/mod_indicator_comp_ui.md)
-  : Indicator Comparison module - UI
+  : Build the Indicator Comparison tab
 - [`mod_map_ui()`](https://sedzinfo.github.io/golemeurostat/reference/mod_map_ui.md)
-  : Map module - UI
+  : Build the Map tab
 - [`mod_pyramid_ui()`](https://sedzinfo.github.io/golemeurostat/reference/mod_pyramid_ui.md)
-  : Pyramid module - UI
+  : Build the Pyramid tab
 - [`mod_regions_ui()`](https://sedzinfo.github.io/golemeurostat/reference/mod_regions_ui.md)
-  : Regions module - UI
+  : Build the Regions tab
 - [`mod_scatter_ui()`](https://sedzinfo.github.io/golemeurostat/reference/mod_scatter_ui.md)
-  : Scatterplot module - UI
+  : Build the Scatterplot tab
 
 ## Server
 
 Internal functions not meant to run independently
 
 - [`mod_bar_server()`](https://sedzinfo.github.io/golemeurostat/reference/mod_bar_server.md)
-  : Barplot module - server
+  : Run the Barplot tab
 - [`mod_change_server()`](https://sedzinfo.github.io/golemeurostat/reference/mod_change_server.md)
-  : Change (%) module - server
+  : Run the Change (%) tab
 - [`mod_country_comp_server()`](https://sedzinfo.github.io/golemeurostat/reference/mod_country_comp_server.md)
-  : Country Comparison module - server
+  : Run the Country Comparison tab
 - [`mod_index_table_server()`](https://sedzinfo.github.io/golemeurostat/reference/mod_index_table_server.md)
-  : Indicators module - server
+  : Run the Indicators tab
 - [`mod_indicator_comp_server()`](https://sedzinfo.github.io/golemeurostat/reference/mod_indicator_comp_server.md)
-  : Indicator Comparison module - server
+  : Run the Indicator Comparison tab
 - [`mod_map_server()`](https://sedzinfo.github.io/golemeurostat/reference/mod_map_server.md)
-  : Map module - server
+  : Run the Map tab
 - [`mod_pyramid_server()`](https://sedzinfo.github.io/golemeurostat/reference/mod_pyramid_server.md)
-  : Pyramid module - server
+  : Run the Pyramid tab
 - [`mod_regions_server()`](https://sedzinfo.github.io/golemeurostat/reference/mod_regions_server.md)
-  : Regions module - server
+  : Run the Regions tab
 - [`mod_scatter_server()`](https://sedzinfo.github.io/golemeurostat/reference/mod_scatter_server.md)
-  : Scatterplot module - server
+  : Run the Scatterplot tab

@@ -14,18 +14,25 @@ get_pyramid(country)
 
 - country:
 
-  Eurostat code of the country, such as "EL", or "EU27_2020".
+  Eurostat code of the country, such as "EL", or "EU27_2020"
 
 ## Value
 
-A data frame with `sex`, `age`, `year` and `value`, the share of the age
+data frame with `sex`, `age`, `year` and `value`, the share of the age
 group in the population of its sex, in percent, or `NULL` with a message
-when Eurostat cannot be reached.
+when Eurostat cannot be reached
 
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-get_pyramid(country = "EL")
-} # }
+# the cache of the example only; NULL with a message when Eurostat cannot be reached
+options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
+try(head(get_pyramid(country = "EL")))
+#>    sex age year    value
+#> 1 Male 0-4 1961 9.983125
+#> 2 Male 0-4 1962 8.835716
+#> 3 Male 0-4 1963 9.836422
+#> 4 Male 0-4 1964 8.738611
+#> 5 Male 0-4 1965 9.755472
+#> 6 Male 0-4 1966 8.546117
 ```
