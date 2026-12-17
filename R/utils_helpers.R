@@ -28,16 +28,16 @@ format_value <- function(n) {
 ##########################################################################################
 # ANIMATION BUTTONS
 ##########################################################################################
-#' @title Build the Pause and Stop buttons of the animated charts
-#' @description Builds the buttons that stop an animation at the year shown or take it back
+#' @title Generate the Pause and Stop buttons of the animated charts
+#' @description Generates the buttons that stop an animation at the year shown or take it back
 #'   to the first.
 #' @details Plotly adds the Play button and the slider of the years itself.
 #' @param first_frame name of the first frame, the first year
 #' @return list for `updatemenus` of a plotly layout
 #' @noRd
 #' @examples
-#' animation_buttons(first_frame = "2000")
-animation_buttons <- function(first_frame) {
+#' generate_animation_buttons(first_frame = "2000")
+generate_animation_buttons <- function(first_frame) {
   # duration 0 makes plotly drop the queued frames instead of finishing them
   halt <- list(mode = "immediate", frame = list(duration = 0, redraw = TRUE), transition = list(duration = 0))
   result <- list(
@@ -58,8 +58,8 @@ animation_buttons <- function(first_frame) {
 ##########################################################################################
 # INDICATOR CHOICES
 ##########################################################################################
-#' @title List the indicators to choose from
-#' @description Lists the indicators of a level grouped by topic, in the order of the
+#' @title Generate the indicators to choose from
+#' @description Generates the indicators of a level grouped by topic, in the order of the
 #'   catalog: the topics of the hand-written indicators first, then those of Eurostat's main
 #'   tables.
 #' @param level "country" or "region"
@@ -67,10 +67,10 @@ animation_buttons <- function(first_frame) {
 #'   as a select box filled by the server takes it
 #' @noRd
 #' @examples
-#' head(indicator_choices(level = "country"))
-#' head(indicator_choices(level = "region"))
-indicator_choices <- function(level = "country") {
-  table <- indicators()
+#' head(generate_indicator_choices(level = "country"))
+#' head(generate_indicator_choices(level = "region"))
+generate_indicator_choices <- function(level = "country") {
+  table <- get_indicator_catalog()
   table <- table[table$level == level, ]
   # selectize shows the groups in the order of their first option
   table <- table[order(match(table$topic, unique(table$topic))), ]
@@ -80,15 +80,15 @@ indicator_choices <- function(level = "country") {
 ##########################################################################################
 # INDICATOR OPTIONS
 ##########################################################################################
-#' @title List the options of a select box of indicators
-#' @description Lists the options that search the names and the dataset codes, such as
+#' @title Generate the options of a select box of indicators
+#' @description Generates the options that search the names and the dataset codes, such as
 #'   "une_rt_a", and show every indicator when nothing is typed.
 #' @return list of options for `shiny::selectizeInput()`
 #' @noRd
 #' @examples
-#' indicator_options()
-indicator_options <- function() {
-  result <- list(searchField = c("label", "dataset"), maxOptions = nrow(indicators()), placeholder = "Type to search")
+#' generate_indicator_options()
+generate_indicator_options <- function() {
+  result <- list(searchField = c("label", "dataset"), maxOptions = nrow(get_indicator_catalog()), placeholder = "Type to search")
   return(result)
 }
 ##########################################################################################
@@ -112,24 +112,24 @@ indicator_options <- function() {
 #'   shiny::shinyApp(ui = ui, server = server)
 #' }
 fill_indicators <- function(session, input_id, selected, level = "country") {
-  result <- updateSelectizeInput(session = session, inputId = input_id, choices = indicator_choices(level = level), selected = selected, server = TRUE)
+  result <- updateSelectizeInput(session = session, inputId = input_id, choices = generate_indicator_choices(level = level), selected = selected, server = TRUE)
   return(result)
 }
 ##########################################################################################
 # COUNTRY CHOICES
 ##########################################################################################
-#' @title List the countries to choose from
-#' @description Lists the countries in alphabetical order, and the EU-27 first when `average`
+#' @title Generate the countries to choose from
+#' @description Generates the countries in alphabetical order, and the EU-27 first when `average`
 #'   is `TRUE`.
 #' @param average `TRUE` to offer the EU-27 too, for the tabs of one country
 #' @return named vector of Eurostat codes
 #' @importFrom stats setNames
 #' @noRd
 #' @examples
-#' head(country_choices())
-#' head(country_choices(average = TRUE), n = 3)
-country_choices <- function(average = FALSE) {
-  known <- countries()
+#' head(generate_country_choices())
+#' head(generate_country_choices(average = TRUE), n = 3)
+generate_country_choices <- function(average = FALSE) {
+  known <- get_countries()
   known <- known[known$group != "EU-27", ]
   known <- known[order(known$name), ]
   choices <- stats::setNames(known$code, known$name)
@@ -156,7 +156,7 @@ country_choices <- function(average = FALSE) {
 #'   when Eurostat cannot be reached, which leaves the select box as it is
 #' @param selected countries the select box opens with, as in its UI
 #' @param multiple `TRUE` if the select box takes several countries
-#' @param average `TRUE` if it offers the EU-27 too, as `country_choices()`
+#' @param average `TRUE` if it offers the EU-27 too, as `generate_country_choices()`
 #' @param output_id id of the chart of the tab
 #' @return reactive of the countries to draw: those picked that have values
 #' @noRd
@@ -179,7 +179,7 @@ country_choices <- function(average = FALSE) {
 #' }
 offer_countries <- function(session, input_id, geo, selected, multiple = FALSE, average = FALSE, output_id = "plot") {
   input <- session$input
-  choices <- country_choices(average = average)
+  choices <- generate_country_choices(average = average)
   hidden <- paste0("output_", session$ns(output_id), "_hidden")
   # the countries picked, those set aside too, and those in the select box
   wanted <- selected

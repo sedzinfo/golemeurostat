@@ -2,15 +2,15 @@
 # THE VALUES SAVED IN THE PACKAGE
 ##########################################################################################
 # Writes inst/extdata/values.rds: every value of every indicator of the countries in
-# indicators(), hand-written and generated, for the countries of the app and the EU-27, as
+# get_indicator_catalog(), hand-written and generated, for the countries of the app and the EU-27, as
 # the app tidies them (tidy_countries(), which also leaves out the errors of units). The
 # Change (%) tab compares all the indicators of a country between two years, which needs
 # them all at once; the other tabs download the indicator they show from Eurostat.
 #
-# Then, for the examples of the charts and to work offline, as saved_indicator() does with
+# Then, for the examples of the charts and to work offline, as get_saved_indicator() does with
 # values.rds: inst/extdata/regions.rds, every value of every indicator of the regions, with
-# the names of the regions (saved_regional()), and inst/extdata/pyramids.rds, the population
-# by sex and five-year age group of every country and the EU-27 (saved_pyramid()). Last, the
+# the names of the regions (get_saved_regional()), and inst/extdata/pyramids.rds, the population
+# by sex and five-year age group of every country and the EU-27 (get_saved_pyramid()). Last, the
 # outlines of the countries of the Map tab, in inst/app/www.
 #
 # The values of inst/extdata/errors.csv, plainly wrong in the data of Eurostat, are left out,
@@ -73,12 +73,12 @@ cached_rds <- function(path, get) {
 #' whole into data-raw/cache/tables: the rows of its filters, yearly. A hand-written one, or a
 #' generated one whose table is not in the cache, is downloaded with its filters
 #' (`fetch_eurostat()`), and kept in data-raw/cache/series for `max_age_days` days.
-#' @param info An indicator, a row of `indicators()`, with at least its `id`, `dataset`,
+#' @param info An indicator, a row of `get_indicator_catalog()`, with at least its `id`, `dataset`,
 #'   `filters` and `generated`.
 #' @return A data frame, one row per value, with the year in `time`; `NULL`, with a message,
 #'   when the download fails.
 #' @examples
-#' info <- indicator_info("unemployment") # hand-written: une_rt_a, sex=T;age=Y15-74;unit=PC_ACT
+#' info <- get_indicator_info("unemployment") # hand-written: une_rt_a, sex=T;age=Y15-74;unit=PC_ACT
 #' info[c("id", "dataset", "filters", "generated")]
 #' \dontrun{
 #' # downloads it the first time; then it reads data-raw/cache/series/unemployment.rds
@@ -110,12 +110,12 @@ raw_series <- function(info) {
 #' @description Downloads https://gisco-services.ec.europa.eu/distribution/v2/ followed by `file`
 #' into data-raw/cache/outlines (again when it is older than `max_age_days` days), and reads it.
 #' @param file The file, under distribution/v2, such as
-#'   `paste0("nuts/geojson/", nuts_file_name(0))` (the outlines of the countries, NUTS 2024).
+#'   `paste0("nuts/geojson/", generate_nuts_file_name(0))` (the outlines of the countries, NUTS 2024).
 #' @return The GeoJSON, as a list (`jsonlite::read_json()`).
 #' @examples
 #' \dontrun{
 #' # needs the internet the first time, and the folder data-raw/cache/outlines
-#' nuts <- gisco(paste0("nuts/geojson/", nuts_file_name(0)))
+#' nuts <- gisco(paste0("nuts/geojson/", generate_nuts_file_name(0)))
 #' length(nuts$features)
 #' }
 gisco <- function(file) {
@@ -136,7 +136,7 @@ output <- file.path("inst", "extdata", "values.rds")
 ##########################################################################################
 # The values of the indicators of the countries, as the app tidies them (tidy_countries())
 ##########################################################################################
-table <- indicators()
+table <- get_indicator_catalog()
 table <- table[table$level == "country", ]
 message("Collecting the values of ", nrow(table), " indicators")
 values <- lapply(seq_len(nrow(table)), function(i) {
@@ -170,9 +170,9 @@ message(
 # the names of the regions, from the outlines of the map
 ##########################################################################################
 output <- file.path("inst", "extdata", "regions.rds")
-region_names <- nuts_names(2)
+region_names <- get_nuts_names(2)
 if (is.null(region_names)) stop("The outlines of the regions cannot be downloaded from GISCO")
-table <- indicators()
+table <- get_indicator_catalog()
 table <- table[table$level == "region", ]
 message("Collecting the values of ", nrow(table), " indicators of the regions")
 regional <- lapply(seq_len(nrow(table)), function(i) {
@@ -209,7 +209,7 @@ output <- file.path("inst", "extdata", "pyramids.rds")
 raw <- cached_rds(file.path(cache, "series", "pyramids.rds"), function() {
   as.data.frame(fetch_eurostat("demo_pjangroup", list(sex = c("M", "F"), age = pyramid_ages, unit = "NR")))
 })
-raw <- raw[!is.na(raw$values) & raw$geo %in% countries()$code, ]
+raw <- raw[!is.na(raw$values) & raw$geo %in% get_countries()$code, ]
 pyramids <- data.frame(
   geo = factor(raw$geo),
   sex = factor(raw$sex),
@@ -229,13 +229,13 @@ message(
 # The outlines of the countries for the Map tab: GISCO's outlines of the NUTS 2024 classification
 # at level 0, with those of the countries of the app that it leaves out, Moldova and Georgia, from
 # GISCO's outlines of the countries at the same scale, 1:20 million (add_outlines(), gisco()). The
-# app serves them from inst/app/www; the regions are downloaded by the app itself (nuts_file(2)).
+# app serves them from inst/app/www; the regions are downloaded by the app itself (get_nuts_file(2)).
 ##########################################################################################
 output <- file.path("inst", "app", "www", country_outlines)
 dir.create(file.path(cache, "outlines"), recursive = TRUE, showWarnings = FALSE)
-nuts <- gisco(paste0("nuts/geojson/", nuts_file_name(0)))
+nuts <- gisco(paste0("nuts/geojson/", generate_nuts_file_name(0)))
 outlined <- vapply(nuts$features, function(f) f$properties$NUTS_ID, "")
-missing <- setdiff(countries()$code, c(outlined, eu_average))
+missing <- setdiff(get_countries()$code, c(outlined, eu_average))
 extra <- lapply(missing, function(code) gisco(sprintf("countries/distribution/%s-region-20m-4326-2024.geojson", code)))
 jsonlite::write_json(add_outlines(nuts, extra), output, auto_unbox = TRUE, digits = NA, null = "null")
 message(

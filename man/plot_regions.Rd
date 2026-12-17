@@ -9,7 +9,7 @@ plot_regions(data, indicator)
 \arguments{
 \item{data}{data frame from \code{\link[=get_regional]{get_regional()}}}
 
-\item{indicator}{the \code{id} of a regional indicator in \code{\link[=indicators]{indicators()}}}
+\item{indicator}{the \code{id} of a regional indicator in \code{\link[=get_indicator_catalog]{get_indicator_catalog()}}}
 }
 \value{
 plotly object
@@ -23,5 +23,5 @@ As in golemworldbank: from red for the lowest through white to dark blue for the
 highest, on one scale for all the years.
 }
 \examples{
-plot_regions(data = saved_regional(id = "r_gdp_pps"), indicator = "r_gdp_pps")
+plot_regions(data = get_saved_regional(id = "r_gdp_pps"), indicator = "r_gdp_pps")
 }

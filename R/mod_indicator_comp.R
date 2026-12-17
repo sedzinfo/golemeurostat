@@ -13,8 +13,8 @@
 mod_indicator_comp_ui <- function(id) {
   ns <- NS(id)
   result <- tagList(
-    selectizeInput(ns("indicators"), label = "Indicators", choices = NULL, multiple = TRUE, width = "100%", options = indicator_options()),
-    selectizeInput(ns("country"), label = "Country", choices = country_choices(average = TRUE), selected = "EL", width = "100%"),
+    selectizeInput(ns("indicators"), label = "Indicators", choices = NULL, multiple = TRUE, width = "100%", options = generate_indicator_options()),
+    selectizeInput(ns("country"), label = "Country", choices = generate_country_choices(average = TRUE), selected = "EL", width = "100%"),
     plotly::plotlyOutput(ns("plot"), width = "100%", height = "100%")
   )
   return(result)

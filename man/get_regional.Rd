@@ -7,14 +7,14 @@
 get_regional(id)
 }
 \arguments{
-\item{id}{the \code{id} of a regional indicator in \code{\link[=indicators]{indicators()}}, such as "r_unemployment"}
+\item{id}{the \code{id} of a regional indicator in \code{\link[=get_indicator_catalog]{get_indicator_catalog()}}, such as "r_unemployment"}
 }
 \value{
 data frame with \code{geo} (the NUTS code), \code{region}, \code{country}, \code{year} and \code{value}, or
 \code{NULL} with a message when Eurostat or the outlines of the regions cannot be reached
 }
 \description{
-Downloads one regional indicator of \code{\link[=indicators]{indicators()}} from Eurostat, or takes it
+Downloads one regional indicator of \code{\link[=get_indicator_catalog]{get_indicator_catalog()}} from Eurostat, or takes it
 from the disk cache when it was downloaded less than a day ago, for the regions of the
 NUTS 2024 classification at level 2.
 }

@@ -4,7 +4,9 @@
 \alias{check_indicators}
 \title{Check the catalog against Eurostat}
 \usage{
-check_indicators(ids = indicators()$id[!indicators()$generated])
+check_indicators(
+  ids = get_indicator_catalog()$id[!get_indicator_catalog()$generated]
+)
 }
 \arguments{
 \item{ids}{the \code{id}s of the indicators to check, by default those written by hand}
@@ -15,7 +17,7 @@ regions with values), \code{first} and \code{last} (years), \code{problem} and \
 as errors of units or as known errors of Eurostat, see \code{\link[=get_indicator]{get_indicator()}})
 }
 \description{
-Downloads each indicator of \code{\link[=indicators]{indicators()}} from Eurostat, past the disk
+Downloads each indicator of \code{\link[=get_indicator_catalog]{get_indicator_catalog()}} from Eurostat, past the disk
 cache, and reports how many countries or regions and which years it has, or what is
 wrong with its row.
 }

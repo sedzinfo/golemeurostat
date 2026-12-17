@@ -3,7 +3,7 @@
 ##########################################################################################
 #' @title Build the Change (%) tab
 #' @description Builds a country, the two years to compare and the two checkboxes of
-#'   [indicator_change()] (rates of change, changes of sign), a note that the comparison is
+#'   [compute_indicator_change()] (rates of change, changes of sign), a note that the comparison is
 #'   automatic and needs interpretation, a one-line summary, and the indicators that
 #'   increased and decreased in four tabs.
 #' @param id module namespace id, a string
@@ -13,11 +13,11 @@
 #' shiny::fluidPage(golemeurostat:::mod_change_ui(id = "change"))
 mod_change_ui <- function(id) {
   ns <- NS(id)
-  years <- change_years()
-  built <- attr(all_values(), "built")
+  years <- compute_change_years()
+  built <- attr(get_all_values(), "built")
   result <- tagList(
     fluidRow(
-      column(4, selectizeInput(ns("country"), label = "Country", choices = country_choices(average = TRUE), selected = "EL", width = "100%")),
+      column(4, selectizeInput(ns("country"), label = "Country", choices = generate_country_choices(average = TRUE), selected = "EL", width = "100%")),
       column(2, selectInput(ns("year1"), label = "From", choices = years$years, selected = years$from, width = "100%")),
       column(2, selectInput(ns("year2"), label = "To", choices = years$years, selected = years$to, width = "100%")),
       column(
@@ -56,7 +56,7 @@ mod_change_ui <- function(id) {
 # CHANGE (%) TAB: SERVER
 ##########################################################################################
 #' @title Run the Change (%) tab
-#' @description Runs [indicator_change()] for the picked country, years and checkboxes, and
+#' @description Runs [compute_indicator_change()] for the picked country, years and checkboxes, and
 #'   shows how many indicators increased and decreased, how many of them percentages, and its
 #'   four tables with [render_change_table()].
 #' @param id module namespace id, the same as in [mod_change_ui()]
@@ -75,7 +75,7 @@ mod_change_server <- function(id) {
       req(input$country, input$year1, input$year2)
       validate(need(input$year1 != input$year2, "Choose two different years."))
       tryCatch(
-        indicator_change(country = input$country, year1 = input$year1, year2 = input$year2, include_rates = isTRUE(input$rates), include_sign_change = isTRUE(input$sign)),
+        compute_indicator_change(country = input$country, year1 = input$year1, year2 = input$year2, include_rates = isTRUE(input$rates), include_sign_change = isTRUE(input$sign)),
         error = function(e) validate(need(FALSE, conditionMessage(e)))
       )
     })

@@ -13,7 +13,7 @@ mod_change_server(id)
 none; called for its side effect of registering the module server
 }
 \description{
-Runs \code{\link[=indicator_change]{indicator_change()}} for the picked country, years and checkboxes, and
+Runs \code{\link[=compute_indicator_change]{compute_indicator_change()}} for the picked country, years and checkboxes, and
 shows how many indicators increased and decreased, how many of them percentages, and its
 four tables with \code{\link[=render_change_table]{render_change_table()}}.
 }

@@ -11,7 +11,7 @@ plot_country_comp(data, countries, indicator)
 
 \item{countries}{Eurostat codes of the countries, such as \code{c("EL", "BG")}}
 
-\item{indicator}{the \code{id} of the indicator in \code{\link[=indicators]{indicators()}}, for the title and the unit}
+\item{indicator}{the \code{id} of the indicator in \code{\link[=get_indicator_catalog]{get_indicator_catalog()}}, for the title and the unit}
 }
 \value{
 plotly object
@@ -25,7 +25,7 @@ Titled "Indicator: " and its name, as in golemworldbank.
 }
 \examples{
 plot_country_comp(
-  data = saved_indicator(id = "unemployment"), countries = c("EL", "BG"),
+  data = get_saved_indicator(id = "unemployment"), countries = c("EL", "BG"),
   indicator = "unemployment"
 )
 }

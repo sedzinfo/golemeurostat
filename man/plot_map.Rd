@@ -9,13 +9,13 @@ plot_map(data, indicator)
 \arguments{
 \item{data}{data frame from \code{\link[=get_indicator]{get_indicator()}}}
 
-\item{indicator}{the \code{id} of the indicator in \code{\link[=indicators]{indicators()}}, for the title and the unit}
+\item{indicator}{the \code{id} of the indicator in \code{\link[=get_indicator_catalog]{get_indicator_catalog()}}, for the title and the unit}
 }
 \value{
 plotly object
 }
 \description{
-Plots the countries of \code{\link[=countries]{countries()}} colored by the value of the indicator,
+Plots the countries of \code{\link[=get_countries]{get_countries()}} colored by the value of the indicator,
 animated by year.
 }
 \details{
@@ -23,5 +23,5 @@ As in golemworldbank: from red for the lowest through white to dark blue for the
 highest, on one scale for all the years.
 }
 \examples{
-plot_map(data = saved_indicator(id = "unemployment"), indicator = "unemployment")
+plot_map(data = get_saved_indicator(id = "unemployment"), indicator = "unemployment")
 }

@@ -14,8 +14,8 @@ mod_scatter_ui <- function(id) {
   ns <- NS(id)
   result <- tagList(
     fluidRow(
-      column(5, selectizeInput(ns("x"), label = "Horizontal axis", choices = NULL, width = "100%", options = indicator_options())),
-      column(5, selectizeInput(ns("y"), label = "Vertical axis", choices = NULL, width = "100%", options = indicator_options()))
+      column(5, selectizeInput(ns("x"), label = "Horizontal axis", choices = NULL, width = "100%", options = generate_indicator_options())),
+      column(5, selectizeInput(ns("y"), label = "Vertical axis", choices = NULL, width = "100%", options = generate_indicator_options()))
     ),
     plotly::plotlyOutput(ns("plot"), width = "100%", height = "100%")
   )

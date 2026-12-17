@@ -190,7 +190,7 @@ max_age_days <- 7
 # currency), whose series are left out
 national_currency <- "^((MIO|THS|BN)_)?NAC(_HAB)?$|^(CP|PYP|CLV[0-9]+)_MNAC$"
 ##########################################################################################
-# the package's own countries() and nuts_names(), so that a row is kept by the same rules
+# the package's own get_countries() and get_nuts_names(), so that a row is kept by the same rules
 # as the app uses to draw it
 pkgload::load_all(quiet = TRUE)
 cache <- file.path("data-raw", "cache")
@@ -239,9 +239,9 @@ if (!fresh(metabase_file)) {
 }
 metabase <- utils::read.delim(gzfile(metabase_file), header = FALSE, col.names = c("dataset", "dim", "code"), quote = "", colClasses = "character")
 metabase <- metabase[metabase$dataset %in% tables$code, ]
-known <- countries()
+known <- get_countries()
 country_codes <- known$code[known$code != eu_average]
-region_names <- nuts_names(2)
+region_names <- get_nuts_names(2)
 candidate <- vapply(split(metabase, metabase$dataset), function(d) {
   geo <- d$code[d$dim == "geo"]
   other <- d[!d$dim %in% c("geo", "time", "freq"), ]

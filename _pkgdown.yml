@@ -53,17 +53,17 @@ reference:
   - title: "Data"
     desc: "The catalog of indicators and countries, downloading an indicator from Eurostat for the countries or the regions, or the population of a country by age and sex, checking the catalog against Eurostat, and the values of all the indicators that the Change (%) tab compares; the values of an indicator of the countries or the regions, or the population of a country by age and sex, as saved in the package, without internet, which the examples of the charts use"
     contents:
-      - all_values
+      - get_all_values
       - check_indicators
-      - countries
+      - get_countries
       - get_indicator
       - get_pyramid
       - get_regional
-      - indicator_change
-      - indicators
-      - saved_indicator
-      - saved_pyramid
-      - saved_regional
+      - compute_indicator_change
+      - get_indicator_catalog
+      - get_saved_indicator
+      - get_saved_pyramid
+      - get_saved_regional
 
   - title: "Plot"
     desc: "The plotly charts of the tabs: country and indicator comparisons, population pyramid, ranked bars, maps of the countries and of the regions, scatter plot"

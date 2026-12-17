@@ -7,14 +7,14 @@
 render_change_table(tab)
 }
 \arguments{
-\item{tab}{one of the data frames of \code{\link[=indicator_change]{indicator_change()}}, such as \code{increased} or
+\item{tab}{one of the data frames of \code{\link[=compute_indicator_change]{compute_indicator_change()}}, such as \code{increased} or
 \code{percentages_decreased}}
 }
 \value{
 DT table
 }
 \description{
-Renders one table of \code{\link[=indicator_change]{indicator_change()}} as a DataTable.
+Renders one table of \code{\link[=compute_indicator_change]{compute_indicator_change()}} as a DataTable.
 }
 \details{
 As in golemworldbank: the values of the two years and the change to 3 significant
@@ -26,6 +26,6 @@ other). A table of the percentages, without a percent change, has its change in
 percentage points in bold green and red instead.
 }
 \examples{
-changes <- indicator_change(country = "EL", year1 = 2015, year2 = 2024)
+changes <- compute_indicator_change(country = "EL", year1 = 2015, year2 = 2024)
 render_change_table(tab = changes$increased)
 }

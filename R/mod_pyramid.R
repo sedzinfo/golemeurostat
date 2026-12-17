@@ -13,7 +13,7 @@
 mod_pyramid_ui <- function(id) {
   ns <- NS(id)
   result <- tagList(
-    selectizeInput(ns("country"), label = "Country", choices = country_choices(average = TRUE), selected = "EL", width = "100%"),
+    selectizeInput(ns("country"), label = "Country", choices = generate_country_choices(average = TRUE), selected = "EL", width = "100%"),
     plotly::plotlyOutput(ns("plot"), width = "100%", height = "100%")
   )
   return(result)

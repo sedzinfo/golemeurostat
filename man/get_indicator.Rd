@@ -7,16 +7,16 @@
 get_indicator(id)
 }
 \arguments{
-\item{id}{the \code{id} of the indicator in \code{\link[=indicators]{indicators()}}, such as "unemployment"}
+\item{id}{the \code{id} of the indicator in \code{\link[=get_indicator_catalog]{get_indicator_catalog()}}, such as "unemployment"}
 }
 \value{
 data frame with \code{geo} (the Eurostat code), \code{country}, \code{group}, \code{year} and \code{value},
 or \code{NULL} with a message when Eurostat cannot be reached
 }
 \description{
-Downloads one indicator of \code{\link[=indicators]{indicators()}} from Eurostat, or takes it from the
+Downloads one indicator of \code{\link[=get_indicator_catalog]{get_indicator_catalog()}} from Eurostat, or takes it from the
 disk cache when it was downloaded less than a day ago, for the countries of
-\code{\link[=countries]{countries()}} and the EU-27 average.
+\code{\link[=get_countries]{get_countries()}} and the EU-27 average.
 }
 \details{
 A value in the wrong units is left out: with \eqn{v_{gt}} the value of country

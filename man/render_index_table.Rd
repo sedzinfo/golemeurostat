@@ -10,7 +10,7 @@ render_index_table()
 DT table
 }
 \description{
-Renders every indicator of \code{\link[=indicators]{indicators()}}, with its unit, whether it is for
+Renders every indicator of \code{\link[=get_indicator_catalog]{get_indicator_catalog()}}, with its unit, whether it is for
 countries or regions, a link to its dataset in the database of Eurostat and its
 definition, as a DataTable.
 }

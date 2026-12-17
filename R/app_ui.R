@@ -135,8 +135,8 @@ golem_add_external_resources <- function() {
   golem::add_resource_path(prefix = "www", directoryPath = app_sys("app/www"))
   # the maps ask the browser for the outlines: those of the countries are in www, and those of
   # the regions are downloaded the first time only
-  nuts_file(level = 2)
-  addResourcePath("nuts", nuts_dir())
+  get_nuts_file(level = 2)
+  addResourcePath("nuts", get_nuts_dir())
   result <- tags$head(
     tags$meta(name = "description", content = app_meta$description),
     tags$meta(property = "og:type", content = "website"),

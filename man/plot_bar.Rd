@@ -9,7 +9,7 @@ plot_bar(data, indicator, country = NULL, top_n = Inf)
 \arguments{
 \item{data}{data frame from \code{\link[=get_indicator]{get_indicator()}}}
 
-\item{indicator}{the \code{id} of the indicator in \code{\link[=indicators]{indicators()}}, for the title and the unit}
+\item{indicator}{the \code{id} of the indicator in \code{\link[=get_indicator_catalog]{get_indicator_catalog()}}, for the title and the unit}
 
 \item{country}{Eurostat code of the country to draw in red}
 
@@ -32,7 +32,7 @@ printed large and gray in the bottom right corner.
 }
 \examples{
 plot_bar(
-  data = saved_indicator(id = "unemployment"), indicator = "unemployment",
+  data = get_saved_indicator(id = "unemployment"), indicator = "unemployment",
   country = "EL", top_n = 10
 )
 }

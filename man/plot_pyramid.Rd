@@ -30,5 +30,5 @@ Eurostat's for Greece from 1961 to 1969 do, are left out, and named at the top o
 chart.
 }
 \examples{
-plot_pyramid(data = saved_pyramid(country = "EL"), country = "EL")
+plot_pyramid(data = get_saved_pyramid(country = "EL"), country = "EL")
 }

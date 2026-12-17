@@ -14,10 +14,10 @@ mod_bar_ui <- function(id) {
   ns <- NS(id)
   result <- tagList(
     fluidRow(
-      column(5, selectizeInput(ns("indicator"), label = "Indicator", choices = NULL, width = "100%", options = indicator_options())),
+      column(5, selectizeInput(ns("indicator"), label = "Indicator", choices = NULL, width = "100%", options = generate_indicator_options())),
       # as in golemworldbank: the largest countries only, which leaves the bars thick enough for their labels
       column(2, selectInput(ns("top_n"), label = "Countries", choices = c("Top 10" = 10, "Top 20" = 20, "Top 30" = 30, "All" = Inf), selected = 30, width = "100%")),
-      column(3, selectizeInput(ns("country"), label = "Country in red", choices = country_choices(), selected = "EL", width = "100%"))
+      column(3, selectizeInput(ns("country"), label = "Country in red", choices = generate_country_choices(), selected = "EL", width = "100%"))
     ),
     plotly::plotlyOutput(ns("plot"), width = "100%", height = "100%")
   )

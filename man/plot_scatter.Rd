@@ -9,7 +9,7 @@ plot_scatter(x_data, y_data, x_indicator, y_indicator, population = NULL)
 \arguments{
 \item{x_data, y_data}{data frames from \code{\link[=get_indicator]{get_indicator()}}}
 
-\item{x_indicator, y_indicator}{the \code{id}s of the two indicators in \code{\link[=indicators]{indicators()}}}
+\item{x_indicator, y_indicator}{the \code{id}s of the two indicators in \code{\link[=get_indicator_catalog]{get_indicator_catalog()}}}
 
 \item{population}{data frame of the population of the countries, from \code{get_indicator(id = "population")}, for the size of the bubbles; \code{NULL}, or a country without it, for
 bubbles of the smallest size}
@@ -31,8 +31,8 @@ least 3 countries.
 }
 \examples{
 plot_scatter(
-  x_data = saved_indicator(id = "gdp_pps"), y_data = saved_indicator(id = "life_expectancy"),
+  x_data = get_saved_indicator(id = "gdp_pps"), y_data = get_saved_indicator(id = "life_expectancy"),
   x_indicator = "gdp_pps", y_indicator = "life_expectancy",
-  population = saved_indicator(id = "population")
+  population = get_saved_indicator(id = "population")
 )
 }

@@ -2,7 +2,7 @@
 # ALL VALUES
 ##########################################################################################
 #' @title Get the values of all the indicators
-#' @description Returns every value of every indicator of the countries in [indicators()],
+#' @description Returns every value of every indicator of the countries in [get_indicator_catalog()],
 #'   for the countries of the app and the EU-27, as saved in the package.
 #' @details The values are those of the day `data-raw/build_values.R` wrote them into the
 #'   package (the `built` attribute). The Change (%) tab compares all the indicators of a
@@ -12,22 +12,22 @@
 #'   `year` and `value`, or `NULL` when the package has no values
 #' @export
 #' @examples
-#' values <- all_values()
+#' values <- get_all_values()
 #' attr(values, "built")
 #' head(values)
-all_values <- function() {
-  result <- saved_file("values")
+get_all_values <- function() {
+  result <- get_saved_file("values")
   return(result)
 }
 ##########################################################################################
 # CHANGE YEARS
 ##########################################################################################
-#' @title Choose the years of the Change (%) tab
-#' @description Lists the years of [all_values()], latest first, and the two compared at
+#' @title Compute the years of the Change (%) tab
+#' @description Computes the years of [get_all_values()], latest first, and the two compared at
 #'   first.
 #' @details The two are the latest year with values for at least half as many indicators as
 #'   the year with the most, as the latest years have few, and the year before.
-#' @param values data frame of [all_values()]
+#' @param values data frame of [get_all_values()]
 #' @return list: `years`, `from` and `to`
 #' @noRd
 #' @examples
@@ -38,9 +38,9 @@ all_values <- function() {
 #'   value = 1
 #' )
 #' # the latest year has too few indicators, so 2023 and 2022 are compared
-#' change_years(values = values)
-#' change_years(values = NULL)
-change_years <- function(values = all_values()) {
+#' compute_change_years(values = values)
+#' compute_change_years(values = NULL)
+compute_change_years <- function(values = get_all_values()) {
   if (is.null(values)) {
     return(list(years = character(0), from = NULL, to = NULL))
   }
@@ -82,7 +82,7 @@ change_years <- function(values = all_values()) {
 #' @param include_sign_change `TRUE` to keep the indicators, other than the percentages,
 #'   whose value changed sign between the two years, whose percent change means little;
 #'   either way they are listed in `sign_change`
-#' @param values data frame of [all_values()]
+#' @param values data frame of [get_all_values()]
 #' @return list with `increased` and `decreased` (data frames with the columns `Indicator`,
 #'   `Unit`, one named after each year with its value, `Change` and `Change %`),
 #'   `percentages_increased` and `percentages_decreased` (the same without `Change %`),
@@ -90,11 +90,11 @@ change_years <- function(values = all_values()) {
 #'   country has no values in either year
 #' @export
 #' @examples
-#' res <- indicator_change(country = "EL", year1 = 2015, year2 = 2024)
+#' res <- compute_indicator_change(country = "EL", year1 = 2015, year2 = 2024)
 #' head(res$increased)
 #' head(res$decreased)
 #' head(res$percentages_increased)
-indicator_change <- function(country, year1, year2, include_rates = FALSE, include_sign_change = FALSE, values = all_values()) {
+compute_indicator_change <- function(country, year1, year2, include_rates = FALSE, include_sign_change = FALSE, values = get_all_values()) {
   if (is.null(values)) {
     stop("The package has no values: run data-raw/build_values.R", call. = FALSE)
   }
@@ -106,7 +106,7 @@ indicator_change <- function(country, year1, year2, include_rates = FALSE, inclu
   v2 <- values[values$year == as.integer(year2), c("id", "value")]
   both <- merge(v1, v2, by = "id", suffixes = c("_1", "_2"))
   both$id <- as.character(both$id)
-  info <- indicators()[match(both$id, indicators()$id), ]
+  info <- get_indicator_catalog()[match(both$id, get_indicator_catalog()$id), ]
   both$name <- info$name
   both$unit <- info$unit
   if (!include_rates) {
@@ -154,7 +154,7 @@ indicator_change <- function(country, year1, year2, include_rates = FALSE, inclu
 #'   (CHE)", but not "Per 1,000 inhabitants" or "Index, EU-27 = 100".
 #' @details Without a unit, as some of Eurostat's main tables have, it checks the name
 #'   instead, such as "Outward FDI stocks in % of GDP".
-#' @param unit,name units and names of indicators, from [indicators()]
+#' @param unit,name units and names of indicators, from [get_indicator_catalog()]
 #' @return logical vector
 #' @noRd
 #' @examples
@@ -167,7 +167,7 @@ is_percentage <- function(unit, name = "") {
 # RENDER CHANGE TABLE
 ##########################################################################################
 #' @title Render a table of the indicators that changed
-#' @description Renders one table of [indicator_change()] as a DataTable.
+#' @description Renders one table of [compute_indicator_change()] as a DataTable.
 #' @details As in golemworldbank: the values of the two years and the change to 3 significant
 #'   digits (6.02M, 1.42B, 0.0752), while sorting still uses the full numbers, and the
 #'   percent change with one decimal, in bold green for an increase and red for a decrease,
@@ -175,13 +175,13 @@ is_percentage <- function(unit, name = "") {
 #'   80% would make the long names of Eurostat's indicators, on two lines, run into each
 #'   other). A table of the percentages, without a percent change, has its change in
 #'   percentage points in bold green and red instead.
-#' @param tab one of the data frames of [indicator_change()], such as `increased` or
+#' @param tab one of the data frames of [compute_indicator_change()], such as `increased` or
 #'   `percentages_decreased`
 #' @return DT table
 #' @importFrom DT JS datatable formatRound formatStyle styleInterval
 #' @export
 #' @examples
-#' changes <- indicator_change(country = "EL", year1 = 2015, year2 = 2024)
+#' changes <- compute_indicator_change(country = "EL", year1 = 2015, year2 = 2024)
 #' render_change_table(tab = changes$increased)
 render_change_table <- function(tab) {
   # display-only formatting: the cells keep their numbers, so sorting is numeric

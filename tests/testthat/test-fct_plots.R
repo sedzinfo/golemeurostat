@@ -62,8 +62,8 @@ test_that("the maps color the outlines (from GISCO, or served by the app), on on
   expect_true(all(vapply(map$frames, function(f) is.null(f$data[[1]]$geojson), TRUE)))
   # inside the app, the outlines it serves
   shiny::addResourcePath("nuts", tempdir())
-  expect_equal(nuts_url(2), "nuts/NUTS_RG_20M_2024_4326_LEVL_2.geojson")
-  expect_equal(nuts_url(0), "www/countries_RG_20M_2024_4326.geojson")
+  expect_equal(get_nuts_url(2), "nuts/NUTS_RG_20M_2024_4326_LEVL_2.geojson")
+  expect_equal(get_nuts_url(0), "www/countries_RG_20M_2024_4326.geojson")
   shiny::removeResourcePath("nuts")
 })
 
@@ -79,24 +79,24 @@ test_that("the scatter plot gives the correlation of each year, and nothing with
   expect_null(plot_scatter(data, transform(data, year = year + 10L), "unemployment", "life_expectancy"))
 })
 
-test_that("with_unit() leaves out the brackets of an indicator without a unit", {
-  expect_equal(with_unit(list(name = "Unemployment rate", unit = "%")), "Unemployment rate (%)")
-  expect_equal(with_unit(list(name = "Population on 1 January", unit = "")), "Population on 1 January")
+test_that("generate_indicator_label() leaves out the brackets of an indicator without a unit", {
+  expect_equal(generate_indicator_label(list(name = "Unemployment rate", unit = "%")), "Unemployment rate (%)")
+  expect_equal(generate_indicator_label(list(name = "Population on 1 January", unit = "")), "Population on 1 January")
 })
 
-test_that("chart_title() wraps a long title and makes room for its lines", {
-  short <- chart_title("Unemployment rate", 100)
+test_that("generate_chart_title() wraps a long title and makes room for its lines", {
+  short <- generate_chart_title("Unemployment rate", 100)
   expect_equal(short$title$text, "Unemployment rate")
   expect_equal(short$top, 100)
-  long <- chart_title(strrep("word ", 40), 100)
+  long <- generate_chart_title(strrep("word ", 40), 100)
   expect_equal(lengths(regmatches(long$title$text, gregexpr("<br>", long$title$text))), 2)
   expect_equal(long$top, 100 + 2 * 37)
 })
 
-test_that("axis_title() puts a long name on several lines, in a smaller font", {
+test_that("generate_axis_title() puts a long name on several lines, in a smaller font", {
   info <- list(name = "Life expectancy at birth", unit = "Years")
-  expect_equal(axis_title(info, 45), list(text = "Life expectancy at birth (Years)"))
-  expect_equal(axis_title(info, 20), list(text = "Life expectancy at<br>birth (Years)", font = list(size = 14)))
+  expect_equal(generate_axis_title(info, 45), list(text = "Life expectancy at birth (Years)"))
+  expect_equal(generate_axis_title(info, 20), list(text = "Life expectancy at<br>birth (Years)", font = list(size = 14)))
 })
 
 test_that("the indicator comparison draws a line per indicator with values for the country", {
@@ -160,7 +160,7 @@ test_that("the pyramid leaves out the years that jump back and forth, and names 
     value <- if (year %in% jumping) c(65, 35) else steady(year)
     data.frame(sex = rep(c("Male", "Female"), each = 2), age = factor(c("0-4", "5-9")), year = year, value = rep(value, 2))
   }))
-  expect_equal(jumping_years(data), jumping)
+  expect_equal(compute_jumping_years(data), jumping)
   built <- plotly::plotly_build(plot_pyramid(data, "EL"))$x
   expect_equal(vapply(built$frames, `[[`, "", "name"), as.character(setdiff(1961:1975, jumping)))
   expect_match(built$layout$annotations[[1]]$text, "1961, 1963, 1965, 1967, 1969", fixed = TRUE)
@@ -168,7 +168,7 @@ test_that("the pyramid leaves out the years that jump back and forth, and names 
   decade <- data[data$year == 1975, ]
   decade$year <- 1965
   decade$value <- rep(c(65, 35), 2)
-  expect_equal(jumping_years(rbind(decade, data[data$year >= 1975, ], transform(data[data$year == 1975, ], year = 1976))), integer(0))
+  expect_equal(compute_jumping_years(rbind(decade, data[data$year >= 1975, ], transform(data[data$year == 1975, ], year = 1976))), integer(0))
 })
 
 test_that("the charts of one indicator are titled with it, as in golemworldbank", {
@@ -229,8 +229,8 @@ test_that("the scatter plot draws bubbles as large as the population, in plotly'
 test_that("the population of a year between two of Eurostat's is in a straight line, and that of the nearest outside them", {
   population <- data.frame(geo = "EL", year = c(2020, 2022), value = c(100, 200))
   rows <- data.frame(geo = c("EL", "EL", "EL", "BG"), year = c(2019, 2021, 2024, 2021))
-  expect_equal(population_of(rows, population), c(100, 150, 200, NA))
-  expect_equal(population_of(rows, NULL), rep(NA_real_, 4))
+  expect_equal(compute_population(rows, population), c(100, 150, 200, NA))
+  expect_equal(compute_population(rows, NULL), rep(NA_real_, 4))
 })
 
 test_that("the table of the indicators is one long page, as in golemworldbank, that the browser fits to the page", {

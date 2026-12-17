@@ -76,7 +76,7 @@ test_that("the indicators that the tabs show at first are in the catalogue", {
     testServer(server, {})
   }
   expect_length(picked, 8)
-  expect_true(all(picked %in% indicators()$id))
+  expect_true(all(picked %in% get_indicator_catalog()$id))
 })
 
 test_that("the tabs of one country say when Eurostat cannot be reached", {
@@ -93,7 +93,7 @@ test_that("the tabs of one country say when Eurostat cannot be reached", {
 
 test_that("the select boxes offer only the countries with values of the indicators, and keep those set aside", {
   indicator_of <- function(geo) {
-    known <- countries()[match(geo, countries()$code), ]
+    known <- get_countries()[match(geo, get_countries()$code), ]
     data.frame(geo = geo, country = known$name, group = known$group, year = 2024L, value = seq_along(geo))
   }
   # Ukraine and the EU-27 without homicides, and youth unemployment for Bulgaria only

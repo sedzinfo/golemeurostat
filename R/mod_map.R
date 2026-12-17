@@ -13,7 +13,7 @@
 mod_map_ui <- function(id) {
   ns <- NS(id)
   result <- tagList(
-    selectizeInput(ns("indicator"), label = "Indicator", choices = NULL, width = "100%", options = indicator_options()),
+    selectizeInput(ns("indicator"), label = "Indicator", choices = NULL, width = "100%", options = generate_indicator_options()),
     plotly::plotlyOutput(ns("plot"), width = "100%", height = "100%")
   )
   return(result)

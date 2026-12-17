@@ -7,7 +7,7 @@
 #' @noRd
 #' @examples
 #' # empty until something is read
-#' indicators()
+#' get_indicator_catalog()
 #' ls(memory)
 memory <- new.env(parent = emptyenv())
 ##########################################################################################
@@ -37,9 +37,9 @@ eu_average <- "EU27_2020"
 #' @importFrom utils read.csv
 #' @export
 #' @examples
-#' catalog <- indicators()
+#' catalog <- get_indicator_catalog()
 #' catalog[, c("id", "level", "name", "unit")]
-indicators <- function() {
+get_indicator_catalog <- function() {
   if (is.null(memory$indicators)) {
     read <- function(file) {
       path <- app_sys("extdata", file)
@@ -53,7 +53,7 @@ indicators <- function() {
     hand <- read(file = "indicators.csv")
     generated <- read(file = "indicators_generated.csv")
     if (!is.null(generated)) {
-      same <- generated$id %in% hand$id | series_key(table = generated) %in% series_key(table = hand)
+      same <- generated$id %in% hand$id | generate_series_key(table = generated) %in% generate_series_key(table = hand)
       hand <- rbind(hand, generated[!same, ])
     }
     rownames(hand) <- NULL
@@ -65,8 +65,8 @@ indicators <- function() {
 ##########################################################################################
 # SERIES KEY
 ##########################################################################################
-#' @title Build the key of a row of the catalog
-#' @description Builds the level, the dataset and its filters in one text, the same whatever
+#' @title Generate the key of a row of the catalog
+#' @description Generates the level, the dataset and its filters in one text, the same whatever
 #'   the order of the filters and with or without `freq=A`, to find a generated row that
 #'   repeats a hand-written one.
 #' @details A table can give a row for the countries and one for the regions with the same
@@ -80,8 +80,8 @@ indicators <- function() {
 #'   filters = c("freq=A;sex=T;age=Y15-74", "age=Y15-74;sex=T")
 #' )
 #' # the same key: the order of the filters and freq=A do not matter
-#' series_key(table = table)
-series_key <- function(table) {
+#' generate_series_key(table = table)
+generate_series_key <- function(table) {
   result <- vapply(seq_len(nrow(table)), function(i) {
     pairs <- setdiff(strsplit(table$filters[i], ";", fixed = TRUE)[[1]], "freq=A")
     paste(c(table$level[i], table$dataset[i], sort(pairs)), collapse = ";")
@@ -92,19 +92,19 @@ series_key <- function(table) {
 # INDICATOR INFO
 ##########################################################################################
 #' @title Get one indicator of the catalog
-#' @description Returns the row of an indicator of [indicators()], or an error for an unknown
+#' @description Returns the row of an indicator of [get_indicator_catalog()], or an error for an unknown
 #'   id.
-#' @param id the `id` of the indicator in [indicators()]
+#' @param id the `id` of the indicator in [get_indicator_catalog()]
 #' @return row of the indicator
 #' @noRd
 #' @examples
-#' indicator_info(id = "unemployment")
+#' get_indicator_info(id = "unemployment")
 #' # an error for an unknown id
-#' try(indicator_info(id = "no_such_indicator"))
-indicator_info <- function(id) {
-  table <- indicators()
+#' try(get_indicator_info(id = "no_such_indicator"))
+get_indicator_info <- function(id) {
+  table <- get_indicator_catalog()
   if (!id %in% table$id) {
-    stop("No indicator has the id \"", id, "\", see indicators()$id", call. = FALSE)
+    stop("No indicator has the id \"", id, "\", see get_indicator_catalog()$id", call. = FALSE)
   }
   result <- table[table$id == id, ]
   return(result)
@@ -135,8 +135,8 @@ parse_filters <- function(text) {
 #' @return data frame with `code`, `name` and `group`
 #' @export
 #' @examples
-#' countries()
-countries <- function() {
+#' get_countries()
+get_countries <- function() {
   groups <- list(
     EU = eurostat::eu_countries,
     EFTA = eurostat::efta_countries,
@@ -160,18 +160,18 @@ countries <- function() {
 #' @importFrom tools R_user_dir
 #' @noRd
 #' @examples
-#' cache_dir()
+#' get_cache_dir()
 #' options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
-#' cache_dir()
-cache_dir <- function() {
+#' get_cache_dir()
+get_cache_dir <- function() {
   result <- getOption("golemeurostat.cache_dir", tools::R_user_dir("golemeurostat", which = "cache"))
   return(result)
 }
 ##########################################################################################
 # DATA CACHE
 ##########################################################################################
-#' @title Open the downloads kept on disk
-#' @description Opens a disk cache whose entries expire after a day, so the app asks Eurostat
+#' @title Get the downloads kept on disk
+#' @description Gets a disk cache whose entries expire after a day, so the app asks Eurostat
 #'   at most once a day for each indicator, and shares the downloads with every session and
 #'   app run.
 #' @return `cachem` disk cache
@@ -179,10 +179,10 @@ cache_dir <- function() {
 #' @noRd
 #' @examples
 #' options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
-#' data_cache()$set(key = "example", value = 1:3)
-#' data_cache()$get(key = "example")
-data_cache <- function() {
-  dir <- file.path(cache_dir(), "data")
+#' get_data_cache()$set(key = "example", value = 1:3)
+#' get_data_cache()$get(key = "example")
+get_data_cache <- function() {
+  dir <- file.path(get_cache_dir(), "data")
   if (!identical(memory$cache_dir, dir)) {
     memory$cache <- cachem::cache_disk(dir, max_age = 24 * 60 * 60, max_size = 200 * 1024^2)
     memory$cache_dir <- dir
@@ -193,8 +193,8 @@ data_cache <- function() {
 ##########################################################################################
 # CACHED
 ##########################################################################################
-#' @title Take a download from the disk cache
-#' @description Takes a download from the disk cache when it is there, and downloads and
+#' @title Get a download from the disk cache
+#' @description Gets a download from the disk cache when it is there, and downloads and
 #'   keeps it when it is not.
 #' @param key name of the download in the cache: lower case letters, digits and `_`
 #' @param download function that downloads it, returning `NULL` when it cannot, which is not
@@ -205,19 +205,19 @@ data_cache <- function() {
 #' @examples
 #' options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
 #' # the first call downloads, the second one takes the value from the cache
-#' cached(key = "example_cached", download = function() {
+#' get_cached_download(key = "example_cached", download = function() {
 #'   message("downloading")
 #'   1:3
 #' })
-#' cached(key = "example_cached", download = function() stop("not reached"))
-cached <- function(key, download) {
-  kept <- data_cache()$get(key)
+#' get_cached_download(key = "example_cached", download = function() stop("not reached"))
+get_cached_download <- function(key, download) {
+  kept <- get_data_cache()$get(key)
   if (!cachem::is.key_missing(kept)) {
     return(kept)
   }
   value <- download()
   if (!is.null(value)) {
-    data_cache()$set(key, value)
+    get_data_cache()$set(key, value)
   }
   return(value)
 }
@@ -266,8 +266,8 @@ download_eurostat <- function(dataset, filters) {
 ##########################################################################################
 # KNOWN ERRORS
 ##########################################################################################
-#' @title Read the values of Eurostat that are plainly wrong
-#' @description Reads `inst/extdata/errors.csv`, once, and keeps it in memory.
+#' @title Get the values of Eurostat that are plainly wrong
+#' @description Gets `inst/extdata/errors.csv`, read once and kept in memory.
 #' @details It has one row per value: the `id` of the indicator, the country or region
 #'   (`geo`), the `year`, the `value` Eurostat gives, and the `reason` it cannot be right,
 #'   such as a share of the population of 933.2% in a year between two of about 94%, a
@@ -276,8 +276,8 @@ download_eurostat <- function(dataset, filters) {
 #' @importFrom utils read.csv
 #' @noRd
 #' @examples
-#' known_errors()
-known_errors <- function() {
+#' get_known_errors()
+get_known_errors <- function() {
   if (is.null(memory$errors)) {
     path <- app_sys("extdata", "errors.csv")
     memory$errors <- if (nzchar(path)) {
@@ -296,7 +296,7 @@ known_errors <- function() {
 # DROP KNOWN ERRORS
 ##########################################################################################
 #' @title Leave out the values of Eurostat that are plainly wrong
-#' @description Leaves out the values of `known_errors()` of an indicator, while Eurostat
+#' @description Leaves out the values of `get_known_errors()` of an indicator, while Eurostat
 #'   still gives them.
 #' @details A value Eurostat corrects is kept.
 #' @param data data frame with `geo`, `year` and `value`
@@ -304,14 +304,14 @@ known_errors <- function() {
 #' @return `data` without the values that are wrong
 #' @noRd
 #' @examples
-#' errors <- known_errors()
+#' errors <- get_known_errors()
 #' data <- data.frame(geo = errors$geo[1], year = errors$year[1], value = errors$value[1])
-#' # the value of known_errors() is left out
+#' # the value of get_known_errors() is left out
 #' drop_known_errors(data = data, id = errors$id[1])
 #' # without an id, every value is kept
 #' drop_known_errors(data = data, id = NULL)
 drop_known_errors <- function(data, id) {
-  errors <- known_errors()
+  errors <- get_known_errors()
   errors <- errors[errors$id %in% id, ]
   if (nrow(errors) == 0) {
     return(data)
@@ -330,10 +330,10 @@ drop_known_errors <- function(data, id) {
 ##########################################################################################
 #' @title Keep the countries of the app
 #' @description Leaves out the other areas of a Eurostat download, such as the euro area, the
-#'   missing values, the values in wrong units and those of `known_errors()`, and adds the
+#'   missing values, the values in wrong units and those of `get_known_errors()`, and adds the
 #'   names and groups of the countries.
 #' @param raw data frame from [eurostat::get_eurostat()]
-#' @param id the `id` of the indicator, for `known_errors()`
+#' @param id the `id` of the indicator, for `get_known_errors()`
 #' @return data frame with `geo`, `country`, `group`, `year` and `value`
 #' @importFrom stats ave median
 #' @noRd
@@ -346,7 +346,7 @@ drop_known_errors <- function(data, id) {
 #' # only the countries of the app, without missing values
 #' tidy_countries(raw = raw)
 tidy_countries <- function(raw, id = NULL) {
-  known <- countries()
+  known <- get_countries()
   raw <- raw[!is.na(raw$values) & raw$geo %in% known$code, ]
   # a value more than 1,000 times the median of the countries of its year, and of the years of
   # its country, is an error of units in the data of Eurostat, such as the net earnings of
@@ -374,9 +374,9 @@ tidy_countries <- function(raw, id = NULL) {
 # GET INDICATOR
 ##########################################################################################
 #' @title Get an indicator for the countries
-#' @description Downloads one indicator of [indicators()] from Eurostat, or takes it from the
+#' @description Downloads one indicator of [get_indicator_catalog()] from Eurostat, or takes it from the
 #'   disk cache when it was downloaded less than a day ago, for the countries of
-#'   [countries()] and the EU-27 average.
+#'   [get_countries()] and the EU-27 average.
 #' @details A value in the wrong units is left out: with \eqn{v_{gt}} the value of country
 #'   \eqn{g} in year \eqn{t}, \eqn{m_t} the median of \eqn{|v_{gt}|} over the countries of
 #'   year \eqn{t}, and \eqn{m_g} its median over the years of country \eqn{g}, it is left out
@@ -384,7 +384,7 @@ tidy_countries <- function(raw, id = NULL) {
 #' \deqn{|v_{gt}| > 1000 \, m_t \quad \mathrm{and} \quad |v_{gt}| > 1000 \, m_g}
 #' A value of `inst/extdata/errors.csv`, plainly wrong in the data of Eurostat, such as a
 #' share of 933.2% for 93.32%, is left out too.
-#' @param id the `id` of the indicator in [indicators()], such as "unemployment"
+#' @param id the `id` of the indicator in [get_indicator_catalog()], such as "unemployment"
 #' @return data frame with `geo` (the Eurostat code), `country`, `group`, `year` and `value`,
 #'   or `NULL` with a message when Eurostat cannot be reached
 #' @export
@@ -393,8 +393,8 @@ tidy_countries <- function(raw, id = NULL) {
 #' options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
 #' try(head(get_indicator(id = "unemployment")))
 get_indicator <- function(id) {
-  info <- indicator_info(id = id)
-  result <- cached(key = paste0("country_", id), download = function() {
+  info <- get_indicator_info(id = id)
+  result <- get_cached_download(key = paste0("country_", id), download = function() {
     raw <- download_eurostat(dataset = info$dataset, filters = parse_filters(text = info$filters))
     if (is.null(raw)) NULL else tidy_countries(raw = raw, id = id)
   })
@@ -403,16 +403,16 @@ get_indicator <- function(id) {
 ##########################################################################################
 # SAVED FILE
 ##########################################################################################
-#' @title Read a file of the values saved in the package
-#' @description Reads a file of `inst/extdata`, where `data-raw/build_values.R` writes it,
+#' @title Get a file of the values saved in the package
+#' @description Gets a file of `inst/extdata`, where `data-raw/build_values.R` writes it,
 #'   once, and keeps it in memory.
 #' @param name "values", "regions" or "pyramids"
 #' @return data frame of the file, or `NULL` when the package does not have it
 #' @noRd
 #' @examples
-#' saved_file(name = "values")
-#' saved_file(name = "no_such_file")
-saved_file <- function(name) {
+#' get_saved_file(name = "values")
+#' get_saved_file(name = "no_such_file")
+get_saved_file <- function(name) {
   if (is.null(memory[[name]])) {
     path <- app_sys("extdata", paste0(name, ".rds"))
     if (!nzchar(path)) {
@@ -427,24 +427,24 @@ saved_file <- function(name) {
 # SAVED INDICATOR
 ##########################################################################################
 #' @title Get an indicator for the countries, as saved in the package
-#' @description Returns the values of one indicator of [all_values()], in the shape of
+#' @description Returns the values of one indicator of [get_all_values()], in the shape of
 #'   [get_indicator()], without internet.
 #' @details They are those of Eurostat on the day the package was built (the `built`
-#'   attribute of [all_values()]), for the examples of the charts and to work offline.
-#' @param id the `id` of the indicator in [indicators()], such as "unemployment"
+#'   attribute of [get_all_values()]), for the examples of the charts and to work offline.
+#' @param id the `id` of the indicator in [get_indicator_catalog()], such as "unemployment"
 #' @return data frame with `geo` (the Eurostat code), `country`, `group`, `year` and `value`,
 #'   or `NULL` when the package has no values
 #' @export
 #' @examples
-#' head(saved_indicator(id = "unemployment"))
-saved_indicator <- function(id) {
-  indicator_info(id = id)
-  values <- all_values()
+#' head(get_saved_indicator(id = "unemployment"))
+get_saved_indicator <- function(id) {
+  get_indicator_info(id = id)
+  values <- get_all_values()
   if (is.null(values)) {
     return(NULL)
   }
   values <- values[values$id == id, ]
-  known <- countries()
+  known <- get_countries()
   row <- match(values$geo, known$code)
   result <- data.frame(
     geo = as.character(values$geo),
@@ -461,10 +461,10 @@ saved_indicator <- function(id) {
 #' @title Keep the regions that are on the map
 #' @description Leaves out the regions that are not in the outlines of the map, such as those
 #'   of older versions of the classification, the missing values and those of
-#'   `known_errors()`, and adds the names of the regions and of their countries.
+#'   `get_known_errors()`, and adds the names of the regions and of their countries.
 #' @param raw data frame from [eurostat::get_eurostat()]
-#' @param names names of the regions by their code, from `nuts_names(level = 2)`
-#' @param id the `id` of the indicator, for `known_errors()`
+#' @param names names of the regions by their code, from `get_nuts_names(level = 2)`
+#' @param id the `id` of the indicator, for `get_known_errors()`
 #' @return data frame with `geo`, `region`, `country`, `year` and `value`
 #' @noRd
 #' @examples
@@ -477,7 +477,7 @@ saved_indicator <- function(id) {
 #' tidy_regions(raw = raw, names = c(EL30 = "Attiki", EL52 = "Kentriki Makedonia"))
 tidy_regions <- function(raw, names, id = NULL) {
   raw <- raw[!is.na(raw$values) & raw$geo %in% names(names), ]
-  known <- countries()
+  known <- get_countries()
   result <- drop_known_errors(data = data.frame(
     geo = raw$geo,
     region = unname(names[raw$geo]),
@@ -491,12 +491,12 @@ tidy_regions <- function(raw, names, id = NULL) {
 # GET REGIONAL
 ##########################################################################################
 #' @title Get an indicator for the regions
-#' @description Downloads one regional indicator of [indicators()] from Eurostat, or takes it
+#' @description Downloads one regional indicator of [get_indicator_catalog()] from Eurostat, or takes it
 #'   from the disk cache when it was downloaded less than a day ago, for the regions of the
 #'   NUTS 2024 classification at level 2.
 #' @details The values of `inst/extdata/errors.csv`, plainly wrong in the data of Eurostat,
 #'   are left out.
-#' @param id the `id` of a regional indicator in [indicators()], such as "r_unemployment"
+#' @param id the `id` of a regional indicator in [get_indicator_catalog()], such as "r_unemployment"
 #' @return data frame with `geo` (the NUTS code), `region`, `country`, `year` and `value`, or
 #'   `NULL` with a message when Eurostat or the outlines of the regions cannot be reached
 #' @export
@@ -505,9 +505,9 @@ tidy_regions <- function(raw, names, id = NULL) {
 #' options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
 #' try(head(get_regional(id = "r_gdp_pps")))
 get_regional <- function(id) {
-  info <- indicator_info(id = id)
-  result <- cached(key = paste0("region_", id), download = function() {
-    names <- nuts_names(level = 2)
+  info <- get_indicator_info(id = id)
+  result <- get_cached_download(key = paste0("region_", id), download = function() {
+    names <- get_nuts_names(level = 2)
     raw <- if (!is.null(names)) download_eurostat(dataset = info$dataset, filters = parse_filters(text = info$filters))
     if (is.null(raw)) NULL else tidy_regions(raw = raw, names = names, id = id)
   })
@@ -521,22 +521,22 @@ get_regional <- function(id) {
 #'   [get_regional()], without internet.
 #' @details They are those of Eurostat on the day the package was built, for the examples of
 #'   the charts and to work offline.
-#' @param id the `id` of a regional indicator in [indicators()], such as "r_gdp_pps"
+#' @param id the `id` of a regional indicator in [get_indicator_catalog()], such as "r_gdp_pps"
 #' @return data frame with `geo` (the NUTS code), `region`, `country`, `year` and `value`, or
 #'   `NULL` when the package has no values of the regions
 #' @export
 #' @examples
-#' head(saved_regional(id = "r_gdp_pps"))
-saved_regional <- function(id) {
-  indicator_info(id = id)
-  regional <- saved_file(name = "regions")
+#' head(get_saved_regional(id = "r_gdp_pps"))
+get_saved_regional <- function(id) {
+  get_indicator_info(id = id)
+  regional <- get_saved_file(name = "regions")
   if (is.null(regional)) {
     return(NULL)
   }
   names <- attr(regional, "regions")
   regional <- regional[regional$id == id, ]
   geo <- as.character(regional$geo)
-  known <- countries()
+  known <- get_countries()
   result <- data.frame(
     geo = geo,
     region = unname(names[geo]),
@@ -594,8 +594,8 @@ tidy_pyramid <- function(raw) {
 ##########################################################################################
 # JUMPING YEARS
 ##########################################################################################
-#' @title Find the years of a population pyramid that jump back and forth
-#' @description Finds the years of a pyramid whose age structure jumps from one year to the
+#' @title Compute the years of a population pyramid that jump back and forth
+#' @description Computes the years of a pyramid whose age structure jumps from one year to the
 #'   next, which no real population does.
 #' @details Eurostat's population of Greece by age group alternates, from 1961 to 1970,
 #'   between two age structures from one year to the next: the men aged 55 to 59 are 165,000,
@@ -613,9 +613,9 @@ tidy_pyramid <- function(raw) {
 #' @return the years that jump, in order
 #' @noRd
 #' @examples
-#' pyramid <- saved_pyramid(country = "EL")
-#' jumping_years(data = pyramid)
-jumping_years <- function(data, least = 10) {
+#' pyramid <- get_saved_pyramid(country = "EL")
+#' compute_jumping_years(data = pyramid)
+compute_jumping_years <- function(data, least = 10) {
   shares <- tapply(data$value, list(data$year, paste(data$sex, data$age)), sum)
   years <- as.integer(rownames(shares))
   if (length(years) < 3) {
@@ -651,7 +651,7 @@ jumping_years <- function(data, least = 10) {
 #' options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
 #' try(head(get_pyramid(country = "EL")))
 get_pyramid <- function(country) {
-  result <- cached(key = paste0("pyramid_", tolower(country)), download = function() {
+  result <- get_cached_download(key = paste0("pyramid_", tolower(country)), download = function() {
     raw <- download_eurostat(dataset = "demo_pjangroup", filters = list(geo = country, sex = c("M", "F"), age = pyramid_ages, unit = "NR"))
     if (is.null(raw)) NULL else tidy_pyramid(raw = raw)
   })
@@ -671,9 +671,9 @@ get_pyramid <- function(country) {
 #'   pyramids
 #' @export
 #' @examples
-#' head(saved_pyramid(country = "EL"))
-saved_pyramid <- function(country) {
-  pyramids <- saved_file(name = "pyramids")
+#' head(get_saved_pyramid(country = "EL"))
+get_saved_pyramid <- function(country) {
+  pyramids <- get_saved_file(name = "pyramids")
   if (is.null(pyramids)) {
     return(NULL)
   }
@@ -683,17 +683,17 @@ saved_pyramid <- function(country) {
 ##########################################################################################
 # NUTS FILE NAME
 ##########################################################################################
-#' @title Name the file of the outlines of the countries or regions
-#' @description Names the file of the outlines of the NUTS 2024 classification at level 0,
+#' @title Generate the file name of the outlines of the countries or regions
+#' @description Generates the file name of the outlines of the NUTS 2024 classification at level 0,
 #'   the countries, or 2, the regions, from GISCO, the geographic information service of the
 #'   European Commission, as GeoJSON.
 #' @param level 0 or 2
 #' @return file name
 #' @noRd
 #' @examples
-#' nuts_file_name(level = 0)
-#' nuts_file_name(level = 2)
-nuts_file_name <- function(level) {
+#' generate_nuts_file_name(level = 0)
+#' generate_nuts_file_name(level = 2)
+generate_nuts_file_name <- function(level) {
   result <- sprintf("NUTS_RG_20M_2024_4326_LEVL_%d.geojson", level)
   return(result)
 }
@@ -707,18 +707,18 @@ nuts_file_name <- function(level) {
 #' @noRd
 #' @examples
 #' options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
-#' nuts_dir()
-nuts_dir <- function() {
-  dir <- file.path(cache_dir(), "nuts")
+#' get_nuts_dir()
+get_nuts_dir <- function() {
+  dir <- file.path(get_cache_dir(), "nuts")
   dir.create(dir, recursive = TRUE, showWarnings = FALSE)
   return(dir)
 }
 ##########################################################################################
 # NUTS FILE
 ##########################################################################################
-#' @title Download the outlines once
-#' @description Downloads the outlines of the countries or regions from GISCO, the first time
-#'   only.
+#' @title Get the outlines file, downloaded once
+#' @description Gets the outlines of the countries or regions from GISCO, downloading them the
+#'   first time only.
 #' @param level 0 or 2
 #' @return path of the file, or `NULL` with a message when GISCO cannot be reached
 #' @importFrom utils download.file
@@ -726,11 +726,11 @@ nuts_dir <- function() {
 #' @examples
 #' options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
 #' # one download of GISCO, the first time only
-#' nuts_file(level = 0)
-nuts_file <- function(level) {
-  path <- file.path(nuts_dir(), nuts_file_name(level = level))
+#' get_nuts_file(level = 0)
+get_nuts_file <- function(level) {
+  path <- file.path(get_nuts_dir(), generate_nuts_file_name(level = level))
   if (!file.exists(path)) {
-    url <- paste0("https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/", nuts_file_name(level = level))
+    url <- paste0("https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/", generate_nuts_file_name(level = level))
     downloaded <- tryCatch(utils::download.file(url, path, quiet = TRUE, mode = "wb") == 0, error = function(e) FALSE, warning = function(w) FALSE)
     if (!downloaded) {
       unlink(path)
@@ -760,7 +760,7 @@ country_outlines <- "countries_RG_20M_2024_4326.geojson"
 #' @title Add the outlines of countries to those of the NUTS classification
 #' @description Adds the outlines of the countries of the app that the NUTS classification
 #'   leaves out, Moldova and Georgia, from GISCO's countries.
-#' @details The features get the properties the maps and `nuts_names()` read, their Eurostat
+#' @details The features get the properties the maps and `get_nuts_names()` read, their Eurostat
 #'   code as `NUTS_ID` and their name as `NAME_LATN`.
 #' @param nuts the outlines of the NUTS classification at level 0, as [jsonlite::read_json()]
 #'   reads them
@@ -788,7 +788,7 @@ add_outlines <- function(nuts, extra) {
 ##########################################################################################
 # NUTS URL
 ##########################################################################################
-#' @title Find where the browser gets the outlines
+#' @title Get the address of the outlines for the browser
 #' @description Returns the address of the outlines of the countries or regions, or the
 #'   outlines of the countries themselves.
 #' @details For the countries, it is the outlines saved in the package (`country_outlines`):
@@ -802,9 +802,9 @@ add_outlines <- function(nuts, extra) {
 #' @noRd
 #' @examples
 #' # outside the app: the outlines of the countries themselves, and the address of GISCO for the regions
-#' class(nuts_url(level = 0))
-#' nuts_url(level = 2)
-nuts_url <- function(level) {
+#' class(get_nuts_url(level = 0))
+#' get_nuts_url(level = 2)
+get_nuts_url <- function(level) {
   in_app <- "nuts" %in% names(shiny::resourcePaths())
   if (level == 0) {
     path <- app_sys("app/www", country_outlines)
@@ -818,10 +818,10 @@ nuts_url <- function(level) {
   }
   result <- if (in_app) {
     # the app serves the files it downloaded
-    paste0("nuts/", nuts_file_name(level = level))
+    paste0("nuts/", generate_nuts_file_name(level = level))
   } else {
     # the website and the R console: GISCO lets any page fetch them
-    paste0("https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/", nuts_file_name(level = level))
+    paste0("https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/", generate_nuts_file_name(level = level))
   }
   return(result)
 }
@@ -839,11 +839,11 @@ nuts_url <- function(level) {
 #' @examples
 #' options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
 #' # one download of GISCO, the first time only
-#' head(nuts_names(level = 0))
-nuts_names <- function(level) {
+#' head(get_nuts_names(level = 0))
+get_nuts_names <- function(level) {
   key <- paste0("names_", level)
   if (is.null(memory[[key]])) {
-    path <- nuts_file(level = level)
+    path <- get_nuts_file(level = level)
     if (is.null(path)) {
       return(NULL)
     }
@@ -860,7 +860,7 @@ nuts_names <- function(level) {
 # CHECK INDICATORS
 ##########################################################################################
 #' @title Check the catalog against Eurostat
-#' @description Downloads each indicator of [indicators()] from Eurostat, past the disk
+#' @description Downloads each indicator of [get_indicator_catalog()] from Eurostat, past the disk
 #'   cache, and reports how many countries or regions and which years it has, or what is
 #'   wrong with its row.
 #' @details Eurostat refuses the query, often for a wrong dimension in `filters`; it has no
@@ -877,9 +877,9 @@ nuts_names <- function(level) {
 #' @examples
 #' # one indicator, as a request to Eurostat; the problem says what failed when it cannot be reached
 #' try(check_indicators(ids = "unemployment"))
-check_indicators <- function(ids = indicators()$id[!indicators()$generated]) {
+check_indicators <- function(ids = get_indicator_catalog()$id[!get_indicator_catalog()$generated]) {
   checks <- do.call(rbind, lapply(ids, function(id) {
-    info <- indicator_info(id = id)
+    info <- get_indicator_info(id = id)
     result <- data.frame(id = id, ok = FALSE, areas = 0L, first = NA_integer_, last = NA_integer_, problem = "", note = "")
     raw <- tryCatch(fetch_eurostat(dataset = info$dataset, filters = parse_filters(text = info$filters)), error = function(e) e)
     if (inherits(raw, "error")) {
@@ -887,7 +887,7 @@ check_indicators <- function(ids = indicators()$id[!indicators()$generated]) {
       return(result)
     }
     data <- withCallingHandlers(
-      if (info$level == "region") tidy_regions(raw = raw, names = nuts_names(level = 2), id = id) else tidy_countries(raw = raw, id = id),
+      if (info$level == "region") tidy_regions(raw = raw, names = get_nuts_names(level = 2), id = id) else tidy_countries(raw = raw, id = id),
       message = function(m) {
         result$note <<- paste(c(if (nzchar(result$note)) result$note, trimws(conditionMessage(m))), collapse = "; ")
         invokeRestart("muffleMessage")

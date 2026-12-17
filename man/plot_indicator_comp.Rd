@@ -11,7 +11,7 @@ plot_indicator_comp(data, country, indicators)
 
 \item{country}{Eurostat code of the country, such as "EL", or "EU27_2020"}
 
-\item{indicators}{the \code{id}s of the indicators in \code{\link[=indicators]{indicators()}}}
+\item{indicators}{the \code{id}s of the indicators in \code{\link[=get_indicator_catalog]{get_indicator_catalog()}}}
 }
 \value{
 plotly object, or \code{NULL} when none of the indicators has values for the country
@@ -27,8 +27,8 @@ An indicator without values for the country is left out.
 }
 \examples{
 data <- list(
-  unemployment = saved_indicator(id = "unemployment"),
-  youth_unemployment = saved_indicator(id = "youth_unemployment")
+  unemployment = get_saved_indicator(id = "unemployment"),
+  youth_unemployment = get_saved_indicator(id = "youth_unemployment")
 )
 plot_indicator_comp(data = data, country = "EL", indicators = names(data))
 }
