@@ -80,7 +80,6 @@ installs the packages golemeurostat needs.
 #### From R-universe (recommended)
 
 ``` r
-
 install.packages(
   "golemeurostat",
   repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
@@ -94,7 +93,6 @@ on Windows, macOS and Linux, and CRAN provides the packages it needs.
 #### From GitHub
 
 ``` r
-
 install.packages("pak")   # once
 pak::pak("sedzinfo/golemeurostat")
 ```
@@ -107,7 +105,6 @@ has the source tarball and the PDF manual, rebuilt from `main` on every
 change:
 
 ``` r
-
 install.packages("pak")   # once
 pak::pak("url::https://github.com/sedzinfo/golemeurostat/releases/download/latest/golemeurostat_0.0.0.9000.tar.gz")
 ```
@@ -122,7 +119,6 @@ git clone https://github.com/sedzinfo/golemeurostat.git
 ```
 
 ``` r
-
 install.packages("pak")   # once
 pak::local_install("path/to/golemeurostat")
 ```
@@ -130,7 +126,6 @@ pak::local_install("path/to/golemeurostat")
 ## Usage
 
 ``` r
-
 library(golemeurostat)
 run_app()
 ```
@@ -150,7 +145,6 @@ links, as in golemworldbank. Without it, the app sends nothing.
 The data and the charts can also be used from R:
 
 ``` r
-
 get_indicator_catalog()  # the catalog of indicators
 unemployment <- get_indicator(id = "unemployment")
 plot_country_comp(data = unemployment, countries = c("EL", "BG", "PT"), indicator = "unemployment")
@@ -224,14 +218,14 @@ Eurostat.
 An indicator added to `indicators.csv` comes first in the lists, under
 its own topic, and needs no R code:
 
-| Column | Contents |
-|----|----|
-| `id` | A short name, lower case letters, digits and `_` |
-| `level` | `country`, or `region` for the Regions tab |
-| `topic`, `name`, `unit` | How the app shows it |
-| `dataset` | The code of the Eurostat dataset, such as `une_rt_a` |
-| `filters` | The value of each of the other dimensions of the dataset, such as `sex=T;age=Y15-74;unit=PC_ACT`, so that one value is left per country and year |
-| `definition` | A sentence for the Indicators tab |
+| Column                  | Contents                                                                                                                                         |
+|-------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
+| `id`                    | A short name, lower case letters, digits and `_`                                                                                                 |
+| `level`                 | `country`, or `region` for the Regions tab                                                                                                       |
+| `topic`, `name`, `unit` | How the app shows it                                                                                                                             |
+| `dataset`               | The code of the Eurostat dataset, such as `une_rt_a`                                                                                             |
+| `filters`               | The value of each of the other dimensions of the dataset, such as `sex=T;age=Y15-74;unit=PC_ACT`, so that one value is left per country and year |
+| `definition`            | A sentence for the Indicators tab                                                                                                                |
 
 The code of a dataset and of its dimensions are in the [Eurostat data
 browser](https://ec.europa.eu/eurostat/databrowser/).
@@ -252,7 +246,6 @@ Eurostat, its own selection of headline indicators with few breakdowns
 Eurostat adds, renames and retires tables, run from the package folder:
 
 ``` r
-
 source("data-raw/build_indicators.R")
 ```
 
