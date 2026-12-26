@@ -30,6 +30,7 @@ rows are checked when \code{data-raw/build_indicators.R} writes them, so by defa
 hand-written rows are checked here.
 }
 \examples{
-# one indicator, as a request to Eurostat; the problem says what failed when it cannot be reached
+# one indicator, as a request to Eurostat;
+# the problem says what failed when it cannot be reached
 try(check_indicators(ids = "unemployment"))
 }

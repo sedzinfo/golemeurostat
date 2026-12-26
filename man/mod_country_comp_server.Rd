@@ -19,7 +19,9 @@ the countries that have values of it (see \code{offer_countries()}), and draws t
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 # the module on a page of its own
-ui <- shiny::fluidPage(golemeurostat:::mod_country_comp_ui(id = "country_comp"))
+ui <- shiny::fluidPage(
+  golemeurostat:::mod_country_comp_ui(id = "country_comp")
+)
 server <- function(input, output, session) {
   golemeurostat:::mod_country_comp_server(id = "country_comp")
 }

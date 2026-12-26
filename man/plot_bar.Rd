@@ -32,7 +32,9 @@ printed large and gray in the bottom right corner.
 }
 \examples{
 plot_bar(
-  data = get_saved_indicator(id = "unemployment"), indicator = "unemployment",
-  country = "EL", top_n = 10
+  data = get_saved_indicator(id = "unemployment"),
+  indicator = "unemployment",
+  country = "EL",
+  top_n = 10
 )
 }

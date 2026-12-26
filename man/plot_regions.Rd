@@ -23,5 +23,8 @@ As in golemworldbank: from red for the lowest through white to dark blue for the
 highest, on one scale for all the years.
 }
 \examples{
-plot_regions(data = get_saved_regional(id = "r_gdp_pps"), indicator = "r_gdp_pps")
+plot_regions(
+  data = get_saved_regional(id = "r_gdp_pps"),
+  indicator = "r_gdp_pps"
+)
 }

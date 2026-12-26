@@ -26,6 +26,10 @@ other). A table of the percentages, without a percent change, has its change in
 percentage points in bold green and red instead.
 }
 \examples{
-changes <- compute_indicator_change(country = "EL", year1 = 2015, year2 = 2024)
+changes <- compute_indicator_change(
+  country = "EL",
+  year1 = 2015,
+  year2 = 2024
+)
 render_change_table(tab = changes$increased)
 }

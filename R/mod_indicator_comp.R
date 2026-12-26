@@ -9,7 +9,9 @@
 #' @importFrom plotly plotlyOutput
 #' @keywords internal
 #' @examples
-#' shiny::fluidPage(golemeurostat:::mod_indicator_comp_ui(id = "indicator_comp"))
+#' shiny::fluidPage(
+#'   golemeurostat:::mod_indicator_comp_ui(id = "indicator_comp")
+#' )
 mod_indicator_comp_ui <- function(id) {
   ns <- NS(id)
   result <- tagList(
@@ -33,7 +35,9 @@ mod_indicator_comp_ui <- function(id) {
 #' @keywords internal
 #' @examplesIf interactive()
 #' # the module on a page of its own
-#' ui <- shiny::fluidPage(golemeurostat:::mod_indicator_comp_ui(id = "indicator_comp"))
+#' ui <- shiny::fluidPage(
+#'   golemeurostat:::mod_indicator_comp_ui(id = "indicator_comp")
+#' )
 #' server <- function(input, output, session) {
 #'   golemeurostat:::mod_indicator_comp_server(id = "indicator_comp")
 #' }

@@ -389,7 +389,8 @@ tidy_countries <- function(raw, id = NULL) {
 #'   or `NULL` with a message when Eurostat cannot be reached
 #' @export
 #' @examples
-#' # the cache of the example only; NULL with a message when Eurostat cannot be reached
+#' # the cache of the example only;
+#' # NULL with a message when Eurostat cannot be reached
 #' options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
 #' try(head(get_indicator(id = "unemployment")))
 get_indicator <- function(id) {
@@ -501,7 +502,8 @@ tidy_regions <- function(raw, names, id = NULL) {
 #'   `NULL` with a message when Eurostat or the outlines of the regions cannot be reached
 #' @export
 #' @examples
-#' # the cache of the example only; NULL with a message when Eurostat or GISCO cannot be reached
+#' # the cache of the example only;
+#' # NULL with a message when Eurostat or GISCO cannot be reached
 #' options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
 #' try(head(get_regional(id = "r_gdp_pps")))
 get_regional <- function(id) {
@@ -647,7 +649,8 @@ compute_jumping_years <- function(data, least = 10) {
 #'   reached
 #' @export
 #' @examples
-#' # the cache of the example only; NULL with a message when Eurostat cannot be reached
+#' # the cache of the example only;
+#' # NULL with a message when Eurostat cannot be reached
 #' options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
 #' try(head(get_pyramid(country = "EL")))
 get_pyramid <- function(country) {
@@ -875,7 +878,8 @@ get_nuts_names <- function(level) {
 #'   as errors of units or as known errors of Eurostat, see [get_indicator()])
 #' @export
 #' @examples
-#' # one indicator, as a request to Eurostat; the problem says what failed when it cannot be reached
+#' # one indicator, as a request to Eurostat;
+#' # the problem says what failed when it cannot be reached
 #' try(check_indicators(ids = "unemployment"))
 check_indicators <- function(ids = get_indicator_catalog()$id[!get_indicator_catalog()$generated]) {
   checks <- do.call(rbind, lapply(ids, function(id) {

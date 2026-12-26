@@ -31,8 +31,10 @@ least 3 countries.
 }
 \examples{
 plot_scatter(
-  x_data = get_saved_indicator(id = "gdp_pps"), y_data = get_saved_indicator(id = "life_expectancy"),
-  x_indicator = "gdp_pps", y_indicator = "life_expectancy",
+  x_data = get_saved_indicator(id = "gdp_pps"),
+  y_data = get_saved_indicator(id = "life_expectancy"),
+  x_indicator = "gdp_pps",
+  y_indicator = "life_expectancy",
   population = get_saved_indicator(id = "population")
 )
 }

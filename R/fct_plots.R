@@ -358,8 +358,10 @@ plot_pyramid <- function(data, country) {
 #' @export
 #' @examples
 #' plot_bar(
-#'   data = get_saved_indicator(id = "unemployment"), indicator = "unemployment",
-#'   country = "EL", top_n = 10
+#'   data = get_saved_indicator(id = "unemployment"),
+#'   indicator = "unemployment",
+#'   country = "EL",
+#'   top_n = 10
 #' )
 plot_bar <- function(data, indicator, country = NULL, top_n = Inf) {
   info <- get_indicator_info(id = indicator)
@@ -564,7 +566,10 @@ plot_choropleth <- function(data, info, level, label) {
 #' @return plotly object
 #' @export
 #' @examples
-#' plot_map(data = get_saved_indicator(id = "unemployment"), indicator = "unemployment")
+#' plot_map(
+#'   data = get_saved_indicator(id = "unemployment"),
+#'   indicator = "unemployment"
+#' )
 plot_map <- function(data, indicator) {
   data <- data[data$geo != eu_average, ]
   result <- plot_choropleth(data = data, info = get_indicator_info(id = indicator), level = 0, label = data$country)
@@ -583,7 +588,10 @@ plot_map <- function(data, indicator) {
 #' @return plotly object
 #' @export
 #' @examples
-#' plot_regions(data = get_saved_regional(id = "r_gdp_pps"), indicator = "r_gdp_pps")
+#' plot_regions(
+#'   data = get_saved_regional(id = "r_gdp_pps"),
+#'   indicator = "r_gdp_pps"
+#' )
 plot_regions <- function(data, indicator) {
   result <- plot_choropleth(data = data, info = get_indicator_info(id = indicator), level = 2, label = paste0(data$region, " (", data$country, ")"))
   return(result)
@@ -646,8 +654,10 @@ compute_population <- function(rows, population) {
 #' @export
 #' @examples
 #' plot_scatter(
-#'   x_data = get_saved_indicator(id = "gdp_pps"), y_data = get_saved_indicator(id = "life_expectancy"),
-#'   x_indicator = "gdp_pps", y_indicator = "life_expectancy",
+#'   x_data = get_saved_indicator(id = "gdp_pps"),
+#'   y_data = get_saved_indicator(id = "life_expectancy"),
+#'   x_indicator = "gdp_pps",
+#'   y_indicator = "life_expectancy",
 #'   population = get_saved_indicator(id = "population")
 #' )
 plot_scatter <- function(x_data, y_data, x_indicator, y_indicator, population = NULL) {

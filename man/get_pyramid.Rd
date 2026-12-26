@@ -20,7 +20,8 @@ country from Eurostat (\code{demo_pjangroup}), or takes it from the disk cache w
 downloaded less than a day ago.
 }
 \examples{
-# the cache of the example only; NULL with a message when Eurostat cannot be reached
+# the cache of the example only;
+# NULL with a message when Eurostat cannot be reached
 options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
 try(head(get_pyramid(country = "EL")))
 }

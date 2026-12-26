@@ -181,7 +181,11 @@ is_percentage <- function(unit, name = "") {
 #' @importFrom DT JS datatable formatRound formatStyle styleInterval
 #' @export
 #' @examples
-#' changes <- compute_indicator_change(country = "EL", year1 = 2015, year2 = 2024)
+#' changes <- compute_indicator_change(
+#'   country = "EL",
+#'   year1 = 2015,
+#'   year2 = 2024
+#' )
 #' render_change_table(tab = changes$increased)
 render_change_table <- function(tab) {
   # display-only formatting: the cells keep their numbers, so sorting is numeric

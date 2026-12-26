@@ -24,7 +24,9 @@ mod_index_table_ui <- function(id) {
 #' @keywords internal
 #' @examplesIf interactive()
 #' # the module on a page of its own
-#' ui <- shiny::fluidPage(golemeurostat:::mod_index_table_ui(id = "index_table"))
+#' ui <- shiny::fluidPage(
+#'   golemeurostat:::mod_index_table_ui(id = "index_table")
+#' )
 #' server <- function(input, output, session) {
 #'   golemeurostat:::mod_index_table_server(id = "index_table")
 #' }

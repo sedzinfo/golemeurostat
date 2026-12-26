@@ -17,6 +17,8 @@ Builds indicators and a country to pick, one under the other across the page,
 and a line per indicator over the years.
 }
 \examples{
-shiny::fluidPage(golemeurostat:::mod_indicator_comp_ui(id = "indicator_comp"))
+shiny::fluidPage(
+  golemeurostat:::mod_indicator_comp_ui(id = "indicator_comp")
+)
 }
 \keyword{internal}
