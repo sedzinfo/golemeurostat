@@ -39,7 +39,8 @@ as a share of 933.2% for 93.32%, is left out too.
 ## Examples
 
 ``` r
-# the cache of the example only; NULL with a message when Eurostat cannot be reached
+# the cache of the example only;
+# NULL with a message when Eurostat cannot be reached
 options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
 try(head(get_indicator(id = "unemployment")))
 #>         geo country group year value

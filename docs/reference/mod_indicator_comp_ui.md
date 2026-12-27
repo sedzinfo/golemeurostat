@@ -22,7 +22,9 @@ mod_indicator_comp_ui(id)
 ## Examples
 
 ``` r
-shiny::fluidPage(golemeurostat:::mod_indicator_comp_ui(id = "indicator_comp"))
+shiny::fluidPage(
+  golemeurostat:::mod_indicator_comp_ui(id = "indicator_comp")
+)
 #> <div class="container-fluid">
 #>   <div class="form-group shiny-input-container" style="width:100%;">
 #>     <label class="control-label" id="indicator_comp-indicators-label" for="indicator_comp-indicators">Indicators</label>

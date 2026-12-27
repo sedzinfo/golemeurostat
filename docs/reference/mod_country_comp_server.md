@@ -26,7 +26,9 @@ none; called for its side effect of registering the module server
 ``` r
 if (FALSE) { # interactive()
 # the module on a page of its own
-ui <- shiny::fluidPage(golemeurostat:::mod_country_comp_ui(id = "country_comp"))
+ui <- shiny::fluidPage(
+  golemeurostat:::mod_country_comp_ui(id = "country_comp")
+)
 server <- function(input, output, session) {
   golemeurostat:::mod_country_comp_server(id = "country_comp")
 }

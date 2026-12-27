@@ -34,7 +34,8 @@ Eurostat, are left out.
 ## Examples
 
 ``` r
-# the cache of the example only; NULL with a message when Eurostat or GISCO cannot be reached
+# the cache of the example only;
+# NULL with a message when Eurostat or GISCO cannot be reached
 options(golemeurostat.cache_dir = file.path(tempdir(), "cache"))
 try(head(get_regional(id = "r_gdp_pps")))
 #>    geo                                                       region country year value

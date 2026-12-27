@@ -40,7 +40,8 @@ only the hand-written rows are checked here.
 ## Examples
 
 ``` r
-# one indicator, as a request to Eurostat; the problem says what failed when it cannot be reached
+# one indicator, as a request to Eurostat;
+# the problem says what failed when it cannot be reached
 try(check_indicators(ids = "unemployment"))
 #>             id   ok areas first last problem note
 #> 1 unemployment TRUE    35  2003 2025             
