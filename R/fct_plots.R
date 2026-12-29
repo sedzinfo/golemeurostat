@@ -91,7 +91,8 @@ generate_axis_title <- function(info, width) {
 #' label_frames(p = p, labels = labels, annotation = list(x = 0.5, y = 0.5, showarrow = FALSE))
 label_frames <- function(p, labels, annotation) {
   annotate <- function(name) list(c(list(text = unname(labels[name])), annotation))
-  p$x$layout$annotations <- annotate(name = p$x$frames[[1]]$name)
+  # not from the frames: plotly makes none for a single year
+  p$x$layout$annotations <- annotate(name = names(labels)[1])
   for (k in seq_along(p$x$frames)) {
     p$x$frames[[k]]$layout <- list(annotations = annotate(name = p$x$frames[[k]]$name))
   }
@@ -109,10 +110,10 @@ label_frames <- function(p, labels, annotation) {
 #' @title Make the year slider of an animated chart jump to the year
 #' @description Labels the slider "Year: 2024", as in golemworldbank, rather than with the
 #'   name of the column of the frames, and makes dragging it jump straight to each year.
-#' @details A chart of one year has no slider. Plotly gives the steps of the slider the
-#'   options of Play (frames of up to a second, played one after the other), so a drag across
-#'   30 years queued 30 frames and the chart lagged until they had all played. Play keeps its
-#'   own speed.
+#' @details A chart of one year has no slider, and has its Pause and Stop buttons taken off, as
+#'   it has nothing to play. Plotly gives the steps of the slider the options of Play (frames
+#'   of up to a second, played one after the other), so a drag across 30 years queued 30
+#'   frames and the chart lagged until they had all played. Play keeps its own speed.
 #' @param p plotly object with frames
 #' @return plotly object, built
 #' @importFrom plotly animation_slider plotly_build
@@ -126,6 +127,7 @@ label_frames <- function(p, labels, annotation) {
 jump_slider <- function(p) {
   p <- plotly::plotly_build(p)
   if (length(p$x$layout$sliders) == 0) {
+    p$x$layout$updatemenus <- NULL
     return(p)
   }
   p <- plotly::animation_slider(p, currentvalue = list(prefix = "Year: "))
@@ -141,12 +143,13 @@ jump_slider <- function(p) {
   return(p)
 }
 ##########################################################################################
-# PLOT COUNTRY COMP
+# PLOT AN INDICATOR FOR SEVERAL COUNTRIES
 ##########################################################################################
 #' @title Plot an indicator for several countries
 #' @description Plots a line chart of an indicator, one line per country, and the EU-27
 #'   average as a dashed gray line, for comparison.
-#' @details Titled "Indicator: " and its name, as in golemworldbank.
+#' @details Titled "Indicator: " and its name, as in golemworldbank. The legend is under the
+#'   chart, where it covers no line.
 #' @param data data frame from [get_indicator()]
 #' @param countries Eurostat codes of the countries, such as `c("EL", "BG")`
 #' @param indicator the `id` of the indicator in [get_indicator_catalog()], for the title and the unit
@@ -181,9 +184,10 @@ plot_country_comp <- function(data, countries, indicator) {
   result <- p %>%
     plotly::layout(
       title = heading$title,
-      # as in golemworldbank: the title in the top margin, the legend at the top of the plot
       margin = list(l = 50, r = 50, b = 0, t = heading$top, pad = 0),
-      legend = list(orientation = "h", xanchor = "center", x = 0.5, y = 1),
+      # as in golemworldbank: under the chart, where plotly makes room for all its rows; in the plot it
+      # covers the lines
+      legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
       xaxis = list(title = "", tickangle = -90),
       # with a standoff, plotly puts the title of the axis beside its tick labels and widens the
       # margin for it, though about 12px short of a title in this font, which it then keeps at the
@@ -196,12 +200,12 @@ plot_country_comp <- function(data, countries, indicator) {
   return(result)
 }
 ##########################################################################################
-# PLOT INDICATOR COMP
+# PLOT SEVERAL INDICATORS FOR ONE COUNTRY
 ##########################################################################################
 #' @title Plot several indicators for one country
 #' @description Plots a line chart of several indicators of one country, one line per
 #'   indicator, in the colors of the Country Comparison, named with its unit in the legend,
-#'   at the top of the plot.
+#'   under the chart.
 #' @details As in golemworldbank. The axis takes the unit when all the indicators share it.
 #'   An indicator without values for the country is left out.
 #' @param data data frames from [get_indicator()], one per indicator, named by its `id`
@@ -247,8 +251,12 @@ plot_indicator_comp <- function(data, country, indicators) {
     plotly::layout(
       title = paste("Country:", get_countries()$name[match(country, get_countries()$code)]),
       margin = list(l = 50, r = 50, b = 0, t = 100, pad = 0),
-      # the names of Eurostat's indicators are long, so the legend is smaller than the chart's font
-      legend = list(orientation = "h", xanchor = "center", x = 0.5, y = 1, font = list(size = 14)),
+      # under the chart, as in plot_country_comp(), and smaller than the chart's font, as the names of
+      # Eurostat's indicators are long
+      legend = list(
+        orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container",
+        font = list(size = 14)
+      ),
       xaxis = list(title = "", tickangle = -90),
       # beside the tick labels, as in the Country Comparison
       yaxis = list(title = list(text = if (length(unique(units)) == 1) units[1] else "", standoff = 20), automargin = TRUE),
@@ -338,7 +346,7 @@ plot_pyramid <- function(data, country) {
   return(p)
 }
 ##########################################################################################
-# PLOT BAR
+# PLOT RANKED BARS OF AN INDICATOR
 ##########################################################################################
 #' @title Plot ranked bars of an indicator
 #' @description Plots one bar per country, the largest at the top, re-ranked each year as the
@@ -348,7 +356,9 @@ plot_pyramid <- function(data, country) {
 #'   years \eqn{t_0} and \eqn{t_1} that have values \eqn{v_0} and \eqn{v_1},
 #' \deqn{v_t = v_0 + \frac{t - t_0}{t_1 - t_0} (v_1 - v_0)}
 #' As in golemworldbank, only the `top_n` largest are shown each year, and the year is
-#' printed large and gray in the bottom right corner.
+#' printed large and gray in the bottom right corner. The ranks and the names of the countries
+#' are as large as the bars allow in the window, and the names are inside the bars that are long
+#' and thick enough for them, and beyond the ends of the others.
 #' @inheritParams plot_country_comp
 #' @param country Eurostat code of the country to draw in red
 #' @param top_n how many countries to show each year, the largest; all of them by default
@@ -372,7 +382,8 @@ plot_bar <- function(data, indicator, country = NULL, top_n = Inf) {
     d <- d[order(d$year), ]
     span <- years[years >= min(d$year) & years <= max(d$year)]
     value <- if (nrow(d) < 2) d$value else stats::approx(d$year, d$value, xout = span)$y
-    data.frame(geo = d$geo[1], country = d$country[1], year = span, value = value)
+    filled <- data.frame(geo = d$geo[1], country = d$country[1], year = span, value = value)
+    return(filled)
   }))
   data <- data[order(data$year, -data$value), ]
   data$rank <- stats::ave(data$value, data$year, FUN = seq_along)
@@ -382,10 +393,16 @@ plot_bar <- function(data, indicator, country = NULL, top_n = Inf) {
   data$year <- factor(data$year)
   # the axis starts at 0: plotly fixes the axis of an animation at the span of the values, which
   # cut off the start of every bar when the values are close (such as 17.6 to 21.7), so that the
-  # bars were out of proportion and the names inside them ran over the ranks
+  # bars were out of proportion and the names inside them ran over the ranks. With values on both
+  # sides of 0, the shorter side is at least a fifth of the longer one, for the names beyond its bars
   span <- range(0, data$value, na.rm = TRUE)
   pad <- 0.05 * diff(span)
-  xrange <- if (pad > 0) c(if (span[1] < 0) span[1] - pad else 0, if (span[2] > 0) span[2] + pad else 0)
+  xrange <- if (pad > 0) {
+    c(
+      if (span[1] < 0) min(span[1] - pad, -0.2 * span[2]) else 0,
+      if (span[2] > 0) max(span[2] + pad, -0.2 * span[1]) else 0
+    )
+  }
   p <- plotly::plot_ly(data,
     x = ~value,
     y = ~rank,
@@ -395,16 +412,21 @@ plot_bar <- function(data, indicator, country = NULL, top_n = Inf) {
     orientation = "h",
     marker = list(color = ~color),
     text = ~label,
+    # the size and the place that fit_names() gives the names: plotly shrinks them in thin bars
     textposition = "auto",
+    constraintext = "none",
     cliponaxis = FALSE,
     hovertext = ~ paste0("Rank ", rank, "<br>", country, ": ", format_value(n = value), " ", info$unit),
     hoverinfo = "text"
   ) %>%
     plotly::layout(
+      # as in the pyramid: thicker bars, for their names
+      bargap = 0.1,
       title = heading$title,
       margin = list(l = 50, r = 50, b = 100, t = heading$top, pad = 0),
-      # rank 1 at the top; the names are on the bars
-      yaxis = list(title = "", autorange = "reversed", dtick = 1, zeroline = FALSE),
+      # rank 1 at the top; the names are on the bars. The axis has room for the year with the most
+      # countries: plotly fits an automatic one to the first year, and cut off the ranks after its last
+      yaxis = list(title = "", range = c(max(data$rank) + 0.5, 0.5), dtick = 1, zeroline = FALSE),
       xaxis = list(title = info$unit, showticklabels = FALSE, zeroline = TRUE, showgrid = FALSE, range = xrange),
       font = font_style,
       showlegend = FALSE
@@ -419,18 +441,22 @@ plot_bar <- function(data, indicator, country = NULL, top_n = Inf) {
     xref = "paper", yref = "paper", x = 1, y = 0, xanchor = "right", yanchor = "bottom",
     showarrow = FALSE, font = list(size = 480, color = "rgba(128,128,128,0.35)")
   )) %>%
-    fit_year()
+    fit_year() %>%
+    fit_names()
   return(result)
 }
 ##########################################################################################
-# FIT YEAR
+# FIT THE YEAR OF THE BAR RACE IN ITS PLOT
 ##########################################################################################
 #' @title Fit the year of the bar race in its plot
 #' @description Sizes the year of the bar race, 480px as in golemworldbank when the plot has
 #'   room for it, and smaller in a smaller window.
-#' @details It is at most 80% of the height of the plot and a third of its width, where it
-#'   would otherwise rise behind the title. It is fitted again when the window, and so the
-#'   plot, changes size.
+#' @details The size of the font is
+#' \deqn{\max(12, \min(480, 0.8 h, (w - 150) / 2.55))}
+#' pixels, where \eqn{w} is the width and \eqn{h} the height of the plot. The year would
+#' otherwise rise behind the title, or, as it is up to 2.55 times as wide as its font size,
+#' cover the names of the shortest bars, in the 150 pixels at the left. It is fitted again when
+#' the window, and so the plot, changes size.
 #' @param p plotly object of [plot_bar()], with the year as its first annotation, in the
 #'   chart and in each frame
 #' @return plotly object
@@ -443,7 +469,7 @@ fit_year <- function(p) {
     function fit() {
       var size = el._fullLayout && el._fullLayout._size, year = el.layout.annotations && el.layout.annotations[0];
       if (!size || !year) return;
-      var font = Math.round(Math.min(480, 0.8 * size.h, size.w / 3));
+      var font = Math.round(Math.max(12, Math.min(480, 0.8 * size.h, (size.w - 150) / 2.55)));
       if (Math.abs(year.font.size - font) < 2) return;
       // the frames carry the year too, and would put back its size
       (el._transitionData._frames || []).forEach(function(f) {
@@ -453,6 +479,71 @@ fit_year <- function(p) {
     }
     el.on('plotly_afterplot', fit);
     fit();
+  }")
+  return(result)
+}
+##########################################################################################
+# FIT THE NAMES AND RANKS OF THE BAR RACE TO ITS BARS
+##########################################################################################
+#' @title Fit the names and ranks of the bar race to its bars
+#' @description Sizes the names and the ranks of the bar race by the height of its bars, in the
+#'   browser, so that they can be read in a window of any size.
+#' @details The size of the font is
+#' \deqn{\min(s, \max(0.7 h, \min(10, h)))}
+#' pixels, where \eqn{h} is the distance from one bar to the next, or from one rank on the axis
+#' to the next, and \eqn{s} the size of the font of the chart: 70% of the distance fits in a bar
+#' with the tails of its letters, and thin bars get 10 pixels, or as many as there are to the
+#' next one. The names are inside the bars that are long enough for the longest of them, and
+#' beyond the ends of the others, so that they change place once from the longest bar to the
+#' shortest, not from one bar to the next. A name is hard to read in a thin bar, so there it is
+#' inside only when it has no room beyond the end. All are fitted again when the window, and so
+#' the bars, change size.
+#' @param p plotly object of [plot_bar()], with the names as the `text` of the bars, in the
+#'   chart and in each frame
+#' @return plotly object
+#' @importFrom htmlwidgets onRender
+#' @noRd
+#' @examples
+#' p <- plotly::plot_ly(
+#'   x = c(3, 2), y = c(1, 2), text = c("Greece", "Bulgaria"), type = "bar", orientation = "h"
+#' )
+#' fit_names(p = p)
+fit_names <- function(p) {
+  result <- htmlwidgets::onRender(p, "function(el) {
+    var canvas = document.createElement('canvas').getContext('2d'), fitted;
+    // the size of texts one under the other, so many pixels apart
+    function fontFor(apart) {
+      return Math.round(Math.min(el._fullLayout.font.size, Math.max(0.7 * apart, Math.min(10, apart))));
+    }
+    el.on('plotly_afterplot', function() {
+      // plotly hides the names that zooming puts out of sight, but would then measure them as empty and
+      // leave them out for good; without them it makes them anew
+      el.querySelectorAll('.bartext[display=none]').forEach(function(name) { name.remove(); });
+      var full = el._fullLayout, size = full._size, x = full.xaxis.range, y = full.yaxis.range;
+      var now = [Math.round(size.w), Math.round(size.h)].concat(x, y).join();
+      if (now === fitted) return;
+      fitted = now;
+      var bar = size.h / Math.abs(y[1] - y[0]), unit = size.w / (x[1] - x[0]);
+      var names = fontFor(bar), ranks = fontFor(bar * full.yaxis.dtick), thin = 0.7 * bar < 10;
+      // where the bars start in sight: 0, or the end of an axis zoomed in
+      var start = Math.max(x[0], Math.min(x[1], 0));
+      // the frames carry the places of the names too, and would put back plotly's
+      var traces = el.data.slice(), longest = 0;
+      (el._transitionData._frames || []).forEach(function(f) { traces = traces.concat(f.data); });
+      canvas.font = names + 'px ' + full.font.family;
+      traces.forEach(function(trace) {
+        [].concat(trace.text).forEach(function(name) { longest = Math.max(longest, canvas.measureText(name).width + 8); });
+      });
+      traces.forEach(function(trace) {
+        // changed in place: the frames that Play has put in its queue share this array
+        if (!Array.isArray(trace.textposition)) trace.textposition = [];
+        trace.x.forEach(function(value, i) {
+          var beyond = (value < 0 ? value - x[0] : x[1] - value) * unit;
+          trace.textposition[i] = Math.abs(value - start) * unit > longest && !(thin && beyond > longest) ? 'inside' : 'outside';
+        });
+      });
+      Plotly.update(el, {'textfont.size': names}, {'yaxis.tickfont.size': ranks});
+    });
   }")
   return(result)
 }
@@ -759,9 +850,10 @@ plot_scatter <- function(x_data, y_data, x_indicator, y_indicator, population = 
     d <- real[real$year == year, ]
     if (nrow(d) < 3) "" else sprintf("Correlation r = %.2f, %d countries", stats::cor(d$value_x, d$value_y), nrow(d))
   }, "")
+  # aligned left, or the label of a later year is centered on that of the first year, which may be empty
   result <- label_frames(p = p, labels = correlation, annotation = list(
     xref = "paper", yref = "paper", x = 0, y = 1, xanchor = "left", yanchor = "bottom",
-    showarrow = FALSE, font = list(size = 14)
+    align = "left", showarrow = FALSE, font = list(size = 14)
   ))
   return(result)
 }

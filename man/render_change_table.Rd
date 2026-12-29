@@ -20,10 +20,8 @@ Renders one table of \code{\link[=compute_indicator_change]{compute_indicator_ch
 As in golemworldbank: the values of the two years and the change to 3 significant
 digits (6.02M, 1.42B, 0.0752), while sorting still uses the full numbers, and the
 percent change with one decimal, in bold green for an increase and red for a decrease,
-on one long page with compact rows (by their padding: golemworldbank's line height of
-80\% would make the long names of Eurostat's indicators, on two lines, run into each
-other). A table of the percentages, without a percent change, has its change in
-percentage points in bold green and red instead.
+on one long page with compact rows. A table of the percentages, without a percent change,
+has its change in percentage points in bold green and red instead.
 }
 \examples{
 changes <- compute_indicator_change(

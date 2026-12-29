@@ -51,6 +51,42 @@ test_that("the bar race shows the top_n largest countries of each year", {
   expect_true(all(vapply(built$frames, function(f) length(f$data[[1]]$y) == 1, TRUE)))
 })
 
+test_that("the bar race has room for the ranks of every year, not only for those of the first", {
+  # plotly fits an automatic axis to the first year, and cut off the countries that came later
+  data <- tidy_countries(raw = raw_unemployment)
+  data <- data[data$geo != "BG" | data$year > 2022, ]
+  built <- plotly::plotly_build(plot_bar(data = data, indicator = "unemployment"))$x
+  expect_equal(vapply(built$frames, function(f) length(f$data[[1]]$y), 1L), c(1, 2, 2))
+  expect_equal(built$layout$yaxis$range, c(2.5, 0.5))
+  expect_null(built$layout$yaxis$autorange)
+})
+
+test_that("the bar race has room for the names on both sides of 0", {
+  compute_race_range <- function(bulgaria, greece = c(12.4, 11.1, 10.1)) {
+    data <- tidy_countries(raw = raw_unemployment)
+    data$value[data$geo == "BG"] <- bulgaria
+    data$value[data$geo == "EL"] <- greece
+    result <- plotly::plotly_build(plot_bar(data = data, indicator = "unemployment"))$x$layout$xaxis$range
+    return(result)
+  }
+  # the shorter side is at least a fifth of the longer one, on the left and on the right
+  expect_equal(compute_race_range(bulgaria = -0.1), c(-0.2 * 12.4, 12.4 + 0.05 * 12.5))
+  expect_equal(compute_race_range(bulgaria = -10, greece = 0.1), c(-10 - 0.05 * 10.1, 0.2 * 10))
+  # values on one side of 0 have the whole chart
+  expect_equal(compute_race_range(bulgaria = -10, greece = -5), c(-10.5, 0))
+})
+
+test_that("the browser fits the names and the ranks of the bar race to its bars", {
+  race <- plot_bar(data = tidy_countries(raw = raw_unemployment), indicator = "unemployment")
+  built <- plotly::plotly_build(race)$x
+  # plotly shrank the names inside thin bars until they could not be read
+  for (trace in c(built$data, lapply(built$frames, function(f) f$data[[1]]))) {
+    expect_equal(trace$constraintext, "none")
+  }
+  scripts <- vapply(race$jsHooks$render, `[[`, "", "code")
+  expect_equal(sum(grepl("'textfont.size'", scripts, fixed = TRUE) & grepl("'yaxis.tickfont.size'", scripts, fixed = TRUE)), 1)
+})
+
 test_that("the maps color the outlines (from GISCO, or served by the app), on one scale for all the years", {
   built <- plotly::plotly_build(plot_regions(regions, "r_gdp_pps"))$x
   expect_equal(built$data[[1]]$geojson, "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_20M_2024_4326_LEVL_2.geojson")
@@ -72,6 +108,8 @@ test_that("the scatter plot gives the correlation of each year, and nothing with
   built <- plotly::plotly_build(plot_scatter(data, transform(data, value = 2 * value), "unemployment", "life_expectancy"))$x
   # two countries only, too few for a correlation
   expect_equal(built$layout$annotations[[1]]$text, "")
+  # the browser writes that of a later year in its place: from the left end of the plot, not centered on it
+  expect_equal(built$layout$annotations[[1]]$align, "left")
   # each year has the three groups, in the same traces, also those without a country that year
   expect_true(all(lengths(lapply(built$frames, `[[`, "data")) == 3))
   names <- lapply(built$frames, function(f) vapply(f$data, `[[`, "", "name"))
@@ -107,6 +145,21 @@ test_that("the indicator comparison draws a line per indicator with values for t
   expect_equal(built$layout$yaxis$title$text, "% of the labour force")
   expect_equal(built$layout$title, "Country: Greece")
   expect_null(plot_indicator_comp(list(unemployment = data), "DE", "unemployment"))
+})
+
+test_that("the legends of the line charts are under the charts, not over their lines", {
+  data <- tidy_countries(raw = raw_unemployment)
+  charts <- list(
+    plot_country_comp(data = data, countries = c("EL", "BG"), indicator = "unemployment"),
+    plot_indicator_comp(data = list(unemployment = data), country = "EL", indicators = "unemployment")
+  )
+  for (chart in charts) {
+    legend <- plotly::plotly_build(chart)$x$layout$legend
+    expect_equal(legend$orientation, "h")
+    expect_equal(legend$yref, "container")
+    expect_equal(legend$y, 0)
+    expect_equal(legend$yanchor, "bottom")
+  }
 })
 
 test_that("the titles of the y axes keep clear of the tick labels, however wide", {
@@ -145,11 +198,17 @@ test_that("the pyramid draws the men to the left, opens at the first year and ke
   expect_null(built$frames[[1]]$data[[1]]$visible)
 })
 
-test_that("an animated chart of one year has no slider", {
-  data <- tidy_countries(raw_unemployment)
+test_that("an animated chart of one year shows the year, and nothing to play it with", {
+  data <- tidy_countries(raw = raw_unemployment)
   data <- data[data$year == 2024, ]
-  expect_no_error(built <- plotly::plotly_build(plot_bar(data, "unemployment", "EL"))$x)
-  expect_length(built$layout$sliders, 0)
+  race <- plotly::plotly_build(plot_bar(data = data, indicator = "unemployment", country = "EL"))$x
+  # plotly makes no frames for one year, and wrote "new text" for the missing year
+  expect_equal(race$layout$annotations[[1]]$text, "2024")
+  map <- plotly::plotly_build(plot_map(data = data, indicator = "unemployment"))$x
+  for (built in list(race, map)) {
+    expect_length(built$layout$sliders, 0)
+    expect_length(built$layout$updatemenus, 0)
+  }
 })
 
 test_that("the pyramid leaves out the years that jump back and forth, and names them", {

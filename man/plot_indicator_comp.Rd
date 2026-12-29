@@ -19,7 +19,7 @@ plotly object, or \code{NULL} when none of the indicators has values for the cou
 \description{
 Plots a line chart of several indicators of one country, one line per
 indicator, in the colors of the Country Comparison, named with its unit in the legend,
-at the top of the plot.
+under the chart.
 }
 \details{
 As in golemworldbank. The axis takes the unit when all the indicators share it.

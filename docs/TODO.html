@@ -40,9 +40,20 @@
 <code><a href="https://rstudio.github.io/config/reference/get.html" class="external-link">config::get()</a></code>, <code><a href="https://rdrr.io/pkg/DT/man/dataTableOutput.html" class="external-link">DT::dataTableOutput()</a></code> and <code><a href="https://rdrr.io/pkg/DT/man/dataTableOutput.html" class="external-link">DT::renderDataTable()</a></code> are called with <code>pkg::</code> but are not in <code>@importFrom</code>: importing <code>get</code> would hide <code><a href="https://rdrr.io/r/base/get.html" class="external-link">base::get()</a></code>, and the two DT functions clash with shiny’s, which the package imports whole.</li>
 <li>The functions of <code>data-raw/build_indicators.R</code> and <code>data-raw/build_values.R</code> were not brought in line with the rules (they are scripts that are not part of the package).</li>
 </ul></div>
+<div class="section level2">
+<h2 id="site">Site<a class="anchor" aria-label="anchor" href="#site"></a></h2>
+<ul><li>
+<strong>Charts of the help pages on a phone</strong>: they are 700 px wide on a screen of 390, so they have to be scrolled sideways. golemworldbank’s site fits its charts to the screen with the phone layout of the apps: <code>/shiny/layout.js</code> in the <code>after_body</code> of its <code>_pkgdown.yml</code>.</li>
+</ul></div>
+<div class="section level2">
+<h2 id="release">Release<a class="anchor" aria-label="anchor" href="#release"></a></h2>
+<ul><li>
+<strong>The live app</strong>: the last deploy to shinyapps.io was on 2026-11-18. Push sedzinfo.github.io (see its <code>TODO.md</code>), then redeploy the app: it gets the legends under the line charts, every rank of the Barplot, with names that can be read on a laptop, and smaller rows in the Change (%) tables.</li>
+</ul></div>
 </div>
 
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

@@ -21,7 +21,8 @@ Plots a line chart of an indicator, one line per country, and the EU-27
 average as a dashed gray line, for comparison.
 }
 \details{
-Titled "Indicator: " and its name, as in golemworldbank.
+Titled "Indicator: " and its name, as in golemworldbank. The legend is under the
+chart, where it covers no line.
 }
 \examples{
 plot_country_comp(

@@ -62,4 +62,6 @@ test_that("render_change_table() gives a DataTable", {
   res <- compute_indicator_change("EL", 2023, 2024, values = change_values)
   expect_s3_class(render_change_table(res$increased), "datatables")
   expect_s3_class(render_change_table(res$percentages_increased), "datatables")
+  # compact rows, in DT's style and in that of Bootstrap 5, which the app uses
+  expect_match(render_change_table(tab = res$increased)$x$container, "compact table-sm", fixed = TRUE)
 })

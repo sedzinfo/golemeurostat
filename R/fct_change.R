@@ -164,17 +164,15 @@ is_percentage <- function(unit, name = "") {
   return(result)
 }
 ##########################################################################################
-# RENDER CHANGE TABLE
+# RENDER A TABLE OF THE INDICATORS THAT CHANGED
 ##########################################################################################
 #' @title Render a table of the indicators that changed
 #' @description Renders one table of [compute_indicator_change()] as a DataTable.
 #' @details As in golemworldbank: the values of the two years and the change to 3 significant
 #'   digits (6.02M, 1.42B, 0.0752), while sorting still uses the full numbers, and the
 #'   percent change with one decimal, in bold green for an increase and red for a decrease,
-#'   on one long page with compact rows (by their padding: golemworldbank's line height of
-#'   80% would make the long names of Eurostat's indicators, on two lines, run into each
-#'   other). A table of the percentages, without a percent change, has its change in
-#'   percentage points in bold green and red instead.
+#'   on one long page with compact rows. A table of the percentages, without a percent change,
+#'   has its change in percentage points in bold green and red instead.
 #' @param tab one of the data frames of [compute_indicator_change()], such as `increased` or
 #'   `percentages_decreased`
 #' @return DT table
@@ -197,7 +195,9 @@ render_change_table <- function(tab) {
   )
   result <- DT::datatable(tab,
     rownames = FALSE,
-    class = "display compact",
+    # compact rows by their padding, in DT's own style and (table-sm) in that of Bootstrap 5, which the
+    # app uses: a smaller line height would run the lines of a long name into each other
+    class = "display compact table-sm",
     options = list(
       paging = FALSE,
       columnDefs = list(list(targets = 2:4, render = compact, className = "dt-right"))

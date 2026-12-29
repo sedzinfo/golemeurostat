@@ -28,7 +28,9 @@ so that it does not drop out of the race for a year: for a year \eqn{t} between 
 years \eqn{t_0} and \eqn{t_1} that have values \eqn{v_0} and \eqn{v_1},
 \deqn{v_t = v_0 + \frac{t - t_0}{t_1 - t_0} (v_1 - v_0)}
 As in golemworldbank, only the \code{top_n} largest are shown each year, and the year is
-printed large and gray in the bottom right corner.
+printed large and gray in the bottom right corner. The ranks and the names of the countries
+are as large as the bars allow in the window, and the names are inside the bars that are long
+and thick enough for them, and beyond the ends of the others.
 }
 \examples{
 plot_bar(
