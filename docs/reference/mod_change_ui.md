@@ -262,31 +262,31 @@ shiny::fluidPage(golemeurostat:::mod_change_ui(id = "change"))
 #>   </p>
 #>   <div id="change-summary" class="shiny-text-output"></div>
 #>   <div class="tabbable">
-#>     <ul class="nav nav-tabs" data-tabsetid="6128">
+#>     <ul class="nav nav-tabs" data-tabsetid="4531">
 #>       <li class="active">
-#>         <a href="#tab-6128-1" data-toggle="tab" data-bs-toggle="tab" data-value="Increased">Increased</a>
+#>         <a href="#tab-4531-1" data-toggle="tab" data-bs-toggle="tab" data-value="Increased">Increased</a>
 #>       </li>
 #>       <li>
-#>         <a href="#tab-6128-2" data-toggle="tab" data-bs-toggle="tab" data-value="Decreased">Decreased</a>
+#>         <a href="#tab-4531-2" data-toggle="tab" data-bs-toggle="tab" data-value="Decreased">Decreased</a>
 #>       </li>
 #>       <li>
-#>         <a href="#tab-6128-3" data-toggle="tab" data-bs-toggle="tab" data-value="Percentages increased">Percentages increased</a>
+#>         <a href="#tab-4531-3" data-toggle="tab" data-bs-toggle="tab" data-value="Percentages increased">Percentages increased</a>
 #>       </li>
 #>       <li>
-#>         <a href="#tab-6128-4" data-toggle="tab" data-bs-toggle="tab" data-value="Percentages decreased">Percentages decreased</a>
+#>         <a href="#tab-4531-4" data-toggle="tab" data-bs-toggle="tab" data-value="Percentages decreased">Percentages decreased</a>
 #>       </li>
 #>     </ul>
-#>     <div class="tab-content" data-tabsetid="6128">
-#>       <div class="tab-pane active" data-value="Increased" id="tab-6128-1">
+#>     <div class="tab-content" data-tabsetid="4531">
+#>       <div class="tab-pane active" data-value="Increased" id="tab-4531-1">
 #>         <div class="datatables html-widget html-widget-output shiny-report-size html-fill-item" id="change-increased" style="width:100%;height:auto;"></div>
 #>       </div>
-#>       <div class="tab-pane" data-value="Decreased" id="tab-6128-2">
+#>       <div class="tab-pane" data-value="Decreased" id="tab-4531-2">
 #>         <div class="datatables html-widget html-widget-output shiny-report-size html-fill-item" id="change-decreased" style="width:100%;height:auto;"></div>
 #>       </div>
-#>       <div class="tab-pane" data-value="Percentages increased" id="tab-6128-3">
+#>       <div class="tab-pane" data-value="Percentages increased" id="tab-4531-3">
 #>         <div class="datatables html-widget html-widget-output shiny-report-size html-fill-item" id="change-percentages_increased" style="width:100%;height:auto;"></div>
 #>       </div>
-#>       <div class="tab-pane" data-value="Percentages decreased" id="tab-6128-4">
+#>       <div class="tab-pane" data-value="Percentages decreased" id="tab-4531-4">
 #>         <div class="datatables html-widget html-widget-output shiny-report-size html-fill-item" id="change-percentages_decreased" style="width:100%;height:auto;"></div>
 #>       </div>
 #>     </div>

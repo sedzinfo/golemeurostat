@@ -41,6 +41,11 @@
 <li>The functions of <code>data-raw/build_indicators.R</code> and <code>data-raw/build_values.R</code> were not brought in line with the rules (they are scripts that are not part of the package).</li>
 </ul></div>
 <div class="section level2">
+<h2 id="charts">Charts<a class="anchor" aria-label="anchor" href="#charts"></a></h2>
+<ul><li>
+<strong>Barplot on a phone held sideways</strong>: with the 30 countries that the tab opens with, the names on the bars are only 6 px high. golemworldbank gives a name to every second or third bar there, and always to the red one: <code>fit_names()</code> in its <code>R/fct_plots.R</code>.</li>
+</ul></div>
+<div class="section level2">
 <h2 id="site">Site<a class="anchor" aria-label="anchor" href="#site"></a></h2>
 <ul><li>
 <strong>Charts of the help pages on a phone</strong>: they are 700 px wide on a screen of 390, so they have to be scrolled sideways. golemworldbank’s site fits its charts to the screen with the phone layout of the apps: <code>/shiny/layout.js</code> in the <code>after_body</code> of its <code>_pkgdown.yml</code>.</li>

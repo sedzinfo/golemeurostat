@@ -14,6 +14,13 @@
   `data-raw/build_values.R` were not brought in line with the rules
   (they are scripts that are not part of the package).
 
+## Charts
+
+- **Barplot on a phone held sideways**: with the 30 countries that the
+  tab opens with, the names on the bars are only 6 px high.
+  golemworldbank gives a name to every second or third bar there, and
+  always to the red one: `fit_names()` in its `R/fct_plots.R`.
+
 ## Site
 
 - **Charts of the help pages on a phone**: they are 700 px wide on a
